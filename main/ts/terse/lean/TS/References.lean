@@ -417,6 +417,12 @@ inductive Tm.IsValue : Tm → Prop :=
 
 attribute [StlcRefEval] Tm.IsValue.abs Tm.IsValue.nat Tm.IsValue.unit Tm.IsValue.loc_
 
+--  We write `loc_` rather than `loc` because `loc` is a
+--  keyword introduced by the `<{ ... }>` notation for
+--  references; the trailing underscore avoids a clash when
+--  naming this case in `induction`/ `cases`. The same
+--  applies to `ref_` below.
+--
 --  Extending substitution to handle the new syntax of terms
 --  is straightforward: substituting into a pointer leaves
 --  it unchanged.
@@ -493,7 +499,7 @@ sf_recall
 --
 --  For example, after reducing
 --
---      let R = ref 5 in
+--      let R = ref 4 in
 --      let S = R in
 --      S := 82;
 --      (!R)+1
@@ -507,9 +513,9 @@ sf_recall
 --  references quite tricky to reason about. For example,
 --  the expression
 --
---      R := 5; R := !S
+--      R := 4; R := !S
 --
---  assigns `5` to `R` and then immediately overwrites it
+--  assigns `4` to `R` and then immediately overwrites it
 --  with `S`'s current value; this has exactly the same
 --  effect as the single assignment
 --
@@ -520,7 +526,7 @@ sf_recall
 --
 --      let R = ref 0 in
 --      let S = R in
---      R := 5; R := !S
+--      R := 4; R := !S
 
 --  ### Shared State
 
@@ -586,7 +592,7 @@ sf_recall
 --  To look up an element of an array, we apply the function
 --  to the desired index.
 --
---      Lookup = λA:NatArray, λN:Nat. (!A) N
+--      Lookup = λA:NatArray. λN:Nat. (!A) N
 --
 --  The interesting part of the encoding is the `Update`
 --  function. It takes an array, an index, and a new value
@@ -597,7 +603,7 @@ sf_recall
 --  on all other indices it passes the lookup to the
 --  function that was previously stored in the reference.
 
---  Update = \A:NatArray, \M:Nat, \V:Nat,
+--  Update = λA:NatArray. λM:Nat. λV:Nat.
 --    let Oldf = !A in
 --    A := (λN:Nat. if Equal M N then V else Oldf N);
 
@@ -740,6 +746,7 @@ theorem Store_get_set_neq (l₁ l₂ : Nat) (t : Tm) (ρ : Store) :
 --
 --  Now we can give the rules for the new constructs:
 --
+--                   v.IsValue
 --      ------------------------------------    (refValue)
 --           ref v / ρ ⟶ loc ρ.length / ρ,v
 --
@@ -755,6 +762,7 @@ theorem Store_get_set_neq (l₁ l₂ : Nat) (t : Tm) (ρ : Store) :
 --      ---------------------------             (deref)
 --             !t₁ / ρ ⟶ !t₁' / ρ'
 --
+--                     v.IsValue
 --                   l < ρ.length
 --      --------------------------------------- (assign)
 --      loc l := v / ρ ⟶ unit / List.set ρ l v
@@ -763,6 +771,7 @@ theorem Store_get_set_neq (l₁ l₂ : Nat) (t : Tm) (ρ : Store) :
 --      --------------------------------        (assign₁)
 --        t₁ := t₂ / ρ ⟶ t₁' := t₂ / ρ'
 --
+--                 v₁.IsValue
 --              t₂ / ρ ⟶ t₂' / ρ'
 --      --------------------------------        (assign₂)
 --        v₁ := t₂ / ρ ⟶ v₁ := t₂' / ρ'
@@ -1194,8 +1203,9 @@ sf_expect_failure_in
 --
 --  The `refValue` rule is the problem
 --
---      -------------------------- (refValue)
---      ref v / ρ ⟶ loc |ρ| / ρ,v
+--                 v.IsValue
+--      ------------------------------- (refValue)
+--      ref v / ρ ⟶ loc ρ.length / ρ,v
 --
 --  It allocates a fresh location `l` and adds it to the
 --  store, but the store typing `δ` doesn't know about `l`,
@@ -1367,9 +1377,9 @@ theorem store_weakening {Γ : Context} {δ δ' : StoreTy} {t : Tm} {τ : Ty}
 
 --  We can use the `store_weakening` lemma to prove that if
 --  a store is well typed with respect to a store typing,
---  then the store extended with a new term `τ` will still
+--  then the store extended with a new term `t₁` will still
 --  be well typed with respect to the store typing extended
---  with `τ`'s type.
+--  with `t₁`'s type, `τ₁`.
 
 theorem store_well_typed_app {δ : StoreTy} {ρ : Store} {t₁ : Tm} {τ₁ : Ty}
   (hStoreTy : δ ⊢ ρ)
@@ -1409,14 +1419,16 @@ theorem preservation {δ : StoreTy} {t t' : Tm} {τ : Ty} {ρ ρ' : Store}
 
     generalize heq : (∅ : Context) = Γ at hTy
     -- discharge the goals where `t` doesn't step
-    induction hTy generalizing t' with (subst_vars; try (inversion hEval; done))
+    induction hTy generalizing t' with (
+      subst_vars; try (inversion hEval; done))
     | app h₁ h₂ ih₁ ih₂ =>
       inversion hEval with
       | appAbs =>
         inversion h₁ with | abs h =>
         exists δ; constructor
         apply extends_refl; constructor
-        apply_rules [substitution_preserves_typing, extends_refl] using StlcRefTyping
+        apply_rules [substitution_preserves_typing, extends_refl]
+          using StlcRefTyping
         assumption
       | app₁ hs =>
         have ⟨δ', hExt, hTy', hStoreTy'⟩ := ih₁ hs rfl
@@ -1639,6 +1651,128 @@ theorem loop_fun_step_self :
 
 end RefsAndNontermination
 
+--  ## References and Subtyping
+
+--  How does subtyping interact with mutable references?
+--  Making `Ref` covariant, the way the result of an arrow
+--  type is, turns out to be unsound: it lets a write
+--  through one view of a location violate what another view
+--  assumes about its contents.
+
+--  ### Recalling Subtyping
+
+--  τ ::= ...    (other forms unchanged)
+--      | ⊤
+
+--      Γ ⊢ t₁ ⦂ τ₁
+--       τ₁ <: τ₂
+--      -----------  (sub)
+--      Γ ⊢ t₁ ⦂ τ₂
+--
+--            σ <: υ
+--            υ <: τ
+--            ------        (trans)
+--            σ <: τ
+--
+--            ------        (refl)
+--            τ <: τ
+--
+--            ------        (⊤)
+--            σ <: ⊤
+--
+--           τ₁ <: σ₁
+--           σ₂ <: τ₂
+--      ------------------  (arrow)
+--      σ₁ → σ₂ <: τ₁ → τ₂
+
+--  ### Subtyping Reference Types
+
+--  What should the subtyping rule for `Ref τ` be? A good
+--  guess is to treat `Ref` covariantly.
+--
+--          τ <: τ'
+--      ---------------  (ref_co_wrong)
+--      Ref τ <: Ref τ'
+--
+--      λx:Ref ⊤. λy:⊤. x := y
+--
+--      let f:Ref ⊤ → ⊤ → Unit = λx:Ref ⊤. λy:⊤. x := y in
+--      let x:Ref (Unit → Unit) = ref (λx:Unit. x) in
+--      f x 1
+--
+--  This program typechecks and behaves safely, evaluating
+--  to `Unit`. What about the following program?
+--
+--      let f:Ref ⊤ → ⊤ → Unit = λx:Ref ⊤. λy:⊤. x := y in
+--      let x:Ref (Unit → Unit) = ref (λx:Unit. x) in
+--      f x 1;
+--      !x ()
+--
+--  This program also typechecks, but gets stuck when
+--  evaluated: the assignment overwrites `x`'s contents with
+--  the number `1`, so `!x ()` ends up trying to call `1` as
+--  if it were a function.
+--
+--  The solution is to change the subtyping rule for
+--  references to be *invariant*:
+--
+--          τ₁ = τ₂
+--      ----------------  (ref)
+--      Ref τ₁ <: Ref τ₂
+
+--  ### Read-Only References
+
+--  The invariant rule prevents our problematic program, but
+--  prevents some safe programs like
+--  `(λx:Ref ⊤. !x) (ref 1)`, because `Ref Nat` is not a
+--  subtype of `Ref ⊤`. We can recover some of the lost
+--  expressiveness by introducing another type for
+--  *read-only* references, which we write `RefRO τ`.
+--
+--  Supporting read-only references takes three changes to
+--  the system.
+--
+--      Γ ⊢ t₁ ⦂ RefRO τ₁
+--      -----------------  (derefRO)
+--      Γ ⊢ !t₁ ⦂ τ₁
+--
+--      ----------------  (refRO_of_ref)
+--      Ref τ <: RefRO τ
+--
+--            τ₁ <: τ₂
+--      --------------------  (refRO)
+--      RefRO τ₁ <: RefRO τ₂
+--
+--  Now, our safe program typechecks: we read through a
+--  `RefRO ⊤` instead of a `Ref ⊤`:
+--
+--      -- (λx:Ref ⊤. !x) (ref 1) TYPE INCORRECT
+--      (λx:RefRO ⊤. !x) (ref 1) -- Ok!
+--
+--      let bob: Ref Student = ... in
+--      let age: RefRO Person → Nat = λp:RefRO Person. (!p).age in
+--      let x:Nat = age bob in
+--      bob.gpa := 2
+
+--  ### A Bit of History
+
+--  The Java programming language employs the unsound rule
+--  as applied to arrays of reference type:
+--
+--            τ₁ <: τ₂
+--      --------------------  (array)
+--      Array τ₁ <: Array τ₂
+--
+--  It addresses the unsoundness by inserting a dynamic
+--  check: the declared type of the contents of an array is
+--  included in its run-time representation, and any
+--  attempted run-time assignment to the array that is not a
+--  subtype of this type (as would be the case in our
+--  problematic example above) is rejected, resulting in a
+--  thrown exception. This approach makes the type system
+--  simpler, but at the cost of run-time overhead and the
+--  need to handle failures.
+
 end STLCRef
 
--- Source revision: 6fb6900, committed 2026-11-24 21:53 UTC
+-- Source revision: 75aefcb, committed 2026-12-01 21:50 UTC

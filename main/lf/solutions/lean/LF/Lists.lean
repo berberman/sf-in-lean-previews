@@ -984,7 +984,7 @@ theorem append_nil (l : NatList) :
     rw [cons_append, ih]
 
 theorem reverse_append (l₁ l₂ : NatList) :
-   (l₁ ++ l₂).reverse = l₂.reverse ++ l₁.reverse := by
+    (l₁ ++ l₂).reverse = l₂.reverse ++ l₁.reverse := by
   induction l₁ with
   | nil => rw [nil_append, reverse_nil, append_nil]
   | cons x l₁' ih =>
@@ -1348,4 +1348,4 @@ end PartialMap
 
 end Lists
 
--- Source revision: 6fb6900, committed 2026-11-24 21:53 UTC
+-- Source revision: 75aefcb, committed 2026-12-01 21:50 UTC

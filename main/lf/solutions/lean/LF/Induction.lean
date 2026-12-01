@@ -708,9 +708,9 @@ theorem add_comm' (n m : Nat) : n + m = m + n := by
 
 --  ## More Exercises
 
---  ### Exercise (1 star): mul_one ⭐
+--  ### Exercise (1 star): one_mul ⭐
 
-theorem mul_one (p : Nat) :
+theorem one_mul (p : Nat) :
     one * p = p := by
   induction p with
   | zero       => rw [mul_zero]
@@ -723,9 +723,9 @@ theorem mul_one (p : Nat) :
 --  the equality to the right side. To rewrite from right to left, use
 --  `rewrite [← h]` or `rw [← h]`, where `←` is entered as `\l` or `\<-`.
 
---  ### Exercise (2 stars): mul_two ⭐⭐
+--  ### Exercise (2 stars): two_mul ⭐⭐
 
-theorem mul_two (p : Nat) :
+theorem two_mul (p : Nat) :
     two * p = p + p := by
   induction p with
   | zero => rw [mul_zero, add_zero]
@@ -915,7 +915,7 @@ theorem bin_to_nat_pres_incr (b : Bin) :
     rw [incr_b0, binToNat_b0, binToNat_b1]
   | b1 b' ih =>
     rw [incr_b1, binToNat_b1, binToNat_b0, ih]
-    rw [mul_comm, mul_two, mul_comm, mul_two, add_assoc]
+    rw [mul_comm, two_mul, mul_comm, two_mul, add_assoc]
     rw [add_shuffle3 _ one]
 
 --  ### Exercise (3 stars): nat_bin_nat ⭐⭐⭐
@@ -1101,7 +1101,7 @@ theorem natToBin_two_mul n :
       RHS: doubleBin (natToBin (n' + 1)) = doubleBin (incr (natToBin n')).
       By double_incr_bin: = incr (incr (doubleBin (natToBin n'))). ✓
     -/
-    rw [mul_comm, mul_two] at *
+    rw [mul_comm, two_mul] at *
     rw [add_succ, succ_add]
     rw [natToBin_succ, natToBin_succ, natToBin_succ]
     rw [ih, ← double_incr_bin]
@@ -1126,4 +1126,4 @@ theorem bin_nat_bin (b : Bin) :
 end NatToBin
 end NatPlayground.Nat
 
--- Source revision: 6fb6900, committed 2026-11-24 21:53 UTC
+-- Source revision: 75aefcb, committed 2026-12-01 21:50 UTC

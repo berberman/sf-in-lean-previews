@@ -1020,8 +1020,8 @@
  "<code>NatPlayground.Nat.succ_mul (m n : Nat) : succ n * m = n * m + m</code>",
  "355":
  "<code>NatPlayground.Nat.add_shuffle3 (n m p : Nat) : n + m + p = n + p + m</code>",
- "354": "<code>NatPlayground.Nat.mul_two (p : Nat) : two * p = p + p</code>",
- "353": "<code>NatPlayground.Nat.mul_one (p : Nat) : one * p = p</code>",
+ "354": "<code>NatPlayground.Nat.two_mul (p : Nat) : two * p = p + p</code>",
+ "353": "<code>NatPlayground.Nat.one_mul (p : Nat) : one * p = p</code>",
  "352": "<code>n✝ + n = n + n✝</code>",
  "351": "<code>NatPlayground.Nat.add_comm' (n m : Nat) : n + m = m + n</code>",
  "350":

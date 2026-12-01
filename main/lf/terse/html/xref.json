@@ -6329,6 +6329,16 @@
         "A First Taste of Proofs",
         "Natural Numbers"]}},
      "address": "/Basics/"}],
+   "NatPlayground.Nat.one_mul":
+   [{"id": "NatPlayground___Nat___one_mul",
+     "data":
+     {"/Induction/#NatPlayground___Nat___one_mul":
+      {"display": "one_mul",
+       "context":
+       ["Logical Foundations",
+        "Induction: Proof by Induction",
+        "More Exercises"]}},
+     "address": "/Induction/"}],
    "NatPlayground.Nat.one_eq_succ_zero":
    [{"id": "NatPlayground___Nat___one_eq_succ_zero",
      "data":
@@ -6406,16 +6416,6 @@
         "Working with Numerals",
         "Multiplication"]}},
      "address": "/Basics/"}],
-   "NatPlayground.Nat.mul_one":
-   [{"id": "NatPlayground___Nat___mul_one",
-     "data":
-     {"/Induction/#NatPlayground___Nat___mul_one":
-      {"display": "mul_one",
-       "context":
-       ["Logical Foundations",
-        "Induction: Proof by Induction",
-        "More Exercises"]}},
-     "address": "/Induction/"}],
    "NatPlayground.Nat.mul_comm":
    [{"id": "NatPlayground___Nat___mul_comm",
      "data":

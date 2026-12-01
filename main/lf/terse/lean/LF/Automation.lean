@@ -790,4 +790,4 @@ theorem weak_pumping_star_app {α : Type} (s₁ s₂ : List α) (re : RegExp α)
 
 end RegExp
 
--- Source revision: 6fb6900, committed 2026-11-24 21:53 UTC
+-- Source revision: 75aefcb, committed 2026-12-01 21:50 UTC

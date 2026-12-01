@@ -984,9 +984,9 @@
  "38":
  "<code>Eq.{u_1} {α : Sort u_1} : α → α → Prop</code><span class=\"sep\"></span><code class=\"docstring\">The equality relation. It has one introduction rule, `Eq.refl`.\nWe use `a = b` as notation for `Eq a b`.\nA fundamental property of equality is that it is an equivalence relation.\n```\nvariable (α : Type) (a b c d : α)\nvariable (hab : a = b) (hcb : c = b) (hcd : c = d)\n\nexample : a = d :=\n  Eq.trans (Eq.trans hab (Eq.symm hcb)) hcd\n```\nEquality is much more than an equivalence relation, however. It has the important property that every assertion\nrespects the equivalence, in the sense that we can substitute equal expressions without changing the truth value.\nThat is, given `h1 : a = b` and `h2 : p a`, we can construct a proof for `p b` using substitution: `Eq.subst h1 h2`.\nExample:\n```\nexample (α : Type) (a b : α) (p : α → Prop)\n        (h1 : a = b) (h2 : p a) : p b :=\n  Eq.subst h1 h2\n\nexample (α : Type) (a b : α) (p : α → Prop)\n    (h1 : a = b) (h2 : p a) : p b :=\n  h1 ▸ h2\n```\nThe triangle in the second presentation is a macro built on top of `Eq.subst` and `Eq.symm`, and you can enter it by typing `\\t`.\nFor more information: [Equality](https://lean-lang.org/theorem_proving_in_lean4/quantifiers_and_equality.html#equality)\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `=` in identifiers is `eq`.</code>",
  "379": "<code>two * p' = p' + p'</code>",
- "378": "<code>NatPlayground.Nat.mul_two (p : Nat) : two * p = p + p</code>",
+ "378": "<code>NatPlayground.Nat.two_mul (p : Nat) : two * p = p + p</code>",
  "377": "<code>one * p' = p'</code>",
- "376": "<code>NatPlayground.Nat.mul_one (p : Nat) : one * p = p</code>",
+ "376": "<code>NatPlayground.Nat.one_mul (p : Nat) : one * p = p</code>",
  "375": "<code>n✝ + n = n + n✝</code>",
  "374": "<code>NatPlayground.Nat.add_comm' (n m : Nat) : n + m = m + n</code>",
  "373": "<code>NatPlayground.Nat.isZero (n : Nat) : Bool</code>",

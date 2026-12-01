@@ -355,9 +355,9 @@ sf_expect_failure_in
 
 --  ## More Exercises
 
---  ### Exercise (1 star): mul_one ⭐
+--  ### Exercise (1 star): one_mul ⭐
 
-theorem mul_one (p : Nat) :
+theorem one_mul (p : Nat) :
     one * p = p := by
   sorry
 
@@ -445,4 +445,4 @@ example (b : Bool) : (b || true) = true := by
 example (b c : Bool) : (b && c) = (c && b) := by
   cases b <;> cases c <;> rfl
 
--- Source revision: 6fb6900, committed 2026-11-24 21:53 UTC
+-- Source revision: 75aefcb, committed 2026-12-01 21:50 UTC

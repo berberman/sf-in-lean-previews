@@ -471,6 +471,11 @@ inductive Tm.IsValue : Tm → Prop :=
 
 attribute [StlcRefEval] Tm.IsValue.abs Tm.IsValue.nat Tm.IsValue.unit Tm.IsValue.loc_
 
+--  We write `loc_` rather than `loc` because `loc` is a keyword introduced
+--  by the `<{ ... }>` notation for references; the trailing underscore
+--  avoids a clash when naming this case in `induction`/ `cases`. The same
+--  applies to `ref_` below.
+--
 --  Extending substitution to handle the new syntax of terms is
 --  straightforward: substituting into a pointer leaves it unchanged.
 
@@ -525,7 +530,7 @@ def unexpandSubst : Unexpander := StlcCommon.Delab.unexpandSubst
 
 --  as an abbreviation for
 
---  (λX:Unit, !R) (R:=succ(!R))
+--  (λX:Unit. !R) (R:=succ(!R))
 
 --  This has the effect of reducing two expressions in order and returning
 --  the value of the second. Restricting the type of the first expression
@@ -564,7 +569,7 @@ sf_recall
 --
 --  For example, after reducing
 --
---      let R = ref 5 in
+--      let R = ref 4 in
 --      let S = R in
 --      S := 82;
 --      (!R)+1
@@ -576,9 +581,9 @@ sf_recall
 --  The possibility of aliasing can make programs with references quite
 --  tricky to reason about. For example, the expression
 --
---      R := 5; R := !S
+--      R := 4; R := !S
 --
---  assigns `5` to `R` and then immediately overwrites it with `S`'s
+--  assigns `4` to `R` and then immediately overwrites it with `S`'s
 --  current value; this has exactly the same effect as the single
 --  assignment
 --
@@ -589,7 +594,7 @@ sf_recall
 --
 --      let R = ref 0 in
 --      let S = R in
---      R := 5; R := !S
+--      R := 4; R := !S
 
 --  ### Shared State
 
@@ -681,7 +686,7 @@ sf_recall
 --  To look up an element of an array, we apply the function to the desired
 --  index.
 --
---      Lookup = λA:NatArray, λN:Nat. (!A) N
+--      Lookup = λA:NatArray. λN:Nat. (!A) N
 --
 --  The interesting part of the encoding is the `Update` function. It takes
 --  an array, an index, and a new value to be stored at that index, and it
@@ -691,7 +696,7 @@ sf_recall
 --  passes the lookup to the function that was previously stored in the
 --  reference.
 
---  Update = \A:NatArray, \M:Nat, \V:Nat,
+--  Update = λA:NatArray. λM:Nat. λV:Nat.
 --    let Oldf = !A in
 --    A := (λN:Nat. if Equal M N then V else Oldf N);
 
@@ -703,7 +708,7 @@ sf_recall
 
 --  If we defined `Update` more compactly like this
 --
---      Update = \A:NatArray, \M:Nat, \V:Nat,
+--      Update = λA:NatArray. λM:Nat. λV:Nat.
 --          A := (λN:Nat. if Equal M N then V else (!A) N);
 --
 --  would it behave the same?
@@ -909,15 +914,15 @@ theorem Store_get_set_neq (l₁ l₂ : Nat) (t : Tm) (ρ : Store) :
 --  To carry through this change, we first need to augment all of our
 --  existing reduction rules with stores:
 --
---                  value v₂
+--                  v₂.IsValue
 --      ---------------------------------- (appAbs)
---      (λx:τ₂,t₁) v₂ / ρ ⟶ [x:=v₂]t₁ / ρ
+--      (λx:τ₂.t₁) v₂ / ρ ⟶ [x:=v₂]t₁ / ρ
 --
 --                 t₁ / ρ ⟶ t₁' / ρ'
 --      --------------------------------   (app₁)
 --              t₁ t₂ / ρ ⟶ t₁' t₂ / ρ'
 --
---                 value v₁
+--                 v₁.IsValue
 --                 t₂ / ρ ⟶ t₂' / ρ'
 --      --------------------------------   (app₂)
 --              v₁ t₂ / ρ ⟶ v₁ t₂' / ρ'
@@ -968,6 +973,7 @@ theorem Store_get_set_neq (l₁ l₂ : Nat) (t : Tm) (ρ : Store) :
 --      ------------------------------ (assign₁)
 --      t₁ := t₂ / ρ ⟶ t₁' := t₂ / ρ'
 --
+--               v₁.IsValue
 --            t₂ / ρ ⟶ t₂' / ρ'
 --      ------------------------------ (assign₂)
 --      v₁ := t₂ / ρ ⟶ v₁ := t₂' / ρ'
@@ -976,6 +982,7 @@ theorem Store_get_set_neq (l₁ l₂ : Nat) (t : Tm) (ρ : Store) :
 --  form `l:=v`, which we execute by updating the store to make location
 --  `l` contain `v`:
 --
+--                 v.IsValue
 --               l < ρ.length
 --      -------------------------------- (assign)
 --      loc l := v / ρ ⟶ unit / [l:=v]ρ
@@ -996,6 +1003,7 @@ theorem Store_get_set_neq (l₁ l₂ : Nat) (t : Tm) (ρ : Store) :
 --  of the current store — i.e., location `ρ.length` — and yield a new
 --  store that extends `ρ` with the new value `v`.
 --
+--                 v.IsValue
 --      -------------------------------- (refValue)
 --      ref v / ρ ⟶ loc ρ.length / ρ, v
 --
@@ -1184,7 +1192,7 @@ abbrev Context := PartialMap String Ty
 
 --  λX:Nat. (!(loc 1)) X, λX:Nat. (!(loc 0)) X
 
---  ### Exercise (3 stars): cyclic_store ⭐⭐⭐
+--  ### Exercise (3 stars): cyclic_store (Manually graded) ⭐⭐⭐
 
 --  Can you find a term whose reduction will create this particular cyclic
 --  store?
@@ -1199,6 +1207,9 @@ theorem cyclic_store:
         R₀ := (λX:Nat. (!R₁) X))
       (ref (λX:Nat. (!R₀) X)))
     (ref (λX:Nat. X)) }>
+    -- `let R₀ : Ref (Nat → Nat) = ref (λX:Nat. X) in`
+    -- `let R₁ : Ref (Nat → Nat) = ref (λX:Nat. (!R₀) X) in`
+    -- `R₀ := (λX:Nat. (!R₁) X)`
   repeat
     apply Multi.step
     solve_by_elim using StlcRefEval
@@ -1809,8 +1820,8 @@ theorem store_weakening {Γ : Context} {δ δ' : StoreTy} {t : Tm} {τ : Ty}
 
 --  We can use the `store_weakening` lemma to prove that if a store is well
 --  typed with respect to a store typing, then the store extended with a
---  new term `τ` will still be well typed with respect to the store typing
---  extended with `τ`'s type.
+--  new term `t₁` will still be well typed with respect to the store typing
+--  extended with `t₁`'s type, `τ₁`.
 
 theorem store_well_typed_app {δ : StoreTy} {ρ : Store} {t₁ : Tm} {τ₁ : Ty}
   (hStoreTy : δ ⊢ ρ)
@@ -1849,14 +1860,16 @@ theorem preservation {δ : StoreTy} {t t' : Tm} {τ : Ty} {ρ ρ' : Store}
 
     generalize heq : (∅ : Context) = Γ at hTy
     -- discharge the goals where `t` doesn't step
-    induction hTy generalizing t' with (subst_vars; try (inversion hEval; done))
+    induction hTy generalizing t' with (
+      subst_vars; try (inversion hEval; done))
     | app h₁ h₂ ih₁ ih₂ =>
       inversion hEval with
       | appAbs =>
         inversion h₁ with | abs h =>
         exists δ; constructor
         apply extends_refl; constructor
-        apply_rules [substitution_preserves_typing, extends_refl] using StlcRefTyping
+        apply_rules [substitution_preserves_typing, extends_refl]
+          using StlcRefTyping
         assumption
       | app₁ hs =>
         have ⟨δ', hExt, hTy', hStoreTy'⟩ := ih₁ hs rfl
@@ -1990,7 +2003,8 @@ theorem preservation {δ : StoreTy} {t t' : Tm} {τ : Ty} {ρ ρ' : Store}
 --  This proof is pretty long, and once again, with judicious use of
 --  automation, we can make it much shorter:
 
-theorem preservation_shorter {δ : StoreTy} {t t' : Tm} {τ : Ty} {ρ ρ' : Store}
+theorem preservation_shorter {δ : StoreTy} {t t' : Tm} {τ : Ty}
+  {ρ ρ' : Store}
   (hTy : <{ ∅ / δ ⊢ t ⦂ τ }>)
   (hStoreTy : δ ⊢ ρ)
   (hEval : t / ρ ⟶ t' / ρ') :
@@ -2006,11 +2020,13 @@ theorem preservation_shorter {δ : StoreTy} {t t' : Tm} {τ : Ty} {ρ ρ' : Stor
         (try
           -- same trick as in the progress proof above, to get
           -- around our unnamed `ih`
-          obtain ⟨δ', hExt, hTy', hStoreTy'⟩ : ∃ δ', Extends δ' δ ∧ _ ∧ (δ' ⊢ ρ') := by
+          obtain ⟨δ', hExt, hTy', hStoreTy'⟩ :
+              ∃ δ', Extends δ' δ ∧ _ ∧ (δ' ⊢ ρ') := by
             solve_by_elim
           exists δ'; constructor
           assumption; constructor
-          constructor <;> solve_by_elim [store_weakening] using StlcRefTyping
+          constructor <;>
+            solve_by_elim [store_weakening] using StlcRefTyping
           assumption) <;>
         -- handle the cases where the store doesn't grow
         (try
@@ -2231,8 +2247,8 @@ theorem loop_fun_step_self :
 
 --  Use the above ideas to implement a factorial function in STLC with
 --  references. (There is no need to prove formally that it really behaves
---  like the factorial. Just uncomment the example below to make sure it
---  gives the correct result when applied to the argument `4`.)
+--  like the factorial. Just finish the example below to make sure it gives
+--  the correct result when applied to the argument `4`.)
 
 def factorial : Tm :=
   (
@@ -2255,6 +2271,319 @@ theorem factorial_4 : ∃ (ρ : Store), <{ factorial 4 }> / [] ⟶* .const 24 / 
 
 end RefsAndNontermination
 
+--  ## References and Subtyping
+
+--  How do references fit in a type system with Subtyping, as is commonly
+--  used in object-oriented languages?
+
+--  ### Recalling Subtyping
+
+--  Recall the grammar of types `τ`, so far built from `Nat`, `Unit`, arrow
+--  types, and reference types. We extend it with one more base type, `⊤`,
+--  the maximum element of the subtype relation:
+
+--  τ ::= ...    (other forms unchanged)
+--      | ⊤
+
+--  Recall (from Subtyping) the subsumption rule, which lets a term be used
+--  at a supertype of its derived type:
+--
+--      Γ ⊢ t₁ ⦂ τ₁
+--       τ₁ <: τ₂
+--      -----------  (sub)
+--      Γ ⊢ t₁ ⦂ τ₂
+--
+--  Also recall the subtyping rules for these types `τ`: reflexivity and
+--  transitivity, the rule for `⊤`, and the rule for arrow types, which is
+--  contravariant in the argument type and covariant in the result type.
+--
+--            σ <: υ
+--            υ <: τ
+--            ------        (trans)
+--            σ <: τ
+--
+--            ------        (refl)
+--            τ <: τ
+--
+--            ------        (⊤)
+--            σ <: ⊤
+--
+--           τ₁ <: σ₁
+--           σ₂ <: τ₂
+--      ------------------  (arrow)
+--      σ₁ → σ₂ <: τ₁ → τ₂
+
+--  ### Subtyping Reference Types
+
+--  What should the subtyping rule for `Ref τ` be? A good guess is to treat
+--  `Ref` covariantly.
+--
+--          τ <: τ'
+--      ---------------  (ref_co_wrong)
+--      Ref τ <: Ref τ'
+--
+--  That is, one reference type is a subtype of another if the types of
+--  their contents are subtypes. Intuitive as it seems, this rule unsound.
+--  To see why, consider the following function, which has type
+--  `Ref ⊤ → ⊤ → Unit`.
+--
+--      λx:Ref ⊤. λy:⊤. x := y
+--
+--  Now consider a program that uses the function:
+--
+--      let f:Ref ⊤ → ⊤ → Unit = λx:Ref ⊤. λy:⊤. x := y in
+--      let x:Ref (Unit → Unit) = ref (λx:Unit. x) in
+--      f x 1
+--
+--  This program typechecks. The term `ref (λx:Unit. x)` has type
+--  `Ref (Unit → Unit)`, and rule `ref_co_wrong` lets us treat that as a
+--  subtype of `Ref ⊤`, so the call `f x` is well typed. While the program
+--  evaluates safely (producing a unit value), it seems fishy: we
+--  initialized the reference with a function, but then assigned to it a
+--  number. Could this go wrong? Yes, it can, as we can see by extending
+--  the program:
+--
+--      let f:Ref ⊤ → ⊤ → Unit = λx:Ref ⊤. λy:⊤. x := y in
+--      let x:Ref (Unit → Unit) = ref (λx:Unit. x) in
+--      f x 1;
+--      !x ()
+--
+--  This program also typechecks: variable `x` has type
+--  `Ref (Unit →
+--  Unit)`, so `!x` is a function that takes a `Unit`, and
+--  thus `!x ()` typechecks, and the whole program has type `Unit`. But the
+--  program will get stuck when evaluated, because the value in the
+--  location pointed to by `x` is the number `1`, not a function, as a
+--  result of the assignment on the line above!
+--
+--  What happened?
+--
+--  A good way to think about it is that the rule `(ref_co_wrong)` is only
+--  sound in contexts in which the location is *read*. It is safe to
+--  dereference a location of type `Ref Nat` in a context expecting a
+--  `Ref ⊤`, because dereferencing the storage produces a `Nat`, which (by
+--  subtyping) can be used wherever a `⊤` is needed. What happened in our
+--  example is that we applied this rule in a context where the location is
+--  *written*. The assignment can violate the assumptions made about the
+--  type of the same location at other places in the typing derivation: one
+--  point in the derivation treats the location's type as
+--  `Ref Nat <: Ref ⊤` (the call to `f x 1`), but another treats it as
+--  `Ref (Nat → Nat) <: Ref ⊤`. The problem is that `f` acts on its
+--  assumption and writes the contents of the location, which then breaks
+--  the assumption made at the other program point.
+--
+--  The solution is to change the subtyping rule for references to be
+--  *invariant*:
+--
+--          τ₁ = τ₂
+--      ----------------  (ref)
+--      Ref τ₁ <: Ref τ₂
+
+--  ### Read-Only References
+
+--  The invariant rule prevents our problematic program, but prevents some
+--  safe programs like `(λx:Ref ⊤. !x) (ref 1)`, because `Ref Nat` is not a
+--  subtype of `Ref ⊤`. We can recover some of the lost expressiveness by
+--  introducing another type for *read-only* references, which we write
+--  `RefRO τ`.
+--
+--  This may seem like a strange solution: Why would we want a reference we
+--  can't write through, when the whole point of references is mutation?
+--  The reason is that we get subtyping (covariant) polymorphism for code
+--  that only ever reads references, while still allowing references to be
+--  written to in other contexts. This is the same idea behind giving a
+--  function parameter the type `const T*` in C, or the type `&T` in Rust:
+--  the callee's view of the data is restricted to reading, but the caller
+--  retains the object's full capabilities (when the call returns).
+--
+--  Supporting read-only references takes three changes to the system.
+--
+--  First, change the typing rule for `!t` to require `t` to have type
+--  `RefRO τ` instead of `Ref τ`. The other reference typing rules are
+--  unchanged.
+--
+--      Γ ⊢ t₁ ⦂ RefRO τ₁
+--      -----------------  (derefRO)
+--      Γ ⊢ !t₁ ⦂ τ₁
+--
+--  Second, add a subtyping rule that says every reference is also a
+--  read-only reference.
+--
+--      ----------------  (refRO_of_ref)
+--      Ref τ <: RefRO τ
+--
+--  Third, add a subtyping rule making `RefRO` covariant, since a read-only
+--  reference is only ever read from.
+--
+--            τ₁ <: τ₂
+--      --------------------  (refRO)
+--      RefRO τ₁ <: RefRO τ₂
+--
+--  Now, our safe program typechecks: we read through a `RefRO ⊤` instead
+--  of a `Ref ⊤`:
+--
+--      -- (λx:Ref ⊤. !x) (ref 1) TYPE INCORRECT
+--      (λx:RefRO ⊤. !x) (ref 1) -- Ok!
+--
+--  The argument `ref 1` has type `Ref Nat`; rule `refRO_of_ref` gives
+--  `Ref
+--  Nat <: RefRO Nat`, and rule `refRO` together with transitivity
+--  gives `RefRO Nat <: RefRO ⊤`, so the application typechecks by
+--  subsumption. The body `!x` then typechecks by the new `derefRO` rule.
+--
+--  Here is a more realistic illustration of the idiom described above,
+--  reusing the `Person`/`Student` records from Subtyping, where
+--  `Student <: Person`:
+--
+--      let bob: Ref Student = ... in
+--      let age: RefRO Person → Nat = λp:RefRO Person. (!p).age in
+--      let x:Nat = age bob in
+--      bob.gpa := 2
+--
+--  The application `age bob` typechecks because we can prove that
+--  `bob : RefRO Person`, as required by the application, by subsumption:
+--  Subtyping rule `refRO_of_ref` gives `Ref Student <: RefRO Student`, and
+--  since `Student <: Person`, rule `refRO` gives
+--  `RefRO Student <: RefRO Person`; by transitivity,
+--  `Ref Student <: RefRO Person`. Crucially, this application does not
+--  affect the typing of `bob` after the call; it still has type
+--  `Ref Student`, so we can assign to `gpa` from `bob`, which we could not
+--  do if it had type `RefRO Person` rather than type `Ref Student`.
+
+--  ### Exercise (2 stars): refro_soundness_informal (Optional, Manually graded) ⭐⭐
+
+--  Give an informal argument for why the extension with `RefRO` is sound.
+--  What invariant on the store typing is needed for `Progress`, and must
+--  be preserved by `Preservation`?
+
+--  The store-typing invariant does not need to change at all. Recall that
+--  a store `ρ` is well typed with respect to a store typing `δ` — written
+--  `δ ⊢ ρ` — when every location `l` satisfies `∅ / δ ⊢ ρ[l] ⦂ δ[l]` under
+--  the (now subtyping-enriched) typing relation `⊢`. Because `⊢` already
+--  includes the rule of subsumption, this already says that `ρ[l]` has
+--  **at least** type `δ[l]` — exactly the same definition used before
+--  subtyping was added.
+--
+--  `progress` only needs `δ ⊢ ρ` to guarantee that whenever a derivation
+--  bottoms out at `loc l`, `l` is actually a valid index into `ρ`, so that
+--  `!(loc l)` and `loc l := v` can always take a step. Adding `RefRO` does
+--  not change which terms elaborate to a `loc l` in the first place, so
+--  this part of the argument is untouched.
+--
+--  Preservation is where the real argument is needed, for the new
+--  `derefRO` case. Any derivation of `t ⦂ RefRO τ` for a `t` that reduces
+--  to `loc l` must, by induction on the derivation, bottom out at
+--  `loc l ⦂ Ref δ[l]` — the only rule that directly types a location —
+--  followed by `refRO_of_ref` and then some number of `refRO`/`trans`
+--  steps. Each `refRO` step only **widens** the type, so the net effect is
+--  `δ[l] <: τ`. Since `ρ` is well typed, `ρ[l]` has type `δ[l]`, and
+--  `δ[l] <: τ` lets subsumption give `ρ[l]` type `τ` as well — exactly
+--  what `derefRO` needs. Because `Ref` itself stays invariant, the
+--  `assign` case is untouched: whatever is written at `loc l` still has
+--  (exactly) type `δ[l]`, so `δ ⊢ ρ` continues to hold after the step.
+
+--  ### Exercise (3 stars): refwo_design (Optional, Manually graded) ⭐⭐⭐
+
+--  Suppose we added a dual, *write-only* reference type, `RefWO τ`, which
+--  permits assignment but not dereference.
+--  1. What should be the subtyping rule for `RefWO` itself?
+--  2. What should be the subtyping rule relating `Ref` and `RefWO`, and
+--     how does the typing rule for assignment need to change?
+--  3. Give an example program that typechecks using these new rules but
+--     would not typecheck without them.
+--  4. Give an informal argument for why these new rules are sound.
+
+--  1. A write-only reference is used only to accept values, so it should
+--     be *contravariant*: a reference that accepts at least `τ₁`-typed
+--     writes can safely be treated as one that only ever accepts narrower
+--     `τ₂`-typed writes, whenever `τ₂ <: τ₁`.
+--
+--            τ₂ <: τ₁
+--      --------------------  (refWO)
+--      RefWO τ₁ <: RefWO τ₂
+--
+--  2. Every reference is also a write-only reference:
+--
+--      ----------------  (refWO_of_ref)
+--      Ref τ <: RefWO τ
+--
+--  The typing rule for assignment now requires `t₁` to have type
+--  `RefWO τ₂` instead of `Ref τ₂` (mirroring how `!t` came to require
+--  `RefRO τ`):
+--
+--      Γ ⊢ t₁ ⦂ RefWO τ₂
+--      Γ ⊢ t₂ ⦂ τ₂
+--      -------------------  (assignWO)
+--      Γ ⊢ t₁ := t₂ ⦂ Unit
+--
+--  3. Without `RefWO`, the only way to type an assignment is to use a
+--     reference's exact `Ref` type. With `RefWO` it is more expressive.
+--     For example:
+--
+--      let f:RefWO Nat → Unit = λx:RefWO Nat. x := 5 in
+--      let r:Ref ⊤ = ref (λz:Unit. z) in
+--      f r
+--
+--  Typing `r`'s initial value `λz:Unit. z` at `⊤` (by subsumption, since
+--  `Unit → Unit <: ⊤`) before applying the `ref` rule gives `r ⦂ Ref ⊤`.
+--  Then `Ref ⊤ <: RefWO ⊤` by `refWO_of_ref`, and `RefWO ⊤ <: RefWO Nat`
+--  by `refWO` (since `Nat <: ⊤`), so `r` typechecks as `f`'s argument, and
+--  the function writes `5` into the location. This call would not have
+--  been allowed before, i.e., in which `f` is typed as `Ref Nat → Unit`,
+--  the invariant (ref) rule would *not* allow `Ref ⊤ <: Ref Nat`.
+--
+--  What stops us from also reading back through `r`, after the assignment
+--  by `f`, and hitting the same problem as before? `r` has one static type
+--  fixed when it was constructed — individual occurrences may raise that
+--  type further by subsumption, but none can recover a narrower type like
+--  `Ref (Nat → Nat)`. This means we cannot typecheck the problematic
+--  program, slightly adjusted to add the `RefWO` type:
+--
+--      let f:RefWO Nat → Unit = λx:RefWO Nat. x := 5 in
+--      let r:Ref ⊤ = ref (λz:Unit. z) in
+--      f r;
+--      !r ()
+--
+--  For `!r ()` to typecheck, `r` would need some type `RefRO (τ' → τ'')`.
+--  But the only type reachable from `r`'s fixed `Ref ⊤` is `RefRO ⊤` (via
+--  `refRO_of_ref`), and `⊤` is not a subtype of any arrow type, so no
+--  `refRO` step can narrow it to one. The capability that let us write
+--  through `r` and a function-typed read of `r` are mutually exclusive in
+--  the same scope.
+--  4. The argument mirrors the one for `RefRO`. Following any derivation
+--     of `t ⦂ RefWO τ` for a `t` reducing to `loc l` back to the `loc`
+--     rule, through `refWO_of_ref` and any number of `refWO`/`trans`
+--     steps, each `refWO` step only **narrows** the type, so the net
+--     effect is `τ <: δ[l]`. When `assignWO` is then used to write a
+--     `τ₂`-typed value with `τ₂ <: τ`, transitivity gives `τ₂ <: δ[l]`, so
+--     by subsumption the value written also has type `δ[l]` — exactly what
+--     `δ ⊢ ρ` requires at `l` after the step. Since `Ref` is unchanged and
+--     still invariant, a location's **declared** type `δ[l]` is never
+--     altered, only the type of the (always compatible) value stored
+--     there, so `δ ⊢ ρ` is preserved exactly as before.
+
+--  ### A Bit of History
+
+--  The challenge of subtyping mutable locations has an interesting
+--  history. Early versions of the object-oriented programming language
+--  Eiffel had the incorrect, covariant subtyping rule for references
+--  (among other subtyping errors; see Cook (1989)).
+--
+--  The Java programming language employs the unsound rule as applied to
+--  arrays of reference type:
+--
+--            τ₁ <: τ₂
+--      --------------------  (array)
+--      Array τ₁ <: Array τ₂
+--
+--  It addresses the unsoundness by inserting a dynamic check: the declared
+--  type of the contents of an array is included in its run-time
+--  representation, and any attempted run-time assignment to the array that
+--  is not a subtype of this type (as would be the case in our problematic
+--  example above) is rejected, resulting in a thrown exception. This
+--  approach makes the type system simpler, but at the cost of run-time
+--  overhead and the need to handle failures.
+
 --  ## Additional Exercises
 
 --  ### Exercise (5 stars): garbage_collector (Optional) ⭐⭐⭐⭐⭐
@@ -2267,4 +2596,4 @@ end RefsAndNontermination
 
 end STLCRef
 
--- Source revision: 6fb6900, committed 2026-11-24 21:53 UTC
+-- Source revision: 75aefcb, committed 2026-12-01 21:50 UTC

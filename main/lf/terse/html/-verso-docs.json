@@ -1191,7 +1191,7 @@
  "<code>NatPlayground.Nat.succ_mul (m n : Nat) : succ n * m = n * m + m</code>",
  "221":
  "<code>NatPlayground.Nat.add_shuffle3 (n m p : Nat) : n + m + p = n + p + m</code>",
- "220": "<code>NatPlayground.Nat.mul_one (p : Nat) : one * p = p</code>",
+ "220": "<code>NatPlayground.Nat.one_mul (p : Nat) : one * p = p</code>",
  "22":
  "<code>Decidable (p : Prop) : Type</code><span class=\"sep\"></span><code class=\"docstring\">Either a proof that `p` is true or a proof that `p` is false. This is equivalent to a `Bool` paired\nwith a proof that the `Bool` is `true` if and only if `p` is true.\n\n`Decidable` instances are primarily used via `if`-expressions and the tactic `decide`. In\nconditional expressions, the `Decidable` instance for the proposition is used to select a branch. At\nrun time, this case distinction code is identical to that which would be generated for a\n`Bool`-based conditional. In proofs, the tactic `decide` synthesizes an instance of `Decidable p`,\nattempts to reduce it to `isTrue h`, and then succeeds with the proof `h` if it can.\n\nBecause `Decidable` carries data, when writing `@[simp]` lemmas which include a `Decidable` instance\non the LHS, it is best to use `{_ : Decidable p}` rather than `[Decidable p]` so that non-canonical\ninstances can be found via unification rather than instance synthesis.\n</code>",
  "219": "<code>NatPlayground.Nat.isZero (n : Nat) : Bool</code>",

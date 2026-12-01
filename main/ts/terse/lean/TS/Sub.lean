@@ -1077,7 +1077,7 @@ theorem progress (t : Tm) (τ : Ty) (h : <{ ∅ ⊢ t ⦂ τ }>) :
 --    follows from `rfl`.
 --  - If the last step of the derivation is a use of `sub`
 --    then there is a type `σ` such that `σ <: τ` and
---    `Γ ⊢ λx : σ₁, t₂ ⦂ σ`. The IH for the typing
+--    `Γ ⊢ λx : σ₁. t₂ ⦂ σ`. The IH for the typing
 --    subderivation tells us that there is some type `σ₂`
 --    with `σ₁ → σ₂ <: σ` and `x↦σ₁; Γ ⊢ t₂ ⦂ σ₂`. Picking
 --    type `σ₂` gives us what we need, since `σ₁ → σ₂ <: τ`
@@ -1273,4 +1273,4 @@ theorem preservation {t t' : Tm} {τ : Ty}
 
 end StlcSub
 
--- Source revision: 6fb6900, committed 2026-11-24 21:53 UTC
+-- Source revision: 75aefcb, committed 2026-12-01 21:50 UTC

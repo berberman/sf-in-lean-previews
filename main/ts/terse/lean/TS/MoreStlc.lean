@@ -40,6 +40,7 @@ import SFLCompat
 --      ------------------------------------  (let₁)
 --      let x = t₁ in t₂ ⟶ let x = t₁' in t₂
 --
+--                 v₁.IsValue
 --      -------------------------------       (letValue)
 --      let x = v₁ in t₂ ⟶ [x := v₁] t₂
 --
@@ -81,6 +82,7 @@ import SFLCompat
 --      ------------------  (pair₁)
 --      (t₁,t₂) ⟶ (t₁',t₂)
 --
+--           v₁.IsValue
 --           t₂ ⟶ t₂'
 --      ------------------  (pair₂)
 --      (v₁,t₂) ⟶ (v₁,t₂')
@@ -89,6 +91,8 @@ import SFLCompat
 --        --------------    (fst₁)
 --        fst t ⟶ fst t'
 --
+--          v₁.IsValue
+--          v₂.IsValue
 --       ----------------   (fstPair)
 --       fst (v₁,v₂) ⟶ v₁
 --
@@ -96,6 +100,8 @@ import SFLCompat
 --        --------------    (snd₁)
 --        snd t ⟶ snd t'
 --
+--          v₁.IsValue
+--          v₂.IsValue
 --       ----------------   (sndPair)
 --       snd (v₁,v₂) ⟶ v₂
 --
@@ -174,7 +180,7 @@ import SFLCompat
 --
 --      Div ⦂ Nat → Nat → (Nat + Unit)
 --      Div =
---        λX:Nat. λY:Nat,
+--        λX:Nat. λY:Nat.
 --          if iszero Y then
 --            inr unit
 --          else
@@ -184,7 +190,7 @@ import SFLCompat
 --
 --      GetNat ⦂ Nat + Bool → Nat
 --      GetNat =
---        λX:Nat + Bool,
+--        λX:Nat + Bool.
 --          case X of
 --            inl N => N
 --          | inr B => if B then 1 else 0
@@ -218,10 +224,12 @@ import SFLCompat
 --           case t of inl x₁ => t₁ | inr x₂ => t₂ ⟶
 --           case t' of inl x₁ => t₁ | inr x₂ => t₂
 --
+--                       v₁.IsValue
 --      -------------------------------------------------  (caseInl)
 --      case (inl τ₂ v₁) of inl x₁ => t₁ | inr x₂ => t₂ ⟶
 --                        [x₁ := v₁]t₁
 --
+--                       v₂.IsValue
 --      -------------------------------------------------  (caseInr)
 --      case (inr τ₁ v₂) of inl x₁ => t₁ | inr x₂ => t₂ ⟶
 --                        [x₂ := v₂]t₂
@@ -330,6 +338,7 @@ import SFLCompat
 --                    --------------------                 (cons₁)
 --                    t₁ :: t₂ ⟶ t₁' :: t₂
 --
+--                          v₁.IsValue
 --                          t₂ ⟶ t₂'
 --                    --------------------                 (cons₂)
 --                    v₁ :: t₂ ⟶ v₁ :: t₂'
@@ -342,6 +351,8 @@ import SFLCompat
 --      ------------------------------------------------   (listCaseNil)
 --      (case nil τ₁ of nil => t₂ | xh :: xt => t₃) ⟶ t₂
 --
+--                        vh.IsValue
+--                        vt.IsValue
 --      -------------------------------------------------  (listCaseCons)
 --      (case (vh :: vt) of nil => t₂ | xh :: xt => t₃) ⟶
 --                     [xh:=vh][xt:=vt] t₃
@@ -1182,4 +1193,4 @@ attribute [ExtStlcEval] Tm.IsValue.abs Tm.IsValue.nat Tm.IsValue.sumInl
 
 end StlcExtended
 
--- Source revision: 6fb6900, committed 2026-11-24 21:53 UTC
+-- Source revision: 75aefcb, committed 2026-12-01 21:50 UTC

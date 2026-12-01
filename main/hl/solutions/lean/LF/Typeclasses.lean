@@ -327,6 +327,9 @@ instance (priority := low) instNatbeq : BEq Nat where
 
 #eval @List.elemPoly Nat instNatbeq 1 [1,2,3]
 
+--  Output:
+--    true
+
 --  ### Exercise (1 star): List.elem_poly_eq_elem_nat ⭐
 
 --  Prove that `List.elemPoly` agrees with `List.elemNat` when specialized
@@ -1613,4 +1616,4 @@ sf_experiment
 
 end Reflection
 
--- Source revision: 6fb6900, committed 2026-11-24 21:53 UTC
+-- Source revision: 75aefcb, committed 2026-12-01 21:50 UTC

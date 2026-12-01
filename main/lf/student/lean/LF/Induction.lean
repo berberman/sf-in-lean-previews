@@ -644,9 +644,9 @@ theorem add_comm' (n m : Nat) : n + m = m + n := by
 
 --  ## More Exercises
 
---  ### Exercise (1 star): mul_one ⭐
+--  ### Exercise (1 star): one_mul ⭐
 
-theorem mul_one (p : Nat) :
+theorem one_mul (p : Nat) :
     one * p = p := by
   sorry
 
@@ -657,9 +657,9 @@ theorem mul_one (p : Nat) :
 --  the equality to the right side. To rewrite from right to left, use
 --  `rewrite [← h]` or `rw [← h]`, where `←` is entered as `\l` or `\<-`.
 
---  ### Exercise (2 stars): mul_two ⭐⭐
+--  ### Exercise (2 stars): two_mul ⭐⭐
 
-theorem mul_two (p : Nat) :
+theorem two_mul (p : Nat) :
     two * p = p + p := by
   sorry
 
@@ -941,4 +941,4 @@ theorem bin_nat_bin (b : Bin) :
 end NatToBin
 end NatPlayground.Nat
 
--- Source revision: 6fb6900, committed 2026-11-24 21:53 UTC
+-- Source revision: 75aefcb, committed 2026-12-01 21:50 UTC

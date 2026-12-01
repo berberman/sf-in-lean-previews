@@ -938,7 +938,7 @@ theorem append_nil (l : NatList) :
   sorry
 
 theorem reverse_append (l₁ l₂ : NatList) :
-   (l₁ ++ l₂).reverse = l₂.reverse ++ l₁.reverse := by
+    (l₁ ++ l₂).reverse = l₂.reverse ++ l₁.reverse := by
   sorry
 
 --  An *involution* is a function that is its own inverse. That is,
@@ -1233,4 +1233,4 @@ end PartialMap
 
 end Lists
 
--- Source revision: 6fb6900, committed 2026-11-24 21:53 UTC
+-- Source revision: 75aefcb, committed 2026-12-01 21:50 UTC

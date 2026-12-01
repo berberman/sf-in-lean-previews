@@ -1517,6 +1517,89 @@
         "number": "9"},
        {"title": "Typing", "shortTitle": null, "number": "4"}]},
      "address": "/References/"}],
+   "Type-Systems--References___-Typing-Mutable-References--References-and-Subtyping--Subtyping-Reference-Types":
+   [{"id":
+     "Type-Systems--References___-Typing-Mutable-References--References-and-Subtyping--Subtyping-Reference-Types",
+     "data":
+     {"title": "Subtyping Reference Types",
+      "shortTitle": null,
+      "sectionNum": "9.7.2.",
+      "searchPriority": 50,
+      "context":
+      [{"title": "Type Systems", "shortTitle": null, "number": null},
+       {"title": "References: Typing Mutable References",
+        "shortTitle": null,
+        "number": "9"},
+       {"title": "References and Subtyping", "shortTitle": null, "number": "7"},
+       {"title": "Subtyping Reference Types",
+        "shortTitle": null,
+        "number": "2"}]},
+     "address": "/References/"}],
+   "Type-Systems--References___-Typing-Mutable-References--References-and-Subtyping--Recalling-Subtyping":
+   [{"id":
+     "Type-Systems--References___-Typing-Mutable-References--References-and-Subtyping--Recalling-Subtyping",
+     "data":
+     {"title": "Recalling Subtyping",
+      "shortTitle": null,
+      "sectionNum": "9.7.1.",
+      "searchPriority": 50,
+      "context":
+      [{"title": "Type Systems", "shortTitle": null, "number": null},
+       {"title": "References: Typing Mutable References",
+        "shortTitle": null,
+        "number": "9"},
+       {"title": "References and Subtyping", "shortTitle": null, "number": "7"},
+       {"title": "Recalling Subtyping", "shortTitle": null, "number": "1"}]},
+     "address": "/References/"}],
+   "Type-Systems--References___-Typing-Mutable-References--References-and-Subtyping--Read-Only-References":
+   [{"id":
+     "Type-Systems--References___-Typing-Mutable-References--References-and-Subtyping--Read-Only-References",
+     "data":
+     {"title": "Read-Only References",
+      "shortTitle": null,
+      "sectionNum": "9.7.3.",
+      "searchPriority": 50,
+      "context":
+      [{"title": "Type Systems", "shortTitle": null, "number": null},
+       {"title": "References: Typing Mutable References",
+        "shortTitle": null,
+        "number": "9"},
+       {"title": "References and Subtyping", "shortTitle": null, "number": "7"},
+       {"title": "Read-Only References", "shortTitle": null, "number": "3"}]},
+     "address": "/References/"}],
+   "Type-Systems--References___-Typing-Mutable-References--References-and-Subtyping--A-Bit-of-History":
+   [{"id":
+     "Type-Systems--References___-Typing-Mutable-References--References-and-Subtyping--A-Bit-of-History",
+     "data":
+     {"title": "A Bit of History",
+      "shortTitle": null,
+      "sectionNum": "9.7.4.",
+      "searchPriority": 50,
+      "context":
+      [{"title": "Type Systems", "shortTitle": null, "number": null},
+       {"title": "References: Typing Mutable References",
+        "shortTitle": null,
+        "number": "9"},
+       {"title": "References and Subtyping", "shortTitle": null, "number": "7"},
+       {"title": "A Bit of History", "shortTitle": null, "number": "4"}]},
+     "address": "/References/"}],
+   "Type-Systems--References___-Typing-Mutable-References--References-and-Subtyping":
+   [{"id":
+     "Type-Systems--References___-Typing-Mutable-References--References-and-Subtyping",
+     "data":
+     {"title": "References and Subtyping",
+      "shortTitle": null,
+      "sectionNum": "9.7.",
+      "searchPriority": 50,
+      "context":
+      [{"title": "Type Systems", "shortTitle": null, "number": null},
+       {"title": "References: Typing Mutable References",
+        "shortTitle": null,
+        "number": "9"},
+       {"title": "References and Subtyping",
+        "shortTitle": null,
+        "number": "7"}]},
+     "address": "/References/"}],
    "Type-Systems--References___-Typing-Mutable-References--References-and-Nontermination":
    [{"id":
      "Type-Systems--References___-Typing-Mutable-References--References-and-Nontermination",
@@ -1981,14 +2064,14 @@
      "data":
      {"title": "Additional Exercises",
       "shortTitle": null,
-      "sectionNum": "9.7.",
+      "sectionNum": "9.8.",
       "searchPriority": 50,
       "context":
       [{"title": "Type Systems", "shortTitle": null, "number": null},
        {"title": "References: Typing Mutable References",
         "shortTitle": null,
         "number": "9"},
-       {"title": "Additional Exercises", "shortTitle": null, "number": "7"}]},
+       {"title": "Additional Exercises", "shortTitle": null, "number": "8"}]},
      "address": "/References/"}],
    "Type-Systems--Preface--Welcome":
    [{"id": "Type-Systems--Preface--Welcome",
