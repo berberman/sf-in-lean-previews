@@ -2070,4 +2070,4 @@ theorem hoare_havoc_weakest (p q : Assertion) (x : Ident)
 
 end HimpHoare2
 
--- Source revision: 75aefcb, committed 2026-12-01 21:50 UTC
+-- Source revision: d51ebcd, committed 2026-12-03 13:24 UTC

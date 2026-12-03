@@ -1913,4 +1913,4 @@ theorem normalize_ex :
   · normalize using SimpleArith
   · constructor
 
--- Source revision: 75aefcb, committed 2026-12-01 21:50 UTC
+-- Source revision: d51ebcd, committed 2026-12-03 13:24 UTC

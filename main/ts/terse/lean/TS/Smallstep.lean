@@ -1015,4 +1015,4 @@ macro_rules
 example : (.p (.c 3) (.p (.c 3) (.c 4))) ⟶* (.c 10) := by
   normalize using SimpleArith
 
--- Source revision: 75aefcb, committed 2026-12-01 21:50 UTC
+-- Source revision: d51ebcd, committed 2026-12-03 13:24 UTC
