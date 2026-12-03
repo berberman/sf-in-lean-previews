@@ -175,7 +175,7 @@ import SFLCompat
 --  the elements of `τ₁` tagged with the token `inl`, plus
 --  the elements of `τ₂` tagged with `inr`.
 --
---  (As we've seen in Lean programming, one important use of
+--  As we've seen in Lean programming, one important use of
 --  sums is signaling errors:
 --
 --      Div ⦂ Nat → Nat → (Nat + Unit)
@@ -381,8 +381,8 @@ import SFLCompat
 --  define and use the factorial function like this:
 --
 --      let Fact = λX:Nat.
---                   if X=0 then 1 else X * (Fact (pred X))) in
---      Fact 3.
+--                   if X=0 then 1 else X * (Fact (pred X)) in
+--      Fact 3
 --
 --  Note that the right-hand side of this binder mentions
 --  `Fact`, the variable being bound — something that is not
@@ -403,7 +403,7 @@ import SFLCompat
 --  For example, instead of
 --
 --      Fact = λX:Nat.
---                if X=0 then 1 else X * (Fact (pred X)))
+--                if X=0 then 1 else X * (Fact (pred X))
 --
 --  we will write:
 --
@@ -470,39 +470,39 @@ import SFLCompat
 --
 --          3 * (2 * (fix F (pred 2)))
 --
---      ⟶ fixAbs + 2 × mult₂ + app₁
+--      ⟶ fixAbs + 2 * mult₂ + app₁
 --
 --          3 * (2 * ((λX. if X=0 then 1 else X * (fix F (pred X))) (pred 2)))
 --
---      ⟶ predNat + 2 x mult₂ + app₂
+--      ⟶ predNat + 2 * mult₂ + app₂
 --
 --          3 * (2 * ((λX. if X=0 then 1 else X * (fix F (pred X))) 1))
 --
---      ⟶ appAbs + 2 x mult₂
+--      ⟶ appAbs + 2 * mult₂
 --
 --          3 * (2 * (if 1=0 then 1 else 1 * (fix F (pred 1))))
 --
---      ⟶ if0Nonzero + 2 x mult₂
+--      ⟶ if0Nonzero + 2 * mult₂
 --
 --          3 * (2 * (1 * (fix F (pred 1))))
 --
---      ⟶ fixAbs + 3 x mult₂ + app₁
+--      ⟶ fixAbs + 3 * mult₂ + app₁
 --
 --          3 * (2 * (1 * ((λX. if X=0 then 1 else X * (fix F (pred X))) (pred 1))))
 --
---      ⟶ predNat + 3 × mult₂ + app₂
+--      ⟶ predNat + 3 * mult₂ + app₂
 --
 --          3 * (2 * (1 * ((λX. if X=0 then 1 else X * (fix F (pred X))) 0)))
 --
---      ⟶ appAbs + 3 × mult₂
+--      ⟶ appAbs + 3 * mult₂
 --
 --          3 * (2 * (1 * (if 0=0 then 1 else 0 * (fix F (pred 0)))))
 --
---      ⟶ if0Zero + 3 x mult₂
+--      ⟶ if0Zero + 3 * mult₂
 --
 --          3 * (2 * (1 * 1))
 --
---      ⟶ multNats + 2 x mult₂
+--      ⟶ multNats + 2 * mult₂
 --
 --          3 * (2 * 1)
 --
@@ -536,9 +536,9 @@ import SFLCompat
 --
 --         (B) yes, diverges
 --
---         (C) yes, [42]
+--         (C) yes, 42
 --
---         (D) yes, [0]
+--         (D) yes, 0
 
 --   ----------------------------------------
 
@@ -1193,4 +1193,4 @@ attribute [ExtStlcEval] Tm.IsValue.abs Tm.IsValue.nat Tm.IsValue.sumInl
 
 end StlcExtended
 
--- Source revision: d51ebcd, committed 2026-12-03 13:24 UTC
+-- Source revision: 57ee1a8, committed 2026-12-03 15:09 UTC

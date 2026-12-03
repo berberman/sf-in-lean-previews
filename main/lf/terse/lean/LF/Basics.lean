@@ -979,4 +979,4 @@ theorem and3_exchange (b c d : Bool) :
 
 end Nat
 
--- Source revision: d51ebcd, committed 2026-12-03 13:24 UTC
+-- Source revision: 57ee1a8, committed 2026-12-03 15:09 UTC

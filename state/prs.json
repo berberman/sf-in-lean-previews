@@ -1,5 +1,5 @@
 {
-  "main_sha": "d51ebcddcb48cdc9d988180475d7fcb14260a025",
+  "main_sha": "57ee1a892dbbed7147dc1ce7001aa87b6bdba1bf",
   "prs": {
     "418": {
       "base_sha": "2ca0e0986d37a6073989fbb2942062ba4541b60d",
@@ -191,6 +191,53 @@
       "status": "ci-failed",
       "title": "[5/5] Show an edited block on the page as a diff against the book's",
       "url": "https://github.com/plclub/sf-in-lean/pull/507"
+    },
+    "537": {
+      "base_sha": "d51ebcddcb48cdc9d988180475d7fcb14260a025",
+      "changed_variants": [
+        {
+          "audience": "solutions",
+          "volume": "hl"
+        },
+        {
+          "audience": "student",
+          "volume": "hl"
+        },
+        {
+          "audience": "terse",
+          "volume": "hl"
+        },
+        {
+          "audience": "solutions",
+          "volume": "lf"
+        },
+        {
+          "audience": "student",
+          "volume": "lf"
+        },
+        {
+          "audience": "terse",
+          "volume": "lf"
+        },
+        {
+          "audience": "solutions",
+          "volume": "ts"
+        },
+        {
+          "audience": "student",
+          "volume": "ts"
+        },
+        {
+          "audience": "terse",
+          "volume": "ts"
+        }
+      ],
+      "head_sha": "7d53448e6b0880e461ef4b77f60b3d4e28488474",
+      "preview_path": "pr/537/head/",
+      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/47135208620",
+      "status": "published",
+      "title": "fix \\times and *",
+      "url": "https://github.com/plclub/sf-in-lean/pull/537"
     }
   },
   "schema": 3
