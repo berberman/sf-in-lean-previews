@@ -1170,7 +1170,7 @@ inductive IsAValue : Aexp → Prop where
 --  Here is the small-step relation for arithmetic expressions. A compound
 --  expression reduces its left operand first; once that is a value, it
 --  reduces its right operand; once both are values, it computes the
---  result. (We show the rules for `+` in full; those for `−` and `×` have
+--  result. (We show the rules for `+` in full; those for `−` and `*` have
 --  exactly the same shape.)
 --
 --           a₁ ⟶a a₁'
@@ -1422,7 +1422,7 @@ example :
 
 --  The arithmetic step relation is deterministic. (Structurally this is
 --  the value-based determinism proof from the toy language, repeated for
---  `+`, `−`, and `×`; the impossible cross-cases close because a value
+--  `+`, `−`, and `*`; the impossible cross-cases close because a value
 --  `num n` cannot step.)
 
 theorem astep_deterministic : Deterministic AStep := by
@@ -1913,4 +1913,4 @@ theorem normalize_ex :
   · normalize using SimpleArith
   · constructor
 
--- Source revision: 57ee1a8, committed 2026-12-03 15:09 UTC
+-- Source revision: 712dd01, committed 2026-12-04 17:53 UTC
