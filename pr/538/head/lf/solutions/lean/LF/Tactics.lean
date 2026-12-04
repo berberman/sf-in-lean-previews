@@ -1573,4 +1573,4 @@ theorem anyTrue_eq_anyTrue (α : Type) (test : α → Bool) (l : List α) :
     rw [anyTrue, ih, anyTrue', anyTrue', allTrue]
     rw [Bool.not_and, Bool.not_not]
 
--- Source revision: ab89878, committed 2026-12-04 17:52 UTC
+-- Source revision: b0793ee, committed 2026-12-04 18:30 UTC

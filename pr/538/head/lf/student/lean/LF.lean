@@ -12,4 +12,4 @@ import LF.Automation
 import LF.Typeclasses
 import LF.Postscript
 
--- Source revision: ab89878, committed 2026-12-04 17:52 UTC
+-- Source revision: b0793ee, committed 2026-12-04 18:30 UTC
