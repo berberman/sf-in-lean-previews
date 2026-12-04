@@ -192,8 +192,8 @@
       "title": "[5/5] Show an edited block on the page as a diff against the book's",
       "url": "https://github.com/plclub/sf-in-lean/pull/507"
     },
-    "537": {
-      "base_sha": "d51ebcddcb48cdc9d988180475d7fcb14260a025",
+    "538": {
+      "base_sha": "57ee1a892dbbed7147dc1ce7001aa87b6bdba1bf",
       "changed_variants": [
         {
           "audience": "solutions",
@@ -232,12 +232,12 @@
           "volume": "ts"
         }
       ],
-      "head_sha": "7d53448e6b0880e461ef4b77f60b3d4e28488474",
-      "preview_path": "pr/537/head/",
-      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/47135208620",
+      "head_sha": "b8eb711a0120cffbd6049c7eaee96bd335357798",
+      "preview_path": "pr/538/head/",
+      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/47391735182",
       "status": "published",
-      "title": "fix \\times and *",
-      "url": "https://github.com/plclub/sf-in-lean/pull/537"
+      "title": "TS/Sub: Formatting nit",
+      "url": "https://github.com/plclub/sf-in-lean/pull/538"
     }
   },
   "schema": 3
