@@ -238,6 +238,53 @@
       "status": "published",
       "title": "TS/Sub: Formatting nit",
       "url": "https://github.com/plclub/sf-in-lean/pull/538"
+    },
+    "539": {
+      "base_sha": "712dd01e1b4b4ff8956368ce9a995c2d4b892055",
+      "changed_variants": [
+        {
+          "audience": "solutions",
+          "volume": "hl"
+        },
+        {
+          "audience": "student",
+          "volume": "hl"
+        },
+        {
+          "audience": "terse",
+          "volume": "hl"
+        },
+        {
+          "audience": "solutions",
+          "volume": "lf"
+        },
+        {
+          "audience": "student",
+          "volume": "lf"
+        },
+        {
+          "audience": "terse",
+          "volume": "lf"
+        },
+        {
+          "audience": "solutions",
+          "volume": "ts"
+        },
+        {
+          "audience": "student",
+          "volume": "ts"
+        },
+        {
+          "audience": "terse",
+          "volume": "ts"
+        }
+      ],
+      "head_sha": "7ae11b6030feeaa9f4cf6c46b5681ba66b525c11",
+      "preview_path": "pr/539/head/",
+      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/49293864184",
+      "status": "published",
+      "title": "Mwh/morestlc quiz fixes",
+      "url": "https://github.com/plclub/sf-in-lean/pull/539"
     }
   },
   "schema": 3
