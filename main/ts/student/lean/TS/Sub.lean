@@ -697,16 +697,16 @@ import SFLCompat
 
 --  The subtyping rule for product types
 --
---         σ₁ <: τ₁
---         σ₂ <: τ₂
---      --------------  (prod)
---      σ₁*σ₂ <: τ₁*τ₂
+--           σ₁ <: τ₁
+--           σ₂ <: τ₂
+--      ------------------  (prod)
+--      σ₁ × σ₂ <: τ₁ × τ₂
 --
 --  intuitively corresponds to the "depth" subtyping rule for records.
 --  Extending the analogy, we might consider adding a "permutation" rule
 --
---      --------------
---      τ₁*τ₂ <: τ₂*τ₁
+--      ------------------
+--      τ₁ × τ₂ <: τ₂ × τ₁
 --
 --  for products. Is this a good idea? Briefly explain why or why not.
 
@@ -1961,4 +1961,4 @@ end FormalThoughtExercises
 
 end StlcSub
 
--- Source revision: 712dd01, committed 2026-12-04 17:53 UTC
+-- Source revision: 5a7b7dd, committed 2026-12-14 13:42 UTC

@@ -653,4 +653,4 @@ end Slang.AevalRExtended
 --  switch between points of view at will — exactly what we did above in
 --  `Slang.Aexp.evalR_iff_eval` and `Slang.Bexp.evalR_iff_eval`.
 
--- Source revision: 712dd01, committed 2026-12-04 17:53 UTC
+-- Source revision: 5a7b7dd, committed 2026-12-14 13:42 UTC
