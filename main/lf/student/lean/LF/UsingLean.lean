@@ -509,4 +509,4 @@ theorem Nat.double_mul (n : Nat) : n.double = 2 * n := by
 --  With these tools in hand, we can begin to prove properties about more
 --  sophisticated forms of data, beginning with `Lists`.
 
--- Source revision: 5a7b7dd, committed 2026-12-14 13:42 UTC
+-- Source revision: a911f31, committed 2026-12-14 14:14 UTC

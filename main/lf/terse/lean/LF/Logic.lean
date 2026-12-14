@@ -1348,4 +1348,4 @@ def ExcludedMiddle := ∀ a : Prop, a ∨ ¬ a
 --  Output:
 --    Classical.em (p : Prop) : p ∨ ¬p
 
--- Source revision: 5a7b7dd, committed 2026-12-14 13:42 UTC
+-- Source revision: a911f31, committed 2026-12-14 14:14 UTC
