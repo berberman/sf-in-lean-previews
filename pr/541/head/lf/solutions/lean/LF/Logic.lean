@@ -2413,4 +2413,4 @@ theorem cm_peirce : ConsequentiaMirabilis → Peirce := by
 theorem peirce_cm : Peirce → ConsequentiaMirabilis := by
   intro h a; exact h a False
 
--- Source revision: 991edfe, committed 2026-12-22 23:53 UTC
+-- Source revision: 2ecbe85, committed 2026-12-23 12:52 UTC

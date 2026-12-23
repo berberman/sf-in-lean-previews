@@ -194,11 +194,48 @@
     },
     "541": {
       "base_sha": "a911f31c05703c3028a2c6a922c8044ca71514f6",
-      "changed_variants": [],
+      "changed_variants": [
+        {
+          "audience": "solutions",
+          "volume": "hl"
+        },
+        {
+          "audience": "student",
+          "volume": "hl"
+        },
+        {
+          "audience": "terse",
+          "volume": "hl"
+        },
+        {
+          "audience": "solutions",
+          "volume": "lf"
+        },
+        {
+          "audience": "student",
+          "volume": "lf"
+        },
+        {
+          "audience": "terse",
+          "volume": "lf"
+        },
+        {
+          "audience": "solutions",
+          "volume": "ts"
+        },
+        {
+          "audience": "student",
+          "volume": "ts"
+        },
+        {
+          "audience": "terse",
+          "volume": "ts"
+        }
+      ],
       "head_sha": "3d497ea5a0afbb2ca1093733686f351c8e3d2282",
       "preview_path": "pr/541/head/",
-      "run_url": null,
-      "status": "waiting-ci",
+      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/51336792839",
+      "status": "published",
       "title": "Bump Lean toolchain to 4.35.0",
       "url": "https://github.com/plclub/sf-in-lean/pull/541"
     },

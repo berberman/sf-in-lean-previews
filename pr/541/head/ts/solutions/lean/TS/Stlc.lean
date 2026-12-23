@@ -1289,4 +1289,4 @@ theorem typing_nonexample_3 : ¬ ∃ τ σ, <{ ∅ ⊢ λ X : τ . X X ⦂ σ }>
 
 end Stlc
 
--- Source revision: 991edfe, committed 2026-12-22 23:53 UTC
+-- Source revision: 2ecbe85, committed 2026-12-23 12:52 UTC
