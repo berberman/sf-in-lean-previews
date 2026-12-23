@@ -1657,18 +1657,6 @@ theorem add_beq_true (n m p : Nat) (h : (n == m) = true) :
 --  back and forth between the boolean and propositional worlds will often
 --  be convenient in later chapters.
 
---  Note to developers (Claude, before next release):
---      Lean's standard library names the pattern this section builds up
---      case by case: `Bool.Reflects`, defined by
---      `| false, p => Not p | true, p => p`. `b.Reflects p` is what
---      `even_bool_prop` and `beq_eq_true` each establish for one specific
---      `b`/`p` pair, and it's the same building block the Typeclasses
---      chapter's `Decidable` structure now uses for its `reflects_decide`
---      field (see the note there). Worth considering introducing it by
---      name here — even just a remark connecting it to the theorems above
---      — so that `Decidable`'s later appearance builds on something the
---      reader has already seen, rather than introducing `Reflects` cold.
-
 --  ### Exercise (2 stars): logical_connectives ⭐⭐
 
 --  The following theorems relate the propositional connectives studied in
@@ -2413,4 +2401,4 @@ theorem cm_peirce : ConsequentiaMirabilis → Peirce := by
 theorem peirce_cm : Peirce → ConsequentiaMirabilis := by
   intro h a; exact h a False
 
--- Source revision: 2ecbe85, committed 2026-12-23 12:52 UTC
+-- Source revision: 0cea0a1, committed 2026-12-23 19:13 UTC

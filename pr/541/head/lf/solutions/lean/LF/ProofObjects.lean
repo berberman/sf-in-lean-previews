@@ -1394,4 +1394,4 @@ theorem proof_irrelevance_lean : proof_irrelevance :=
 
 end EvenProp
 
--- Source revision: 2ecbe85, committed 2026-12-23 12:52 UTC
+-- Source revision: 0cea0a1, committed 2026-12-23 19:13 UTC

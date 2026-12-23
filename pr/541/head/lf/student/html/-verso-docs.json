@@ -1268,84 +1268,82 @@
  "216": "<code>NatPlayground.Nat.zero_beq_zero : (zero == zero) = true</code>",
  "215": "<code><span class=\"literal string\">\" == \"</span> : String</code>",
  "214": "<code>NatPlayground.Nat.beq (n m : NatPlayground.Nat) : Bool</code>",
- "2132":
+ "2131":
  "<code>Classical.propDecidable (a : Prop) : Decidable a</code><span class=\"sep\"></span><code class=\"docstring\">All propositions are `Decidable`. </code>",
- "2131": "<code>Reflection.eq {α : Type} (x y : α) : Bool</code>",
- "2130": "<code>Reflection.odd (n : Nat) : Bool</code>",
+ "2130": "<code>Reflection.eq {α : Type} (x y : α) : Bool</code>",
  "213": "<code>NatPlayground.Nat.blt_test3 : blt four two = false</code>",
  "2129":
- "<code><span class=\"literal string\">\"is odd\"</span> : String</code>",
- "2128":
- "<code><span class=\"literal string\">\"is even\"</span> : String</code>",
+ "<code>Reflection.even_reflects_Even (n : Nat) : (even n).Reflects (Even n)</code>",
+ "2128": "<code>Reflection.odd (n : Nat) : Bool</code>",
  "2127":
- "<code>decidable_of_decidable_of_iff {p q : Prop} [dp : Decidable p] (h : p ↔ q) : Decidable q</code><span class=\"sep\"></span><code class=\"docstring\">Transfer a decidability proof across an equivalence of propositions. </code>",
+ "<code><span class=\"literal string\">\"is odd\"</span> : String</code>",
  "2126":
- "<code>Reflection.even_iff_Even {n : Nat} : Reflection.even n = true ↔ Reflection.Even n</code>",
+ "<code><span class=\"literal string\">\"is even\"</span> : String</code>",
  "2125":
+ "<code>decidable_of_decidable_of_iff {p q : Prop} [dp : Decidable p] (h : p ↔ q) : Decidable q</code><span class=\"sep\"></span><code class=\"docstring\">Transfer a decidability proof across an equivalence of propositions. </code>",
+ "2124":
+ "<code>Reflection.even_iff_Even {n : Nat} : Reflection.even n = true ↔ Reflection.Even n</code>",
+ "2123":
  "<code>Even n → even n = true</code><span class=\"sep\"></span><code class=\"docstring\">Modus ponens for if and only if, reversed. If `a ↔ b` and `b`, then `a`. </code>",
- "2124": "<code>even (double k) = true</code>",
- "2123": "<code>n = double k</code>",
- "2122":
- "<code>even n = true → Even n</code><span class=\"sep\"></span><code class=\"docstring\">Modus ponens for if and only if. If `a ↔ b` and `a`, then `b`. </code>",
- "2121":
- "<code>Reflection.even_iff_Even {n : Nat} : even n = true ↔ Even n</code>",
+ "2122": "<code>even (double k) = true</code>",
+ "2121": "<code>n = double k</code>",
  "2120":
- "<code>even (bif false then double k else double k + 1) = false</code>",
+ "<code>even n = true → Even n</code><span class=\"sep\"></span><code class=\"docstring\">Modus ponens for if and only if. If `a ↔ b` and `a`, then `b`. </code>",
  "212": "<code>NatPlayground.Nat.blt_test2 : blt two four = true</code>",
- "2119": "<code>n = bif false then double k else double k + 1</code>",
- "2118": "<code>even n = false</code>",
- "2117": "<code>Bool.not_eq_true (b : Bool) : (¬b = true) = (b = false)</code>",
- "2116": "<code>even (bif true then double k else double k + 1) = true</code>",
- "2115": "<code>n = bif true then double k else double k + 1</code>",
- "2114": "<code>¬even n = true</code>",
- "2113": "<code>even n = true</code>",
- "2112": "<code>n = bif even n then double k else double k + 1</code>",
- "2111": "<code>∃ k, n = bif even n then double k else double k + 1</code>",
- "2110":
- "<code>Reflection.even_double_exists (n : Nat) : ∃ k, n = bif even n then double k else double k + 1</code>",
+ "2119":
+ "<code>Reflection.even_iff_Even {n : Nat} : even n = true ↔ Even n</code>",
+ "2118":
+ "<code>even (bif false then double k else double k + 1) = false</code>",
+ "2117": "<code>n = bif false then double k else double k + 1</code>",
+ "2116": "<code>even n = false</code>",
+ "2115": "<code>Bool.not_eq_true (b : Bool) : (¬b = true) = (b = false)</code>",
+ "2114": "<code>even (bif true then double k else double k + 1) = true</code>",
+ "2113": "<code>n = bif true then double k else double k + 1</code>",
+ "2112": "<code>¬even n = true</code>",
+ "2111": "<code>even n = true</code>",
+ "2110": "<code>n = bif even n then double k else double k + 1</code>",
  "211": "<code>NatPlayground.Nat.blt_test1 : blt two two = false</code>",
- "2109": "<code>even (double n) = true</code>",
+ "2109": "<code>∃ k, n = bif even n then double k else double k + 1</code>",
  "2108":
- "<code>Reflection.even_double (k : Nat) : even (double k) = true</code>",
- "2107": "<code>Reflection.Even (x : Nat) : Prop</code>",
+ "<code>Reflection.even_double_exists (n : Nat) : ∃ k, n = bif even n then double k else double k + 1</code>",
+ "2107": "<code>even (double n) = true</code>",
  "2106":
+ "<code>Reflection.even_double (k : Nat) : even (double k) = true</code>",
+ "2105": "<code>Reflection.Even (x : Nat) : Prop</code>",
+ "2104":
  "<code>Reflection.double_succ (n : Nat) : double (n + 1) = double n + 2</code>",
- "2105": "<code>Reflection.double_zero : double 0 = 0</code>",
- "2104": "<code>Reflection.double (n : Nat) : Nat</code>",
- "2103": "<code>Bool.not_not (b : Bool) : (!!b) = b</code>",
- "2102": "<code>even (n' + 1) = !even n'</code>",
- "2101": "<code>Reflection.even_succ (n : Nat) : even (n + 1) = !even n</code>",
- "2100": "<code>Reflection.even_zero : even 0 = true</code>",
+ "2103": "<code>Reflection.double_zero : double 0 = 0</code>",
+ "2102": "<code>Reflection.double (n : Nat) : Nat</code>",
+ "2101": "<code>Bool.not_not (b : Bool) : (!!b) = b</code>",
+ "2100": "<code>even (n' + 1) = !even n'</code>",
  "210": "<code>NatPlayground.Nat.blt (n m : Nat) : Bool</code>",
  "21":
  "<code class=\"docstring\">* `generalize ([h :] e = x),+` replaces all occurrences `e`s in the main goal\n  with a fresh hypothesis `x`s. If `h` is given, `h : e = x` is introduced as well.\n* `generalize e = x at h₁ ... hₙ` also generalizes occurrences of `e`\n  inside `h₁`, ..., `hₙ`.\n* `generalize e = x at *` will generalize occurrences of `e` everywhere.\n</code>",
- "2099": "<code>Reflection.even (n : Nat) : Bool</code>",
- "2098":
- "<code>decide_eq_false_iff_not {p : Prop} {x✝ : Decidable p} : decide p = false ↔ ¬p</code>",
- "2097":
- "<code>decide_eq_true_iff {p : Prop} [Decidable p] : decide p = true ↔ p</code>",
+ "2099": "<code>Reflection.even_succ (n : Nat) : even (n + 1) = !even n</code>",
+ "2098": "<code>Reflection.even_zero : even 0 = true</code>",
+ "2097": "<code>Reflection.even (n : Nat) : Bool</code>",
  "2096":
+ "<code>decide_eq_false_iff_not {p : Prop} {x✝ : Decidable p} : decide p = false ↔ ¬p</code>",
+ "2095":
+ "<code>decide_eq_true_iff {p : Prop} [Decidable p] : decide p = true ↔ p</code>",
+ "2094":
  "<code class=\"docstring\">`decide` attempts to prove the main goal (with target type `p`) by synthesizing an instance of `Decidable p`\nand then reducing that instance to evaluate the truth value of `p`.\nIf it reduces to `isTrue h`, then `h` is a proof of `p` that closes the goal.\n\nThe target is not allowed to contain local variables or metavariables.\nIf there are local variables, you can first try using the `revert` tactic with these local variables to move them into the target,\nor you can use the `+revert` option, described below.\n\nOptions:\n- `decide +revert` begins by reverting local variables that the target depends on,\n  after cleaning up the local context of irrelevant variables.\n  A variable is *relevant* if it appears in the target, if it appears in a relevant variable,\n  or if it is a proposition that refers to a relevant variable.\n- `decide +kernel` uses kernel for reduction instead of the elaborator.\n  It has two key properties: (1) since it uses the kernel, it ignores transparency and can unfold everything,\n  and (2) it reduces the `Decidable` instance only once instead of twice.\n- `decide +native` uses the native code compiler (`#eval`) to evaluate the `Decidable` instance,\n  admitting the result via an axiom.\n  This can be significantly more efficient than using reduction, but it is at the cost of increasing the size\n  of the trusted code base.\n  Namely, it depends on the correctness of the Lean compiler and all definitions with an `@[implemented_by]` attribute.\n  Like with `+kernel`, the `Decidable` instance is evaluated only once.\n\nLimitation: In the default mode or `+kernel` mode, since `decide` uses reduction to evaluate the term,\n`Decidable` instances defined by well-founded recursion might not work because evaluating them requires reducing proofs.\nReduction can also get stuck on `Decidable` instances with `Eq.rec` terms.\nThese can appear in instances defined using tactics (such as `rw` and `simp`).\nTo avoid this, create such instances using definitions such as `decidable_of_iff` instead.\n\n## Examples\n\nProving inequalities:\n```lean\nexample : 2 + 2 ≠ 5 := by decide\n```\n\nTrying to prove a false proposition:\n```lean\nexample : 1 ≠ 1 := by decide\n/-\ntactic 'decide' proved that the proposition\n  1 ≠ 1\nis false\n-/\n```\n\nTrying to prove a proposition whose `Decidable` instance fails to reduce\n```lean\nopaque unknownProp : Prop\n\nopen scoped Classical in\nexample : unknownProp := by decide\n/-\ntactic 'decide' failed for proposition\n  unknownProp\nsince its 'Decidable' instance reduced to\n  Classical.choice ⋯\nrather than to the 'isTrue' constructor.\n-/\n```\n\n## Properties and relations\n\nFor equality goals for types with decidable equality, usually `rfl` can be used in place of `decide`.\n```lean\nexample : 1 + 1 = 2 := by decide\nexample : 1 + 1 = 2 := by rfl\n```\n</code>",
- "2095": "<code>eq_dec {α : Type} [DecidableEq α] (x y : α) : Bool</code>",
- "2094": "<code>eq {α : Type} (x y : α) : Bool</code>",
- "2093": "<code>nat_eq (m n : Nat) : Bool</code>",
- "2092":
- "<code>(n.beq m).Reflects (n = m)</code><span class=\"sep\"></span><code class=\"docstring\">`decide p` reflects `p`, i.e. `decide p` is equivalent to `p`. Reduces to a proof of `p` or `¬p`\ndepending on the value of `decide p`.\n</code>",
- "2091":
- "<code>Bool</code><span class=\"sep\"></span><code class=\"docstring\">Converts a decidable proposition into a `Bool`.\n\nIf `p : Prop` is decidable, then `decide p : Bool` is the Boolean value\nthat is `true` if `p` is true and `false` if `p` is false.\n</code>",
+ "2093": "<code>eq_dec {α : Type} [DecidableEq α] (x y : α) : Bool</code>",
+ "2092": "<code>eq {α : Type} (x y : α) : Bool</code>",
+ "2091": "<code>nat_eq (m n : Nat) : Bool</code>",
  "2090":
- "<code>Nat.decEq (n m : Nat) : Decidable (n = m)</code><span class=\"sep\"></span><code class=\"docstring\">A decision procedure for equality of natural numbers, usually accessed via the `DecidableEq Nat`\ninstance.\n\nThis function is overridden in both the kernel and the compiler to efficiently evaluate using the\narbitrary-precision arithmetic library. The definition provided here is the logical model.\n\nExamples:\n * `Nat.decEq 5 5 = isTrue rfl`\n * `(if 3 = 4 then \"yes\" else \"no\") = \"no\"`\n * `show 12 = 12 by decide`\n</code>",
+ "<code>(n.beq m).Reflects (n = m)</code><span class=\"sep\"></span><code class=\"docstring\">`decide p` reflects `p`, i.e. `decide p` is equivalent to `p`. Reduces to a proof of `p` or `¬p`\ndepending on the value of `decide p`.\n</code>",
  "209": "<code>NatPlayground.Nat.ble (n m : NatPlayground.Nat) : Bool</code>",
- "2089": "<code>instDecidableEqNat : DecidableEq Nat</code>",
+ "2089":
+ "<code>Bool</code><span class=\"sep\"></span><code class=\"docstring\">Converts a decidable proposition into a `Bool`.\n\nIf `p : Prop` is decidable, then `decide p : Bool` is the Boolean value\nthat is `true` if `p` is true and `false` if `p` is false.\n</code>",
  "2088":
+ "<code>Nat.decEq (n m : Nat) : Decidable (n = m)</code><span class=\"sep\"></span><code class=\"docstring\">A decision procedure for equality of natural numbers, usually accessed via the `DecidableEq Nat`\ninstance.\n\nThis function is overridden in both the kernel and the compiler to efficiently evaluate using the\narbitrary-precision arithmetic library. The definition provided here is the logical model.\n\nExamples:\n * `Nat.decEq 5 5 = isTrue rfl`\n * `(if 3 = 4 then \"yes\" else \"no\") = \"no\"`\n * `show 12 = 12 by decide`\n</code>",
+ "2087": "<code>instDecidableEqNat : DecidableEq Nat</code>",
+ "2086":
  "<code>ite.{u} {α : Sort u} (c : Prop) [h : Decidable c] (t e : α) : α</code><span class=\"sep\"></span><code class=\"docstring\">`if c then t else e` is notation for `ite c t e`, \"if-then-else\", which decides to\nreturn `t` or `e` depending on whether `c` is true or false. The explicit argument\n`c : Prop` does not have any actual computational content, but there is an additional\n`[Decidable c]` argument synthesized by typeclass inference which actually\ndetermines how to evaluate `c` to true or false. Write `if h : c then t else e`\ninstead for a \"dependent if-then-else\" `dite`, which allows `t`/`e` to use the fact\nthat `c` is true/false.\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `if c then t else e` in identifiers is `ite` (use `left` for `t` and `right` for `e`).</code>",
- "2087":
- "<code><span class=\"literal string\">\"wrong\"</span> : String</code>",
- "2086": "<code><span class=\"literal string\">\"ok\"</span> : String</code>",
  "2085":
- "<code>Decidable.isFalse {p : Prop} (h : ¬p) : Decidable p</code><span class=\"sep\"></span><code class=\"docstring\">Proves that `p` is decidable by supplying a proof of `¬p` </code>",
- "2084":
- "<code>Decidable.isTrue {p : Prop} (h : p) : Decidable p</code><span class=\"sep\"></span><code class=\"docstring\">Proves that `p` is decidable by supplying a proof of `p` </code>",
+ "<code><span class=\"literal string\">\"wrong\"</span> : String</code>",
+ "2084": "<code><span class=\"literal string\">\"ok\"</span> : String</code>",
  "2083":
  "<code>Bool.Reflects : Bool → Prop → Prop</code><span class=\"sep\"></span><code class=\"docstring\">Equivalence between a boolean and a proposition.\n\n`b.Reflects p` is propositionally equivalent to `b = true ↔ p` but has the definitional equalities\n`true.Reflects p ↔ p` and `false.Reflects p ↔ ¬p`.\n</code>",
  "2082":

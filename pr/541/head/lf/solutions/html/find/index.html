@@ -2336,45 +2336,6 @@ window.onload = async () => {
 }
 </script>
     <script>
-      
-(() => {
-  const setupHover = () => {
-    document.querySelectorAll(".marginalia-reference").forEach(reference => {
-      const marker = reference.querySelector("[aria-details]");
-      const note = marker && document.getElementById(marker.getAttribute("aria-details"));
-      if (!note) return;
-
-      const highlight = () => {
-        reference.classList.add("marginalia-highlight");
-        note.classList.add("marginalia-highlight");
-      };
-      const unhighlight = () => {
-        reference.classList.remove("marginalia-highlight");
-        note.classList.remove("marginalia-highlight");
-      };
-      reference.addEventListener("pointerenter", highlight);
-      reference.addEventListener("pointerleave", unhighlight);
-      note.addEventListener("pointerenter", highlight);
-      note.addEventListener("pointerleave", unhighlight);
-    });
-  };
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", setupHover, {once: true});
-  } else {
-    setupHover();
-  }
-
-  const mobile = matchMedia("(width <= 700px)");
-  mobile.addEventListener("change", event => {
-    if (!event.matches) {
-      document.querySelectorAll(".marginalia-note:popover-open")
-        .forEach(note => note.hidePopover());
-    }
-  });
-})();
-</script>
-    <script>
       window.xref = {"Verso.Genre.Manual.section":
  {"title": "Sections or chapters of the manual",
   "description": null,
@@ -2502,6 +2463,19 @@ window.onload = async () => {
         "shortTitle": null,
         "number": "6"}]},
      "address": "/Poly/"}],
+   "Maps":
+   [{"id": "Maps",
+     "data":
+     {"title": "Total Maps",
+      "shortTitle": null,
+      "sectionNum": "12.5.1.",
+      "searchPriority": 50,
+      "context":
+      [{"title": "Logical Foundations", "shortTitle": null, "number": null},
+       {"title": "Typeclasses", "shortTitle": null, "number": "12"},
+       {"title": "Maps", "shortTitle": null, "number": "5"},
+       {"title": "Total Maps", "shortTitle": null, "number": "1"}]},
+     "address": "/Typeclasses/"}],
    "Logical-Foundations--UsingLean___-Using-the-Full-Power-of-a-Proof-Assistant--Unfolding-definitions-using--rw":
    [{"id":
      "Logical-Foundations--UsingLean___-Using-the-Full-Power-of-a-Proof-Assistant--Unfolding-definitions-using--rw",
@@ -2690,19 +2664,6 @@ window.onload = async () => {
        {"title": "Maps", "shortTitle": null, "number": "5"},
        {"title": "Total Maps", "shortTitle": null, "number": "1"},
        {"title": "Getting Elements", "shortTitle": null, "number": "1"}]},
-     "address": "/Typeclasses/"}],
-   "Logical-Foundations--Typeclasses--Maps--Total-Maps":
-   [{"id": "Logical-Foundations--Typeclasses--Maps--Total-Maps",
-     "data":
-     {"title": "Total Maps",
-      "shortTitle": null,
-      "sectionNum": "12.5.1.",
-      "searchPriority": 50,
-      "context":
-      [{"title": "Logical Foundations", "shortTitle": null, "number": null},
-       {"title": "Typeclasses", "shortTitle": null, "number": "12"},
-       {"title": "Maps", "shortTitle": null, "number": "5"},
-       {"title": "Total Maps", "shortTitle": null, "number": "1"}]},
      "address": "/Typeclasses/"}],
    "Logical-Foundations--Typeclasses--Maps--Reasoning-About-Total-Maps":
    [{"id": "Logical-Foundations--Typeclasses--Maps--Reasoning-About-Total-Maps",
@@ -9501,6 +9462,17 @@ window.onload = async () => {
      "data":
      {"/Typeclasses/#Reflection___even_succ":
       {"display": "even_succ",
+       "context":
+       ["Logical Foundations",
+        "Typeclasses",
+        "Deciding Propositions",
+        "Decidable  Beyond Equality"]}},
+     "address": "/Typeclasses/"}],
+   "Reflection.even_reflects_Even":
+   [{"id": "Reflection___even_reflects_Even",
+     "data":
+     {"/Typeclasses/#Reflection___even_reflects_Even":
+      {"display": "even_reflects_Even",
        "context":
        ["Logical Foundations",
         "Typeclasses",
@@ -18543,6 +18515,45 @@ function main() {
 
 main();
 </script>
+    <script>
+      
+(() => {
+  const setupHover = () => {
+    document.querySelectorAll(".marginalia-reference").forEach(reference => {
+      const marker = reference.querySelector("[aria-details]");
+      const note = marker && document.getElementById(marker.getAttribute("aria-details"));
+      if (!note) return;
+
+      const highlight = () => {
+        reference.classList.add("marginalia-highlight");
+        note.classList.add("marginalia-highlight");
+      };
+      const unhighlight = () => {
+        reference.classList.remove("marginalia-highlight");
+        note.classList.remove("marginalia-highlight");
+      };
+      reference.addEventListener("pointerenter", highlight);
+      reference.addEventListener("pointerleave", unhighlight);
+      note.addEventListener("pointerenter", highlight);
+      note.addEventListener("pointerleave", unhighlight);
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupHover, {once: true});
+  } else {
+    setupHover();
+  }
+
+  const mobile = matchMedia("(width <= 700px)");
+  mobile.addEventListener("change", event => {
+    if (!event.matches) {
+      document.querySelectorAll(".marginalia-note:popover-open")
+        .forEach(note => note.hidePopover());
+    }
+  });
+})();
+</script>
     <style data-previewctl-verso-code-links>
 .hl.lean a,
 .hl.lean a:hover,
@@ -18585,7 +18596,7 @@ main();
             <div id="message"></div>
             </section>
           <div class="sf-build-stamp">
-            Source revision: 2ecbe85, committed 2026-12-23 12:52 UTC</div>
+            Source revision: 0cea0a1, committed 2026-12-23 19:13 UTC</div>
           <nav class="prev-next-buttons">
             <div></div>
             <div></div>

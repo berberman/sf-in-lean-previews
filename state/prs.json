@@ -232,9 +232,9 @@
           "volume": "ts"
         }
       ],
-      "head_sha": "3d497ea5a0afbb2ca1093733686f351c8e3d2282",
+      "head_sha": "b1ee0403f53df0eecb7446d5cd91da1d014d1164",
       "preview_path": "pr/541/head/",
-      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/51336792839",
+      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/51415977741",
       "status": "published",
       "title": "Bump Lean toolchain to 4.35.0",
       "url": "https://github.com/plclub/sf-in-lean/pull/541"
