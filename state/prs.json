@@ -251,13 +251,97 @@
     },
     "544": {
       "base_sha": "a911f31c05703c3028a2c6a922c8044ca71514f6",
-      "changed_variants": [],
+      "changed_variants": [
+        {
+          "audience": "solutions",
+          "volume": "hl"
+        },
+        {
+          "audience": "student",
+          "volume": "hl"
+        },
+        {
+          "audience": "terse",
+          "volume": "hl"
+        },
+        {
+          "audience": "solutions",
+          "volume": "lf"
+        },
+        {
+          "audience": "student",
+          "volume": "lf"
+        },
+        {
+          "audience": "terse",
+          "volume": "lf"
+        },
+        {
+          "audience": "solutions",
+          "volume": "ts"
+        },
+        {
+          "audience": "student",
+          "volume": "ts"
+        },
+        {
+          "audience": "terse",
+          "volume": "ts"
+        }
+      ],
       "head_sha": "fed55a07807dfe45d10364d778263e747dd61187",
       "preview_path": "pr/544/head/",
-      "run_url": null,
-      "status": "waiting-ci",
+      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/51453166123",
+      "status": "published",
       "title": "expanded notation explanation",
       "url": "https://github.com/plclub/sf-in-lean/pull/544"
+    },
+    "545": {
+      "base_sha": "a911f31c05703c3028a2c6a922c8044ca71514f6",
+      "changed_variants": [
+        {
+          "audience": "solutions",
+          "volume": "hl"
+        },
+        {
+          "audience": "student",
+          "volume": "hl"
+        },
+        {
+          "audience": "terse",
+          "volume": "hl"
+        },
+        {
+          "audience": "solutions",
+          "volume": "lf"
+        },
+        {
+          "audience": "student",
+          "volume": "lf"
+        },
+        {
+          "audience": "terse",
+          "volume": "lf"
+        },
+        {
+          "audience": "solutions",
+          "volume": "ts"
+        },
+        {
+          "audience": "student",
+          "volume": "ts"
+        },
+        {
+          "audience": "terse",
+          "volume": "ts"
+        }
+      ],
+      "head_sha": "b2a02b9ef4234cd209698fc9b013b92e89eaa74f",
+      "preview_path": "pr/545/head/",
+      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/51455377690",
+      "status": "published",
+      "title": "Fully qualified Bool.true and Bool.false",
+      "url": "https://github.com/plclub/sf-in-lean/pull/545"
     }
   },
   "schema": 3
