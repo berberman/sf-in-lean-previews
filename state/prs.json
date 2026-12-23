@@ -248,6 +248,16 @@
       "status": "ci-failed",
       "title": "Demo: incremental Verso elaboration",
       "url": "https://github.com/plclub/sf-in-lean/pull/542"
+    },
+    "544": {
+      "base_sha": "a911f31c05703c3028a2c6a922c8044ca71514f6",
+      "changed_variants": [],
+      "head_sha": "fed55a07807dfe45d10364d778263e747dd61187",
+      "preview_path": "pr/544/head/",
+      "run_url": null,
+      "status": "waiting-ci",
+      "title": "expanded notation explanation",
+      "url": "https://github.com/plclub/sf-in-lean/pull/544"
     }
   },
   "schema": 3
