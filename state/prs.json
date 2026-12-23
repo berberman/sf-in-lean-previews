@@ -244,8 +244,8 @@
       "changed_variants": [],
       "head_sha": "3cefec3ee264071ba74d847479825dcdf829fdb4",
       "preview_path": "pr/542/head/",
-      "run_url": null,
-      "status": "waiting-ci",
+      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/51209882782",
+      "status": "ci-failed",
       "title": "Demo: incremental Verso elaboration",
       "url": "https://github.com/plclub/sf-in-lean/pull/542"
     }
