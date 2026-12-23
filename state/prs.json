@@ -238,6 +238,16 @@
       "status": "published",
       "title": "Bump Lean toolchain to 4.35.0 (autograder deferred)",
       "url": "https://github.com/plclub/sf-in-lean/pull/541"
+    },
+    "542": {
+      "base_sha": "a911f31c05703c3028a2c6a922c8044ca71514f6",
+      "changed_variants": [],
+      "head_sha": "3cefec3ee264071ba74d847479825dcdf829fdb4",
+      "preview_path": "pr/542/head/",
+      "run_url": null,
+      "status": "waiting-ci",
+      "title": "Demo: incremental Verso elaboration",
+      "url": "https://github.com/plclub/sf-in-lean/pull/542"
     }
   },
   "schema": 3
