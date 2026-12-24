@@ -981,4 +981,4 @@ end TM
 --  for nonterminating programs? Why might we prefer the small-step
 --  semantics for stating preservation and progress?
 
--- Source revision: fbc00a9, committed 2026-12-24 01:58 UTC
+-- Source revision: 6817017, committed 2026-12-24 20:12 UTC

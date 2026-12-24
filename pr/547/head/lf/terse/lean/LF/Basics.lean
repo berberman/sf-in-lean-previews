@@ -281,7 +281,7 @@ def isRed' (c : Color) : Bool :=
 
 --  `namespace` declarations create separate namespaces.
 
-def myFoo : Bool := true
+def myFoo : Bool := Bool.true
 namespace Playground
 def myFoo : RGB := RGB.blue
 end Playground
@@ -417,9 +417,8 @@ sf_expect_failure_in
 --  Output:
 --    Invalid dotted identifier notation: The expected type of `.monday` could not be determined
 --
---    Hint: Using one of these would be unambiguous:
+--    Hint: Using `Day.monday would be unambiguous:
 --      [apply] `Day.monday`
---      [apply] `Std.Time.Weekday.monday`
 
 --  But in the following example, because `nextWorkingDay`
 --  takes a `Day` argument, Lean knows that `.monday` must
@@ -975,4 +974,4 @@ theorem and3_exchange (b c d : Bool) :
 
 end Nat
 
--- Source revision: fbc00a9, committed 2026-12-24 01:58 UTC
+-- Source revision: 6817017, committed 2026-12-24 20:12 UTC

@@ -1193,4 +1193,4 @@ attribute [ExtStlcEval] Tm.IsValue.abs Tm.IsValue.nat Tm.IsValue.sumInl
 
 end StlcExtended
 
--- Source revision: fbc00a9, committed 2026-12-24 01:58 UTC
+-- Source revision: 6817017, committed 2026-12-24 20:12 UTC
