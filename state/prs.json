@@ -342,6 +342,16 @@
       "status": "published",
       "title": "Fully qualified Bool.true and Bool.false",
       "url": "https://github.com/plclub/sf-in-lean/pull/545"
+    },
+    "547": {
+      "base_sha": "a911f31c05703c3028a2c6a922c8044ca71514f6",
+      "changed_variants": [],
+      "head_sha": "c045a8844d79c2793e5885ce906df1b3fb650029",
+      "preview_path": "pr/547/head/",
+      "run_url": null,
+      "status": "waiting-ci",
+      "title": "Check dot fix",
+      "url": "https://github.com/plclub/sf-in-lean/pull/547"
     }
   },
   "schema": 3
