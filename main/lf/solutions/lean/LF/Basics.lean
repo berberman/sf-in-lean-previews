@@ -270,10 +270,12 @@ example : (!MyBool.false) = MyBool.true := by rfl
 
 --  THE FOLLOWING DETAILS CAN BE SKIPPED
 --  Lean has a very flexible notation system. Operators like `||` and `&&`
---  are defined with specified precedence and associativity. For example,
---  the `infixl` directive above states that `&&` is an infix operator, has
---  precedence 35, and is left-associative, while `||` is also infix and
---  left-associative and has precedence 30. This means that
+--  can be defined with specified precedence and associativity. For
+--  example, the `infixl` declaration for `&&` above states that `&&` is a
+--  left-associative infix operator, meaning that
+--  `MyBool.true && MyBool.false && MyBool.false` is parsed as
+--  `(MyBool.true && MyBool.false) && MyBool.false`. Higher numbers bind
+--  more tightly: `&&` has precedence 35, while `||` has precedence 30, so
 --  `MyBool.true || MyBool.false && MyBool.false` is parsed as
 --  `MyBool.true || (MyBool.false && MyBool.false)`.
 --
@@ -635,18 +637,19 @@ def isRed' (c : Color) : Bool :=
 def is_weekend (d : Day) : Bool
   := 
     (match d with
-    | Day.saturday => true
-    | Day.sunday => true
-    | _ => false
+    | Day.saturday => Bool.true
+    | Day.sunday => Bool.true
+    | _ => Bool.false
     )
 
-theorem is_weekend_test1 : is_weekend Day.sunday = true := (by rfl)
-theorem is_weekend_test2 : is_weekend Day.friday = false := (by rfl)
+theorem is_weekend_test1 : is_weekend Day.sunday = Bool.true := (by rfl)
+theorem is_weekend_test2 : is_weekend Day.friday = Bool.false := (by rfl)
 
 --  ### Exercise (1 star): isInversion ⭐
 
---  Define a function that takes two colors and returns `true` if the
---  second color is an *inversion* of the first, and `false` otherwise.
+--  Define a function that takes two colors and returns `Bool.true` if the
+--  second color is an *inversion* of the first, and `Bool.false`
+--  otherwise.
 --
 --  Inversion is defined by cases: Black is an inversion of white and vice
 --  versa. Red is an inversion of blue and vice versa. Green is not an
@@ -662,10 +665,10 @@ def isInversion (c1 c2 : Color) : Bool
     | Color.white, Color.black => Bool.true
     | Color.primary RGB.red, Color.primary RGB.blue => Bool.true
     | Color.primary RGB.blue, Color.primary RGB.red => Bool.true
-    | _, _ => false
+    | _, _ => Bool.false
     )
 
-theorem isInversion_test1 : isInversion Color.black Color.white = true := (by rfl)
+theorem isInversion_test1 : isInversion Color.black Color.white = Bool.true := (by rfl)
 theorem isInversion_test2 : isInversion Color.white Color.black = Bool.true := (by rfl)
 theorem isInversion_test3 : isInversion (Color.primary RGB.red) (Color.primary RGB.blue) = Bool.true :=
   (by rfl)
@@ -685,7 +688,7 @@ theorem isInversion_test4 : isInversion (Color.primary RGB.green) (Color.primary
 --  to organize definitions and theorems similarly to how modules are used
 --  in other programming languages.
 
-def myFoo : Bool := true
+def myFoo : Bool := Bool.true
 namespace Playground
 def myFoo : RGB := RGB.blue
 end Playground
@@ -2270,4 +2273,4 @@ theorem inspectBag_changeBag_comm_ticketed
 end Airport
 end NatPlayground
 
--- Source revision: a911f31, committed 2026-12-14 14:14 UTC
+-- Source revision: d13511a, committed 2026-12-24 12:43 UTC

@@ -1568,4 +1568,4 @@ theorem pigeonhole_principle {α : Type} {l₁ l₂ : List α}
     Repeats l₁ := by
   sorry
 
--- Source revision: a911f31, committed 2026-12-14 14:14 UTC
+-- Source revision: d13511a, committed 2026-12-24 12:43 UTC

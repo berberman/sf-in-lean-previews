@@ -281,7 +281,7 @@ def isRed' (c : Color) : Bool :=
 
 --  `namespace` declarations create separate namespaces.
 
-def myFoo : Bool := true
+def myFoo : Bool := Bool.true
 namespace Playground
 def myFoo : RGB := RGB.blue
 end Playground
@@ -979,4 +979,4 @@ theorem and3_exchange (b c d : Bool) :
 
 end Nat
 
--- Source revision: a911f31, committed 2026-12-14 14:14 UTC
+-- Source revision: d13511a, committed 2026-12-24 12:43 UTC
