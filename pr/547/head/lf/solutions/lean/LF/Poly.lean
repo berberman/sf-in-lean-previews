@@ -1399,4 +1399,4 @@ theorem exp_3 : exp three two = plus (mult two (mult two two)) one := (by rfl)
 
 end Church
 
--- Source revision: 6817017, committed 2026-12-24 20:12 UTC
+-- Source revision: 1de7772, committed 2026-12-25 12:35 UTC

@@ -941,4 +941,4 @@ theorem bin_nat_bin (b : Bin) :
 end NatToBin
 end NatPlayground.Nat
 
--- Source revision: 6817017, committed 2026-12-24 20:12 UTC
+-- Source revision: 1de7772, committed 2026-12-25 12:35 UTC

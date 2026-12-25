@@ -250,7 +250,7 @@
       "url": "https://github.com/plclub/sf-in-lean/pull/542"
     },
     "547": {
-      "base_sha": "a911f31c05703c3028a2c6a922c8044ca71514f6",
+      "base_sha": "d13511a47ca03cb0dfd246817aee82dbff5cd273",
       "changed_variants": [
         {
           "audience": "solutions",
@@ -289,9 +289,9 @@
           "volume": "ts"
         }
       ],
-      "head_sha": "b89160af59a665536e1660e7b88ec565ef4d5c71",
+      "head_sha": "5346c681df6da9291295ec33e2164ced8e6b49a4",
       "preview_path": "pr/547/head/",
-      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/51659359247",
+      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/51785976278",
       "status": "published",
       "title": "Check dot fix",
       "url": "https://github.com/plclub/sf-in-lean/pull/547"
