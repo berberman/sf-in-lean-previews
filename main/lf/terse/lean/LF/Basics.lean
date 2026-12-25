@@ -408,31 +408,26 @@ def nextWorkingDay' (d : Day) : Day :=
   | .saturday  => .monday
   | .sunday    => .monday
 
---  Here, Lean can't figure out which version of `.true` we
---  mean.
+--  Here, Lean can't figure out which version of `.monday`
+--  we mean.
 
 sf_expect_failure_in
-  #check .true
+  #check .monday
 
 --  Output:
---    Invalid dotted identifier notation: The expected type of `.true` could not be determined
+--    Invalid dotted identifier notation: The expected type of `.monday` could not be determined
 --
---    Hint: Using one of these would be unambiguous:
---      [apply] `true`
---      [apply] `MyBool.true`
---      [apply] `Lake.Toml.true`
---      [apply] `Lean.LBool.true`
---      [apply] `Std.Do.ExceptConds.true`
---      [apply] `Lean.Meta.Grind.Filter.true`
+--    Hint: Using `Day.monday would be unambiguous:
+--      [apply] `Day.monday`
 
---  But in the following example, because `Bool.not` takes a
---  `Bool` argument, Lean knows that `.true` must here be a
---  `Bool`:
+--  But in the following example, because `nextWorkingDay`
+--  takes a `Day` argument, Lean knows that `.monday` must
+--  here be a `Day`:
 
-#check (Bool.not .true)
+#check (nextWorkingDay .monday)
 
 --  Output:
---    !true : Bool
+--    nextWorkingDay Day.monday : Day
 
 --  ### Constructors with Multiple Parameters (Tuple Types)
 
@@ -979,4 +974,4 @@ theorem and3_exchange (b c d : Bool) :
 
 end Nat
 
--- Source revision: d13511a, committed 2026-12-24 12:43 UTC
+-- Source revision: 534ea04, committed 2026-12-25 19:28 UTC

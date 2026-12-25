@@ -1,5 +1,5 @@
 {
-  "main_sha": "d13511a47ca03cb0dfd246817aee82dbff5cd273",
+  "main_sha": "534ea04ed1c45c9b6fbbcc3831a1d21b98b45447",
   "prs": {
     "418": {
       "base_sha": "2ca0e0986d37a6073989fbb2942062ba4541b60d",
@@ -248,53 +248,6 @@
       "status": "ci-failed",
       "title": "Demo: incremental Verso elaboration",
       "url": "https://github.com/plclub/sf-in-lean/pull/542"
-    },
-    "547": {
-      "base_sha": "d13511a47ca03cb0dfd246817aee82dbff5cd273",
-      "changed_variants": [
-        {
-          "audience": "solutions",
-          "volume": "hl"
-        },
-        {
-          "audience": "student",
-          "volume": "hl"
-        },
-        {
-          "audience": "terse",
-          "volume": "hl"
-        },
-        {
-          "audience": "solutions",
-          "volume": "lf"
-        },
-        {
-          "audience": "student",
-          "volume": "lf"
-        },
-        {
-          "audience": "terse",
-          "volume": "lf"
-        },
-        {
-          "audience": "solutions",
-          "volume": "ts"
-        },
-        {
-          "audience": "student",
-          "volume": "ts"
-        },
-        {
-          "audience": "terse",
-          "volume": "ts"
-        }
-      ],
-      "head_sha": "5346c681df6da9291295ec33e2164ced8e6b49a4",
-      "preview_path": "pr/547/head/",
-      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/51785976278",
-      "status": "published",
-      "title": "Check dot fix",
-      "url": "https://github.com/plclub/sf-in-lean/pull/547"
     }
   },
   "schema": 3

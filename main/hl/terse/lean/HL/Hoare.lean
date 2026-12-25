@@ -1582,4 +1582,4 @@ theorem hoare_while {P : Assertion} {b : Bexp} {c : Com}
 --  of Hoare logic as a closed world for reasoning about
 --  programs.
 
--- Source revision: d13511a, committed 2026-12-24 12:43 UTC
+-- Source revision: 534ea04, committed 2026-12-25 19:28 UTC

@@ -1685,4 +1685,4 @@ theorem palindrome_converse {α : Type} {l : List α} (h : l = l.reverse) : Pal 
 
 end PalConv
 
--- Source revision: d13511a, committed 2026-12-24 12:43 UTC
+-- Source revision: 534ea04, committed 2026-12-25 19:28 UTC
