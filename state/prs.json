@@ -144,51 +144,236 @@
     },
     "503": {
       "base_sha": "877c49d45f7177ea99cf394dc0eb007b15833d8e",
-      "changed_variants": [],
+      "changed_variants": [
+        {
+          "audience": "solutions",
+          "volume": "hl"
+        },
+        {
+          "audience": "student",
+          "volume": "hl"
+        },
+        {
+          "audience": "terse",
+          "volume": "hl"
+        },
+        {
+          "audience": "solutions",
+          "volume": "lf"
+        },
+        {
+          "audience": "student",
+          "volume": "lf"
+        },
+        {
+          "audience": "terse",
+          "volume": "lf"
+        },
+        {
+          "audience": "solutions",
+          "volume": "ts"
+        },
+        {
+          "audience": "student",
+          "volume": "ts"
+        },
+        {
+          "audience": "terse",
+          "volume": "ts"
+        }
+      ],
       "head_sha": "7fdb6399ae189ba4e439cf444dbb43da81703535",
       "preview_path": "pr/503/head/",
       "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52174286216",
-      "status": "ci-failed",
+      "status": "published",
       "title": "[1/5] Run the exercises in the browser",
       "url": "https://github.com/plclub/sf-in-lean/pull/503"
     },
     "504": {
       "base_sha": "877c49d45f7177ea99cf394dc0eb007b15833d8e",
-      "changed_variants": [],
+      "changed_variants": [
+        {
+          "audience": "solutions",
+          "volume": "hl"
+        },
+        {
+          "audience": "student",
+          "volume": "hl"
+        },
+        {
+          "audience": "terse",
+          "volume": "hl"
+        },
+        {
+          "audience": "solutions",
+          "volume": "lf"
+        },
+        {
+          "audience": "student",
+          "volume": "lf"
+        },
+        {
+          "audience": "terse",
+          "volume": "lf"
+        },
+        {
+          "audience": "solutions",
+          "volume": "ts"
+        },
+        {
+          "audience": "student",
+          "volume": "ts"
+        },
+        {
+          "audience": "terse",
+          "volume": "ts"
+        }
+      ],
       "head_sha": "16eaeea73035a1a701e9eb7872d1fa26d9d2d7b7",
       "preview_path": "pr/504/head/",
       "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52174292966",
-      "status": "ci-failed",
+      "status": "published",
       "title": "[2/5] Bring the exercise editor closer to VS Code",
       "url": "https://github.com/plclub/sf-in-lean/pull/504"
     },
     "505": {
-      "base_sha": "f784fe9f8409c993574c84694af541d739638de5",
-      "changed_variants": [],
-      "head_sha": "88ccd8b814c9d7304dba36666f7edbc7e3797854",
+      "base_sha": "877c49d45f7177ea99cf394dc0eb007b15833d8e",
+      "changed_variants": [
+        {
+          "audience": "solutions",
+          "volume": "hl"
+        },
+        {
+          "audience": "student",
+          "volume": "hl"
+        },
+        {
+          "audience": "terse",
+          "volume": "hl"
+        },
+        {
+          "audience": "solutions",
+          "volume": "lf"
+        },
+        {
+          "audience": "student",
+          "volume": "lf"
+        },
+        {
+          "audience": "terse",
+          "volume": "lf"
+        },
+        {
+          "audience": "solutions",
+          "volume": "ts"
+        },
+        {
+          "audience": "student",
+          "volume": "ts"
+        },
+        {
+          "audience": "terse",
+          "volume": "ts"
+        }
+      ],
+      "head_sha": "ac24078c4cd5a381751ab371785ec73db12e7f5c",
       "preview_path": "pr/505/head/",
-      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/43318360251",
-      "status": "ci-failed",
+      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52174302000",
+      "status": "published",
       "title": "[3/5] Let students edit any code block in the book, and run HL",
       "url": "https://github.com/plclub/sf-in-lean/pull/505"
     },
     "506": {
-      "base_sha": "f784fe9f8409c993574c84694af541d739638de5",
-      "changed_variants": [],
-      "head_sha": "45af81389b1a592a4bea875425fd32a8ab0814d5",
+      "base_sha": "877c49d45f7177ea99cf394dc0eb007b15833d8e",
+      "changed_variants": [
+        {
+          "audience": "solutions",
+          "volume": "hl"
+        },
+        {
+          "audience": "student",
+          "volume": "hl"
+        },
+        {
+          "audience": "terse",
+          "volume": "hl"
+        },
+        {
+          "audience": "solutions",
+          "volume": "lf"
+        },
+        {
+          "audience": "student",
+          "volume": "lf"
+        },
+        {
+          "audience": "terse",
+          "volume": "lf"
+        },
+        {
+          "audience": "solutions",
+          "volume": "ts"
+        },
+        {
+          "audience": "student",
+          "volume": "ts"
+        },
+        {
+          "audience": "terse",
+          "volume": "ts"
+        }
+      ],
+      "head_sha": "f56914318dc93e2219bb664aca7842b835934586",
       "preview_path": "pr/506/head/",
-      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/43318366765",
-      "status": "ci-failed",
+      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52174323404",
+      "status": "published",
       "title": "[4/5] Carry a block's edit into the code after it, with resets",
       "url": "https://github.com/plclub/sf-in-lean/pull/506"
     },
     "507": {
-      "base_sha": "f784fe9f8409c993574c84694af541d739638de5",
-      "changed_variants": [],
-      "head_sha": "52ad39e38c23d5c41d30a6d87db4a948af49ef2e",
+      "base_sha": "877c49d45f7177ea99cf394dc0eb007b15833d8e",
+      "changed_variants": [
+        {
+          "audience": "solutions",
+          "volume": "hl"
+        },
+        {
+          "audience": "student",
+          "volume": "hl"
+        },
+        {
+          "audience": "terse",
+          "volume": "hl"
+        },
+        {
+          "audience": "solutions",
+          "volume": "lf"
+        },
+        {
+          "audience": "student",
+          "volume": "lf"
+        },
+        {
+          "audience": "terse",
+          "volume": "lf"
+        },
+        {
+          "audience": "solutions",
+          "volume": "ts"
+        },
+        {
+          "audience": "student",
+          "volume": "ts"
+        },
+        {
+          "audience": "terse",
+          "volume": "ts"
+        }
+      ],
+      "head_sha": "64a30eb3c2869737d414d25fe727974f727d2885",
       "preview_path": "pr/507/head/",
-      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/43318371444",
-      "status": "ci-failed",
+      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52174373799",
+      "status": "published",
       "title": "[5/5] Show an edited block on the page as a diff against the book's",
       "url": "https://github.com/plclub/sf-in-lean/pull/507"
     },
