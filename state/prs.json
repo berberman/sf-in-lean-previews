@@ -143,21 +143,21 @@
       "url": "https://github.com/plclub/sf-in-lean/pull/449"
     },
     "503": {
-      "base_sha": "f784fe9f8409c993574c84694af541d739638de5",
+      "base_sha": "877c49d45f7177ea99cf394dc0eb007b15833d8e",
       "changed_variants": [],
-      "head_sha": "25a767e4cb99dc0946e150c6e8c221a4364fddf1",
+      "head_sha": "7fdb6399ae189ba4e439cf444dbb43da81703535",
       "preview_path": "pr/503/head/",
-      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/43324517382",
+      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52174286216",
       "status": "ci-failed",
       "title": "[1/5] Run the exercises in the browser",
       "url": "https://github.com/plclub/sf-in-lean/pull/503"
     },
     "504": {
-      "base_sha": "f784fe9f8409c993574c84694af541d739638de5",
+      "base_sha": "877c49d45f7177ea99cf394dc0eb007b15833d8e",
       "changed_variants": [],
-      "head_sha": "ab8bcfd852b69743ae9c85b277d3bfc05c93b5ff",
+      "head_sha": "16eaeea73035a1a701e9eb7872d1fa26d9d2d7b7",
       "preview_path": "pr/504/head/",
-      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/43318352275",
+      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52174292966",
       "status": "ci-failed",
       "title": "[2/5] Bring the exercise editor closer to VS Code",
       "url": "https://github.com/plclub/sf-in-lean/pull/504"
