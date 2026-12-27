@@ -125,6 +125,19 @@
         "shortTitle": null,
         "number": "6"}]},
      "address": "/Poly/"}],
+   "Maps":
+   [{"id": "Maps",
+     "data":
+     {"title": "Total Maps",
+      "shortTitle": null,
+      "sectionNum": "12.5.1.",
+      "searchPriority": 50,
+      "context":
+      [{"title": "Logical Foundations", "shortTitle": null, "number": null},
+       {"title": "Typeclasses", "shortTitle": null, "number": "12"},
+       {"title": "Maps", "shortTitle": null, "number": "5"},
+       {"title": "Total Maps", "shortTitle": null, "number": "1"}]},
+     "address": "/Typeclasses/"}],
    "Logical-Foundations--UsingLean___-Using-the-Full-Power-of-a-Proof-Assistant--Unfolding-definitions-using--rw":
    [{"id":
      "Logical-Foundations--UsingLean___-Using-the-Full-Power-of-a-Proof-Assistant--Unfolding-definitions-using--rw",
@@ -313,19 +326,6 @@
        {"title": "Maps", "shortTitle": null, "number": "5"},
        {"title": "Total Maps", "shortTitle": null, "number": "1"},
        {"title": "Getting Elements", "shortTitle": null, "number": "1"}]},
-     "address": "/Typeclasses/"}],
-   "Logical-Foundations--Typeclasses--Maps--Total-Maps":
-   [{"id": "Logical-Foundations--Typeclasses--Maps--Total-Maps",
-     "data":
-     {"title": "Total Maps",
-      "shortTitle": null,
-      "sectionNum": "12.5.1.",
-      "searchPriority": 50,
-      "context":
-      [{"title": "Logical Foundations", "shortTitle": null, "number": null},
-       {"title": "Typeclasses", "shortTitle": null, "number": "12"},
-       {"title": "Maps", "shortTitle": null, "number": "5"},
-       {"title": "Total Maps", "shortTitle": null, "number": "1"}]},
      "address": "/Typeclasses/"}],
    "Logical-Foundations--Typeclasses--Maps--Reasoning-About-Total-Maps":
    [{"id": "Logical-Foundations--Typeclasses--Maps--Reasoning-About-Total-Maps",
@@ -7124,6 +7124,17 @@
      "data":
      {"/Typeclasses/#Reflection___even_succ":
       {"display": "even_succ",
+       "context":
+       ["Logical Foundations",
+        "Typeclasses",
+        "Deciding Propositions",
+        "Decidable  Beyond Equality"]}},
+     "address": "/Typeclasses/"}],
+   "Reflection.even_reflects_Even":
+   [{"id": "Reflection___even_reflects_Even",
+     "data":
+     {"/Typeclasses/#Reflection___even_reflects_Even":
+      {"display": "even_reflects_Even",
        "context":
        ["Logical Foundations",
         "Typeclasses",

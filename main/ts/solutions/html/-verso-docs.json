@@ -79,7 +79,7 @@
  "941": "<code>&lt;{ ⊢ t₁ ⦂ Nat }&gt;</code>",
  "940": "<code>t₁.IsValue</code>",
  "94":
- "<code class=\"docstring\">`lia` solves linear integer arithmetic goals.\n\nIt is a implemented as a thin wrapper around the `grind` tactic, enabling only the `lia` solver.\nPlease use `grind` instead if you need additional capabilities.\n</code>",
+ "<code class=\"docstring\">`lia` solves linear integer arithmetic goals.\n\nIt is a implemented as a thin wrapper around the `grind` tactic, enabling only the `lia` solver.\nPlease use `grind` instead if you need additional capabilities.\n\nLike `grind`, it accepts a list of extra facts and lemmas, e.g. `lia [foo n, = bar]`.\n</code>",
  "939": "<code>t₃.IsValue ∨ ∃ t', t₃ ⟶ t'</code>",
  "938": "<code>t₂.IsValue ∨ ∃ t', t₂ ⟶ t'</code>",
  "937": "<code>t₁.IsValue ∨ ∃ t', t₁ ⟶ t'</code>",
@@ -407,7 +407,7 @@
  "<code>TM.tm.parenthesizer : CategoryParenthesizer</code><span class=\"sep\"></span><code class=\"docstring\">Re-inserts parentheses in `tm` output according to the grammar's\nprecedences. </code>",
  "720": "<code>Lean.Parser.Category.tm : Parser.Category</code>",
  "72":
- "<code>Nat.succ (n : Nat) : Nat</code><span class=\"sep\"></span><code class=\"docstring\">The successor of a natural number `n`.\n\nUsing `Nat.succ n` should usually be avoided in favor of `n + 1`, which is the [simp normal\nform](https://lean-lang.org/doc/reference/4.34.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
+ "<code>Nat.succ (n : Nat) : Nat</code><span class=\"sep\"></span><code class=\"docstring\">The successor of a natural number `n`.\n\nUsing `Nat.succ n` should usually be avoided in favor of `n + 1`, which is the [simp normal\nform](https://lean-lang.org/doc/reference/4.35.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
  "719":
  "<code>Pure.pure.{u, v} {f : Type u → Type v} [self : Pure f] {α : Type u} : α → f α</code><span class=\"sep\"></span><code class=\"docstring\">Given `a : α`, then `pure a : f α` represents an action that does nothing and returns `a`.\n\nExamples:\n* `(pure \"hello\" : Option String) = some \"hello\"`\n* `(pure \"hello\" : Except (Array String) String) = Except.ok \"hello\"`\n* `(pure \"hello\" : StateM Nat String).run 105 = (\"hello\", 105)`\n</code>",
  "718": "<code>TSyntax `term</code>",
@@ -492,7 +492,7 @@
  "670":
  "<code>∀ (p : Prog) (stk : Stack), Multi StackStep (compile a₂ ++ p, stk) (p, a₂.eval :: stk)</code>",
  "67":
- "<code>Nat.zero : Nat</code><span class=\"sep\"></span><code class=\"docstring\">Zero, the smallest natural number.\n\nUsing `Nat.zero` explicitly should usually be avoided in favor of the literal `0`, which is the\n[simp normal form](https://lean-lang.org/doc/reference/4.34.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
+ "<code>Nat.zero : Nat</code><span class=\"sep\"></span><code class=\"docstring\">Zero, the smallest natural number.\n\nUsing `Nat.zero` explicitly should usually be avoided in favor of the literal `0`, which is the\n[simp normal form](https://lean-lang.org/doc/reference/4.35.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
  "669":
  "<code>∀ (p : Prog) (stk : Stack), Multi StackStep (compile a₁ ++ p, stk) (p, a₁.eval :: stk)</code>",
  "668":
@@ -863,7 +863,7 @@
  "<code>Slang.AStep.plusRight {v₁ a₂ a₂' : Aexp} (hv : IsAValue v₁) (h : AStep a₂ a₂') : AStep (v₁.plus a₂) (v₁.plus a₂')</code>",
  "440": "<code>AStep a₁ a₁'</code>",
  "44":
- "<code>Decidable.decide (p : Prop) [h : Decidable p] : Bool</code><span class=\"sep\"></span><code class=\"docstring\">Converts a decidable proposition into a `Bool`.\n\nIf `p : Prop` is decidable, then `decide p : Bool` is the Boolean value\nthat is `true` if `p` is true and `false` if `p` is false.\n</code>",
+ "<code>Decidable.decide (p : Prop) [self : Decidable p] : Bool</code><span class=\"sep\"></span><code class=\"docstring\">Converts a decidable proposition into a `Bool`.\n\nIf `p : Prop` is decidable, then `decide p : Bool` is the Boolean value\nthat is `true` if `p` is true and `false` if `p` is false.\n</code>",
  "439":
  "<code>Slang.AStep.plusLeft {a₁ a₁' a₂ : Aexp} (h : AStep a₁ a₁') : AStep (a₁.plus a₂) (a₁'.plus a₂)</code>",
  "438": "<code>Slang.AStep : Aexp → Aexp → Prop</code>",
@@ -3860,7 +3860,7 @@
  "<code>PartialMap.getElem_empty {α β : Type} [BEq α] (a : α) : ∅[a] = none</code>",
  "1250": "<code>∅[x] = some τ</code>",
  "125":
- "<code class=\"docstring\">If the main goal's target type is an inductive type, `constructor` solves it with\nthe first matching constructor, or else fails.\n</code>",
+ "<code class=\"docstring\">If the main goal's target type is an inductive type, `constructor` solves it with\nthe first matching constructor, or else fails.\n\nIf more than one constructor matches, `constructor` still uses the first one, but it issues a\nwarning. Use `constructor!`, which is short for `constructor +first`, to select the first matching\nconstructor without a warning. To choose a specific constructor of a two-constructor inductive type,\nuse `left` or `right`.\n</code>",
  "1249": "<code>Γ✝[x✝] = some τ₁✝</code>",
  "1248": "<code>&lt;{ ∅ ⊢ ~(Stlc.Tm.var x) ⦂ τ }&gt;</code>",
  "1247":

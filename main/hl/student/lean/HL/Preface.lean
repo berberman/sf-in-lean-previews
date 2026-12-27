@@ -163,4 +163,4 @@ import SFLCompat
 --  was supported, in part, by the National Science Foundation under the
 --  NSF Expeditions grant 1521523, *The Science of Deep Specification*.
 
--- Source revision: 534ea04, committed 2026-12-25 19:28 UTC
+-- Source revision: 877c49d, committed 2026-12-27 20:11 UTC

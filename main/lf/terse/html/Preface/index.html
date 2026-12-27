@@ -77,9 +77,28 @@
   background: none;
 }
 </style><style>
-.marginalia .note {
-  position: relative;
+.marginalia-note {
+  box-sizing: border-box;
   padding: 0.5rem;
+  font-family: var(--verso-text-font-family);
+  font-size: 1rem;
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1.45;
+  color: var(--verso-text-color);
+  text-align: left;
+  white-space: normal;
+}
+
+/* Neutralize the user-agent popover box when the note is participating in document layout.
+   The user agent makes popovers scroll containers, which would clip the number that ::before
+   places to the left of the note. */
+.marginalia-note[popover] {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  overflow: visible;
 }
 
 /*
@@ -102,7 +121,8 @@ default ToC width these are the old 1400px and 1500px viewport breakpoints):
 
 /* Narrow viewport (e.g. phone): the ToC is hidden and the note spans the text column. */
 @media screen and (width <= 700px) {
-  .marginalia .note {
+  .marginalia-note[popover] {
+    position: static;
     float: left;
     clear: left;
     width: 90%;
@@ -114,18 +134,26 @@ default ToC width these are the old 1400px and 1500px viewport breakpoints):
    overlapping the content. The container queries below lift it into the true margin
    once there is room. */
 @media screen and (min-width: 701px) {
-  .marginalia .note {
+  .marginalia-note[popover] {
+    display: block;
+    position: relative;
+    inset: auto;
     float: right;
     clear: right;
     width: 40%;
     margin: 1rem 0;
     margin-left: 10%;
   }
+
+  /* The first note moved immediately before a barrier starts at the barrier's position. */
+  .marginalia-note[data-verso-hoisted="before"]:not(.marginalia-note + .marginalia-note) {
+    margin-top: 0;
+  }
 }
 
 /* Left-aligned content: a fixed-size note in the wide area to its right. */
 @container main (width >= 1112px) {
-  .marginalia .note {
+  .marginalia-note[popover] {
     float: right;
     clear: right;
     width: 13rem;
@@ -139,27 +167,39 @@ default ToC width these are the old 1400px and 1500px viewport breakpoints):
    The overhang (18cqi) stays below the gap, (100cqi - text column) / 2, for every
    content width at which the content is centered. */
 @container main (width >= 1212px) {
-  .marginalia .note {
+  .marginalia-note[popover] {
     width: 15cqi;
     margin-right: -18cqi;
   }
 }
 
-.marginalia:hover, .marginalia:hover .note, .marginalia:has(.note:hover) {
-  background-color: var(--lean-accent-light-blue);
+.marginalia-reference.marginalia-highlight, .marginalia-note.marginalia-highlight {
+  background-color: var(--verso-selected-color, #def);
+  border-radius: 0.2rem;
 }
 
 /* The counter must be established inside <main>, whose container declaration (see
    Html/Style.lean) applies style containment: a counter established outside the
    containment boundary cannot be incremented by the notes within it. */
 .content-wrapper {
-  counter-reset: margin-note-counter;
+  counter-reset: margin-note-reference-counter margin-note-body-counter;
 }
-.marginalia .note {
-  counter-increment: margin-note-counter;
+
+.content-wrapper::after {
+  content: "";
+  display: block;
+  clear: both;
+  height: 1rem;
 }
-.marginalia .note::before {
-  content: counter(margin-note-counter) ".";
+
+.marginalia-reference {
+  counter-increment: margin-note-reference-counter;
+}
+.marginalia-note {
+  counter-increment: margin-note-body-counter;
+}
+.marginalia-note::before {
+  content: counter(margin-note-body-counter) ".";
   position: absolute;
   vertical-align: baseline;
   font-size: 0.9em;
@@ -168,12 +208,76 @@ default ToC width these are the old 1400px and 1500px viewport breakpoints):
   width: 3rem;
   text-align: right;
 }
-.marginalia::after {
-  content: counter(margin-note-counter);
+.marginalia-marker::after {
+  content: counter(margin-note-reference-counter);
   vertical-align: super;
   font-size: 0.7em;
   font-weight: bold;
   margin-right: 0.5em;
+}
+
+.marginalia-marker-mobile {
+  display: none;
+}
+
+.marginalia-accessible-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@supports selector(:popover-open) {
+  @media screen and (width <= 700px) {
+    .marginalia-marker-desktop {
+      display: none;
+    }
+
+    .marginalia-marker-mobile {
+      display: inline;
+      appearance: none;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      background: transparent;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .marginalia-marker-mobile:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+
+    .marginalia-note[popover] {
+      position: fixed;
+      float: none;
+      inset: 50% auto auto 50%;
+      width: calc(100vw - 2rem);
+      max-width: min(32rem, calc(100vw - 2rem));
+      max-height: calc(100vh - 2rem);
+      margin: 0;
+      transform: translate(-50%, -50%);
+      overflow: auto;
+      border: 1px solid currentColor;
+      background: var(--verso-code-background-color, white);
+      color: inherit;
+      box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 30%);
+    }
+
+    .marginalia-note[popover]::before {
+      content: none;
+    }
+
+    .marginalia-note[popover]::backdrop {
+      background: rgb(0 0 0 / 18%);
+    }
+  }
 }
 </style><style>
 .namedocs {
@@ -933,262 +1037,6 @@ default ToC width these are the old 1400px and 1500px viewport breakpoints):
   opacity: 0.5;
 }
 </style><style>
-.exercise {
-  margin: 1.2em 0;
-  padding: 0.6em 1em;
-  border-left: 3px solid #a00;
-  background: #fdf8ee;
-}
-.exercise-header {
-  font-family: var(--verso-structure-font-family);
-  font-weight: 600;
-  margin-bottom: 0.5em;
-}
-.exercise-header .exercise-label,
-.exercise-header .exercise-stars,
-.exercise-header .exercise-name,
-.exercise-header .exercise-level {
-  font-family: inherit;
-}
-.exercise-stars { margin: 0 0.5em; color: #c08000; }
-.exercise-name  {
-  font-family: var(--verso-code-font-family);
-  font-style: italic;
-  color: #555;
-}
-.exercise-level {
-  margin-left: 0.5em;
-  font-weight: 700;
-  color: #a00;
-}
-</style><style>
-:root {
-  --sf-bg: #fffdf6;
-  --sf-text: #1a1208;
-  --sf-heading: #6b0d0d;
-  --sf-accent: #a00;
-  --sf-link: #7a1a1a;
-  --sf-link-hover: #a00;
-  /* Block-level surfaces (code blocks, the TOC column, callouts) are a neutral
-     light gray rather than a tint of the warm page color, so highlighted Lean
-     reads against a plain backdrop. */
-  --sf-code-bg: #f1f1f0;
-  --sf-rule: #dcdcda;
-  --sf-toc-bg: #f6f6f5;
-  --sf-surface: #f4f4f3;
-
-  /* Override Verso's syntax highlighting palette */
-  --verso-code-keyword-color: #697f2f;
-  --verso-code-const-color: #416DFF;
-}
-
-body {
-  /* Software Foundations LF background — same image and layout as the
-     original site (no-repeat, full width, scrolls with the page so it
-     fades off the top as you read down). The body color is plain white,
-     matching the original SF site, so the area below the image (once it
-     has scrolled off) shows the same neutral backdrop the SF book uses. */
-  background-color: white;
-  background-image: url('assets/prog_lang_bg.jpg');
-  background-repeat: no-repeat;
-  background-size: 100% auto;
-  background-position: top left;
-  background-attachment: scroll;
-  color: var(--sf-text);
-}
-
-/* Solid card behind the actual prose so the background image never bleeds
-   through the text itself. */
-main .content-wrapper {
-  background: var(--sf-bg);
-  padding: 1.5rem var(--verso--content-padding-x);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
-  border-radius: 2px;
-}
-
-main h1, main h2, main h3, main h4, main h5, main h6,
-.header-title, .toc-title h1 {
-  color: var(--sf-heading);
-}
-
-/* A section whose heading is full-only (see
-   SFLMeta.Block.suppressPreviousHeaderWhenTerse): the marker div is present
-   only in the terse build, where the heading hides. */
-section:has(> .suppress-previous-header-when-terse)
-    > :is(h1, h2, h3, h4, h5, h6):first-child {
-  display: none;
-}
-
-a, a:visited { color: var(--sf-link); }
-a:hover, a:active { color: var(--sf-link-hover); }
-
-header {
-  background: var(--sf-bg);
-  border-bottom: 1px solid var(--sf-rule);
-  box-shadow: none;
-}
-
-#toc {
-  background: var(--sf-toc-bg) !important;
-  border-right: 1px solid var(--sf-rule);
-}
-
-code:not(.hl), pre:not(.hl) {
-  background: var(--sf-code-bg);
-  padding: 0.1em 0.3em;
-  border-radius: 2px;
-}
-
-pre:not(.hl) {
-  padding: 0.6em 0.9em;
-  border-left: 3px solid var(--sf-accent);
-  background: var(--sf-code-bg);
-}
-
-.hl.lean.block {
-  background: var(--sf-code-bg);
-  border-left: 3px solid var(--sf-accent);
-  padding: 0.6em 0.9em;
-  border-radius: 2px;
-}
-
-blockquote {
-  border-left: 3px solid var(--sf-accent);
-  background: var(--sf-surface);
-  margin-left: 0;
-  padding: 0.4em 1em;
-  color: #2b2b28;
-}
-
-/* Build stamp: when this page was generated, matching the trailing comment in
-   the generated .lean file of the same chapter (SFLMeta/BuildStamp.lean).  It
-   is a provenance note, not something to read, so it is small, gray, and set
-   off below a rule. */
-.sf-build-stamp {
-  margin-top: 2.5em;
-  padding-top: 0.5em;
-  border-top: 1px solid var(--sf-rule);
-  font-size: 0.8em;
-  font-style: italic;
-  text-align: right;
-  color: #8c8c88;
-}
-
-/* Tighten the exercise box to share the same palette */
-.exercise {
-  background: var(--sf-surface);
-  border-left: 3px solid var(--sf-accent);
-}
-</style><style>
-/* +centered display: center the whole block as a rigid unit, so multi-line
-   ASCII art (e.g. inference rules) keeps its internal alignment -- unlike
-   text-align: center, which would center each line independently and
-   misalign the premises/bar/conclusion. */
-.sf-display-centered {
-  margin: 1em 0;
-  display: flex;
-  justify-content: center;
-}
-.sf-display-centered pre {
-  margin: 0;
-  overflow-x: auto;
-  width: fit-content;
-}
-.sf-display-centered pre code {
-  font-family: var(--verso-code-font-family, monospace);
-  white-space: pre;
-  /* Undo the theme's inline-code padding/background: on an inline <code>,
-     left padding only shifts the first line. */
-  padding: 0;
-  background: none;
-}
-</style><style>
-div.sf-quote {
-  font-style: italic;
-  margin: 1em 0;
-}
-</style><style>
-div.sf-quiz {
-  margin: 1em 0;
-  padding: 0.4em 0.8em;
-  border-left: 3px solid var(--sf-rule, #ccc);
-  background: rgba(0, 0, 0, 0.02);
-  border-radius: 2px;
-}
-div.sf-quiz > .sf-quiz-label {
-  font-family: var(--verso-structure-font-family);
-  font-weight: 600;
-  margin-bottom: 0.4em;
-}
-</style><style>
-div.sf-dev-note {
-  margin: 1em 0;
-  padding: 0.5em 0.9em;
-  border: 1px solid #e6a700;
-  border-left: 6px solid #e6a700;
-  background: #fff3b0;
-  border-radius: 3px;
-}
-div.sf-dev-note > .sf-dev-note-label {
-  font-family: var(--verso-structure-font-family);
-  font-weight: 700;
-  font-size: 0.85em;
-  letter-spacing: 0.03em;
-  color: #7a5800;
-  margin-bottom: 0.3em;
-}
-</style><style>
-details.sf-quiz-solution {
-  margin: 0.6em 0;
-}
-details.sf-quiz-solution > summary {
-  cursor: pointer;
-  display: inline-block;
-  font-family: var(--verso-structure-font-family);
-  font-weight: 600;
-  font-size: 0.85em;
-  padding: 0.2em 0.7em;
-  border: 1px solid var(--sf-rule, #ccc);
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.04);
-  user-select: none;
-}
-details.sf-quiz-solution[open] > summary {
-  margin-bottom: 0.5em;
-}
-details.sf-quiz-solution > .sf-quiz-solution-body {
-  padding: 0.2em 0.8em;
-  border-left: 3px solid var(--sf-rule, #ccc);
-}
-</style><style>
-details.sf-details {
-  margin: 1em 0;
-  padding: 0.4em 0.8em;
-  border-left: 3px solid var(--sf-rule, #ccc);
-  background: rgba(0, 0, 0, 0.015);
-  border-radius: 2px;
-}
-details.sf-details > summary {
-  cursor: pointer;
-  font-family: var(--verso-structure-font-family);
-  font-weight: 600;
-  color: var(--sf-heading, inherit);
-  list-style: none;
-}
-details.sf-details > summary::-webkit-details-marker { display: none; }
-details.sf-details > summary::before {
-  content: "▸ ";
-  display: inline-block;
-  width: 1em;
-  transition: transform 120ms ease-in-out;
-}
-details.sf-details[open] > summary::before {
-  content: "▾ ";
-}
-details.sf-details[open] {
-  background: rgba(0, 0, 0, 0.03);
-}
-</style><style>
 
 .hl.lean {
   white-space: pre;
@@ -1476,11 +1324,11 @@ severity accent to distinguish them.
 }
 
 .warning .verso-message, .warning .verso-message .token, .warning .verso-message label {
-  color: var(--verso-message-warning-color, black);
+  color: var(--verso-message-warning-color, currentcolor);
 }
 
 .warning .verso-message .case-label:has(input[type="checkbox"])::before {
-  background-color: var(--verso-message-warning-color, black) !important;
+  background-color: var(--verso-message-warning-color, currentcolor) !important;
 }
 
 
@@ -1504,11 +1352,11 @@ severity accent to distinguish them.
 }
 
 .information .verso-message, .information .verso-message .token, .information .verso-message label {
-  color: var(--verso-message-info-color, black);
+  color: var(--verso-message-info-color, currentcolor);
 }
 
 .information .verso-message .case-label:has(input[type="checkbox"])::before {
-  background-color: var(--verso-message-info-color, black) !important;
+  background-color: var(--verso-message-info-color, currentcolor) !important;
 }
 
 .hl.lean div.docstring {
@@ -1933,6 +1781,262 @@ and its border extension paints the outline triangle with the box's border color
   white-space: pre-wrap;
 }
 
+</style><style>
+.exercise {
+  margin: 1.2em 0;
+  padding: 0.6em 1em;
+  border-left: 3px solid #a00;
+  background: #fdf8ee;
+}
+.exercise-header {
+  font-family: var(--verso-structure-font-family);
+  font-weight: 600;
+  margin-bottom: 0.5em;
+}
+.exercise-header .exercise-label,
+.exercise-header .exercise-stars,
+.exercise-header .exercise-name,
+.exercise-header .exercise-level {
+  font-family: inherit;
+}
+.exercise-stars { margin: 0 0.5em; color: #c08000; }
+.exercise-name  {
+  font-family: var(--verso-code-font-family);
+  font-style: italic;
+  color: #555;
+}
+.exercise-level {
+  margin-left: 0.5em;
+  font-weight: 700;
+  color: #a00;
+}
+</style><style>
+:root {
+  --sf-bg: #fffdf6;
+  --sf-text: #1a1208;
+  --sf-heading: #6b0d0d;
+  --sf-accent: #a00;
+  --sf-link: #7a1a1a;
+  --sf-link-hover: #a00;
+  /* Block-level surfaces (code blocks, the TOC column, callouts) are a neutral
+     light gray rather than a tint of the warm page color, so highlighted Lean
+     reads against a plain backdrop. */
+  --sf-code-bg: #f1f1f0;
+  --sf-rule: #dcdcda;
+  --sf-toc-bg: #f6f6f5;
+  --sf-surface: #f4f4f3;
+
+  /* Override Verso's syntax highlighting palette */
+  --verso-code-keyword-color: #697f2f;
+  --verso-code-const-color: #416DFF;
+}
+
+body {
+  /* Software Foundations LF background — same image and layout as the
+     original site (no-repeat, full width, scrolls with the page so it
+     fades off the top as you read down). The body color is plain white,
+     matching the original SF site, so the area below the image (once it
+     has scrolled off) shows the same neutral backdrop the SF book uses. */
+  background-color: white;
+  background-image: url('assets/prog_lang_bg.jpg');
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  background-position: top left;
+  background-attachment: scroll;
+  color: var(--sf-text);
+}
+
+/* Solid card behind the actual prose so the background image never bleeds
+   through the text itself. */
+main .content-wrapper {
+  background: var(--sf-bg);
+  padding: 1.5rem var(--verso--content-padding-x);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+  border-radius: 2px;
+}
+
+main h1, main h2, main h3, main h4, main h5, main h6,
+.header-title, .toc-title h1 {
+  color: var(--sf-heading);
+}
+
+/* A section whose heading is full-only (see
+   SFLMeta.Block.suppressPreviousHeaderWhenTerse): the marker div is present
+   only in the terse build, where the heading hides. */
+section:has(> .suppress-previous-header-when-terse)
+    > :is(h1, h2, h3, h4, h5, h6):first-child {
+  display: none;
+}
+
+a, a:visited { color: var(--sf-link); }
+a:hover, a:active { color: var(--sf-link-hover); }
+
+header {
+  background: var(--sf-bg);
+  border-bottom: 1px solid var(--sf-rule);
+  box-shadow: none;
+}
+
+#toc {
+  background: var(--sf-toc-bg) !important;
+  border-right: 1px solid var(--sf-rule);
+}
+
+code:not(.hl), pre:not(.hl) {
+  background: var(--sf-code-bg);
+  padding: 0.1em 0.3em;
+  border-radius: 2px;
+}
+
+pre:not(.hl) {
+  padding: 0.6em 0.9em;
+  border-left: 3px solid var(--sf-accent);
+  background: var(--sf-code-bg);
+}
+
+.hl.lean.block {
+  background: var(--sf-code-bg);
+  border-left: 3px solid var(--sf-accent);
+  padding: 0.6em 0.9em;
+  border-radius: 2px;
+}
+
+blockquote {
+  border-left: 3px solid var(--sf-accent);
+  background: var(--sf-surface);
+  margin-left: 0;
+  padding: 0.4em 1em;
+  color: #2b2b28;
+}
+
+/* Build stamp: when this page was generated, matching the trailing comment in
+   the generated .lean file of the same chapter (SFLMeta/BuildStamp.lean).  It
+   is a provenance note, not something to read, so it is small, gray, and set
+   off below a rule. */
+.sf-build-stamp {
+  margin-top: 2.5em;
+  padding-top: 0.5em;
+  border-top: 1px solid var(--sf-rule);
+  font-size: 0.8em;
+  font-style: italic;
+  text-align: right;
+  color: #8c8c88;
+}
+
+/* Tighten the exercise box to share the same palette */
+.exercise {
+  background: var(--sf-surface);
+  border-left: 3px solid var(--sf-accent);
+}
+</style><style>
+/* +centered display: center the whole block as a rigid unit, so multi-line
+   ASCII art (e.g. inference rules) keeps its internal alignment -- unlike
+   text-align: center, which would center each line independently and
+   misalign the premises/bar/conclusion. */
+.sf-display-centered {
+  margin: 1em 0;
+  display: flex;
+  justify-content: center;
+}
+.sf-display-centered pre {
+  margin: 0;
+  overflow-x: auto;
+  width: fit-content;
+}
+.sf-display-centered pre code {
+  font-family: var(--verso-code-font-family, monospace);
+  white-space: pre;
+  /* Undo the theme's inline-code padding/background: on an inline <code>,
+     left padding only shifts the first line. */
+  padding: 0;
+  background: none;
+}
+</style><style>
+div.sf-quote {
+  font-style: italic;
+  margin: 1em 0;
+}
+</style><style>
+div.sf-quiz {
+  margin: 1em 0;
+  padding: 0.4em 0.8em;
+  border-left: 3px solid var(--sf-rule, #ccc);
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 2px;
+}
+div.sf-quiz > .sf-quiz-label {
+  font-family: var(--verso-structure-font-family);
+  font-weight: 600;
+  margin-bottom: 0.4em;
+}
+</style><style>
+div.sf-dev-note {
+  margin: 1em 0;
+  padding: 0.5em 0.9em;
+  border: 1px solid #e6a700;
+  border-left: 6px solid #e6a700;
+  background: #fff3b0;
+  border-radius: 3px;
+}
+div.sf-dev-note > .sf-dev-note-label {
+  font-family: var(--verso-structure-font-family);
+  font-weight: 700;
+  font-size: 0.85em;
+  letter-spacing: 0.03em;
+  color: #7a5800;
+  margin-bottom: 0.3em;
+}
+</style><style>
+details.sf-quiz-solution {
+  margin: 0.6em 0;
+}
+details.sf-quiz-solution > summary {
+  cursor: pointer;
+  display: inline-block;
+  font-family: var(--verso-structure-font-family);
+  font-weight: 600;
+  font-size: 0.85em;
+  padding: 0.2em 0.7em;
+  border: 1px solid var(--sf-rule, #ccc);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.04);
+  user-select: none;
+}
+details.sf-quiz-solution[open] > summary {
+  margin-bottom: 0.5em;
+}
+details.sf-quiz-solution > .sf-quiz-solution-body {
+  padding: 0.2em 0.8em;
+  border-left: 3px solid var(--sf-rule, #ccc);
+}
+</style><style>
+details.sf-details {
+  margin: 1em 0;
+  padding: 0.4em 0.8em;
+  border-left: 3px solid var(--sf-rule, #ccc);
+  background: rgba(0, 0, 0, 0.015);
+  border-radius: 2px;
+}
+details.sf-details > summary {
+  cursor: pointer;
+  font-family: var(--verso-structure-font-family);
+  font-weight: 600;
+  color: var(--sf-heading, inherit);
+  list-style: none;
+}
+details.sf-details > summary::-webkit-details-marker { display: none; }
+details.sf-details > summary::before {
+  content: "▸ ";
+  display: inline-block;
+  width: 1em;
+  transition: transform 120ms ease-in-out;
+}
+details.sf-details[open] > summary::before {
+  content: "▾ ";
+}
+details.sf-details[open] {
+  background: rgba(0, 0, 0, 0.03);
+}
 </style><script>
       
 window.onload = async () => {
@@ -2232,6 +2336,45 @@ window.onload = async () => {
   });
 }
 </script>
+    <script>
+      
+(() => {
+  const setupHover = () => {
+    document.querySelectorAll(".marginalia-reference").forEach(reference => {
+      const marker = reference.querySelector("[aria-details]");
+      const note = marker && document.getElementById(marker.getAttribute("aria-details"));
+      if (!note) return;
+
+      const highlight = () => {
+        reference.classList.add("marginalia-highlight");
+        note.classList.add("marginalia-highlight");
+      };
+      const unhighlight = () => {
+        reference.classList.remove("marginalia-highlight");
+        note.classList.remove("marginalia-highlight");
+      };
+      reference.addEventListener("pointerenter", highlight);
+      reference.addEventListener("pointerleave", unhighlight);
+      note.addEventListener("pointerenter", highlight);
+      note.addEventListener("pointerleave", unhighlight);
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupHover, {once: true});
+  } else {
+    setupHover();
+  }
+
+  const mobile = matchMedia("(width <= 700px)");
+  mobile.addEventListener("change", event => {
+    if (!event.matches) {
+      document.querySelectorAll(".marginalia-note:popover-open")
+        .forEach(note => note.hidePopover());
+    }
+  });
+})();
+</script>
     <style data-previewctl-verso-code-links>
 .hl.lean a,
 .hl.lean a:hover,
@@ -2349,8 +2492,8 @@ on this last set of tools.</p>
                   Logic is the field of study whose subject matter is <em>proofs</em> --
 unassailable arguments for the truth of particular propositions.
 Volumes have been written about the central role of logic in
-computer science. Manna and Waldinger (1971)<span class="marginalia"><span class="note"><span class="citation">Zohar Manna and Richard J Waldinger (1971). <a href="https://doi.org/10.1145/362566.362568">“Toward automatic program synthesis”</a>. <em>Communications of the ACM.</em> <strong>14</strong>(3).</span></span></span> called it "the calculus of
-computer science," while Halpern <em>et al.</em> (2001)<span class="marginalia"><span class="note"><span class="citation">Joseph Y Halpern, Robert Harper, Neil Immerman, Phokion G Kolaitis, Moshe Y Vardi,  and Victor Vianu (2001). <a href="https://doi.org/10.2307/2687775">“On the unusual effectiveness of logic in computer science”</a>. <em>Bulletin of Symbolic Logic.</em> <strong>7</strong>(2).</span></span></span>'s paper <em>On the Unusual
+computer science. Manna and Waldinger (1971)<span class="marginalia-reference"><span class="marginalia-marker marginalia-marker-desktop" aria-details="--citation-Zohar-MannaRichard-J-Waldinger-1971-0"><span class="marginalia-accessible-label">Marginal note</span></span><button class="marginalia-marker marginalia-marker-mobile" type="button" aria-details="--citation-Zohar-MannaRichard-J-Waldinger-1971-0" popovertarget="--citation-Zohar-MannaRichard-J-Waldinger-1971-0"><span class="marginalia-accessible-label">Show marginal note</span></button></span><span class="marginalia-note" id="--citation-Zohar-MannaRichard-J-Waldinger-1971-0" role="note" popover="auto"><span class="citation">Zohar Manna and Richard J Waldinger (1971). <a href="https://doi.org/10.1145/362566.362568">“Toward automatic program synthesis”</a>. <em>Communications of the ACM.</em> <strong>14</strong>(3).</span></span> called it "the calculus of
+computer science," while Halpern <em>et al.</em> (2001)<span class="marginalia-reference"><span class="marginalia-marker marginalia-marker-desktop" aria-details="--citation-Joseph-Y-HalpernRobert-HarperNeil-ImmermanPhokion-G-KolaitisMoshe-Y-VardiVictor-Vianu-2001-0"><span class="marginalia-accessible-label">Marginal note</span></span><button class="marginalia-marker marginalia-marker-mobile" type="button" aria-details="--citation-Joseph-Y-HalpernRobert-HarperNeil-ImmermanPhokion-G-KolaitisMoshe-Y-VardiVictor-Vianu-2001-0" popovertarget="--citation-Joseph-Y-HalpernRobert-HarperNeil-ImmermanPhokion-G-KolaitisMoshe-Y-VardiVictor-Vianu-2001-0"><span class="marginalia-accessible-label">Show marginal note</span></button></span><span class="marginalia-note" id="--citation-Joseph-Y-HalpernRobert-HarperNeil-ImmermanPhokion-G-KolaitisMoshe-Y-VardiVictor-Vianu-2001-0" role="note" popover="auto"><span class="citation">Joseph Y Halpern, Robert Harper, Neil Immerman, Phokion G Kolaitis, Moshe Y Vardi,  and Victor Vianu (2001). <a href="https://doi.org/10.2307/2687775">“On the unusual effectiveness of logic in computer science”</a>. <em>Bulletin of Symbolic Logic.</em> <strong>7</strong>(2).</span></span>'s paper <em>On the Unusual
 Effectiveness of Logic in Computer Science</em> catalogs scores of
 ways in which logic offers critical tools and insights. Indeed,
 they observe that, "As a matter of fact, logic has turned out to
@@ -2438,9 +2581,9 @@ citations for some of the points it already makes, but we can leave that for lat
                     <p>
                       As <em>environments for developing formally certified software
   and hardware</em>, they have been used, for example, to build
-  CompCert (Leroy <em>et al.</em>, 2016)<span class="marginalia"><span class="note"><span class="citation">Xavier Leroy, Sandrine Blazy, Daniel Kästner, Bernhard Schommer, Markus Pister,  and Christian Ferdinand, 2016. <a href="https://hal.science/hal-01238879">“CompCert - A Formally Verified Optimizing Compiler”</a>. In <em>ERTS 2016: Embedded Real Time Software and Systems, 8th European Congress.</em></span></span></span>, a fully-verified optimizing compiler for C,
-  <a href="https://github.com/cedar-policy/cedar-spec">Cedar</a> (Disselkoen <em>et al.</em>, 2024)<span class="marginalia"><span class="note"><span class="citation">Craig Disselkoen, Aaron Eline, Shaobo He, Kyle Headley, Michael Hicks, Kesha Hietala, John Kaster, Anwar Mamat, Matt McCutchen, Neha Rungta,  and others, 2024. <a href="https://doi.org/10.1145/3663529.3663854">“How We Built Cedar: A Verification-Guided Approach”</a>. In <em>Companion Proceedings of the 32nd ACM International Conference on the Foundations of Software Engineering.</em></span></span></span>, a formally-specified policy language, and
-  CertiKOS (Gu <em>et al.</em>, 2016)<span class="marginalia"><span class="note"><span class="citation">Ronghui Gu, Zhong Shao, Hao Chen, Xiongnan Newman Wu, Jieung Kim, Vilhelm Sjöberg,  and David Costanzo, 2016. <a href="https://www.usenix.org/conference/osdi16/technical-sessions/presentation/gu">“CertiKOS: An extensible architecture for building certified concurrent OS kernels”</a>. In <em>12th USENIX Symposium on Operating Systems Design and Implementation (OSDI 16).</em></span></span></span>, a fully verified hypervisor,
+  CompCert (Leroy <em>et al.</em>, 2016)<span class="marginalia-reference"><span class="marginalia-marker marginalia-marker-desktop" aria-details="--citation-Xavier-LeroySandrine-BlazyDaniel-K___stnerBernhard-SchommerMarkus-PisterChristian-Ferdinand-2016-0"><span class="marginalia-accessible-label">Marginal note</span></span><button class="marginalia-marker marginalia-marker-mobile" type="button" aria-details="--citation-Xavier-LeroySandrine-BlazyDaniel-K___stnerBernhard-SchommerMarkus-PisterChristian-Ferdinand-2016-0" popovertarget="--citation-Xavier-LeroySandrine-BlazyDaniel-K___stnerBernhard-SchommerMarkus-PisterChristian-Ferdinand-2016-0"><span class="marginalia-accessible-label">Show marginal note</span></button></span><span class="marginalia-note" id="--citation-Xavier-LeroySandrine-BlazyDaniel-K___stnerBernhard-SchommerMarkus-PisterChristian-Ferdinand-2016-0" role="note" popover="auto"><span class="citation">Xavier Leroy, Sandrine Blazy, Daniel Kästner, Bernhard Schommer, Markus Pister,  and Christian Ferdinand, 2016. <a href="https://hal.science/hal-01238879">“CompCert - A Formally Verified Optimizing Compiler”</a>. In <em>ERTS 2016: Embedded Real Time Software and Systems, 8th European Congress.</em></span></span>, a fully-verified optimizing compiler for C,
+  <a href="https://github.com/cedar-policy/cedar-spec">Cedar</a> (Disselkoen <em>et al.</em>, 2024)<span class="marginalia-reference"><span class="marginalia-marker marginalia-marker-desktop" aria-details="--citation-Craig-DisselkoenAaron-ElineShaobo-HeKyle-HeadleyMichael-HicksKesha-HietalaJohn-KasterAnwar-MamatMatt-McCutchenNeha-Rungtaothers-2024-0"><span class="marginalia-accessible-label">Marginal note</span></span><button class="marginalia-marker marginalia-marker-mobile" type="button" aria-details="--citation-Craig-DisselkoenAaron-ElineShaobo-HeKyle-HeadleyMichael-HicksKesha-HietalaJohn-KasterAnwar-MamatMatt-McCutchenNeha-Rungtaothers-2024-0" popovertarget="--citation-Craig-DisselkoenAaron-ElineShaobo-HeKyle-HeadleyMichael-HicksKesha-HietalaJohn-KasterAnwar-MamatMatt-McCutchenNeha-Rungtaothers-2024-0"><span class="marginalia-accessible-label">Show marginal note</span></button></span><span class="marginalia-note" id="--citation-Craig-DisselkoenAaron-ElineShaobo-HeKyle-HeadleyMichael-HicksKesha-HietalaJohn-KasterAnwar-MamatMatt-McCutchenNeha-Rungtaothers-2024-0" role="note" popover="auto"><span class="citation">Craig Disselkoen, Aaron Eline, Shaobo He, Kyle Headley, Michael Hicks, Kesha Hietala, John Kaster, Anwar Mamat, Matt McCutchen, Neha Rungta,  and others, 2024. <a href="https://doi.org/10.1145/3663529.3663854">“How We Built Cedar: A Verification-Guided Approach”</a>. In <em>Companion Proceedings of the 32nd ACM International Conference on the Foundations of Software Engineering.</em></span></span>, a formally-specified policy language, and
+  CertiKOS (Gu <em>et al.</em>, 2016)<span class="marginalia-reference"><span class="marginalia-marker marginalia-marker-desktop" aria-details="--citation-Ronghui-GuZhong-ShaoHao-ChenXiongnan-Newman-WuJieung-KimVilhelm-Sj___bergDavid-Costanzo-2016-0"><span class="marginalia-accessible-label">Marginal note</span></span><button class="marginalia-marker marginalia-marker-mobile" type="button" aria-details="--citation-Ronghui-GuZhong-ShaoHao-ChenXiongnan-Newman-WuJieung-KimVilhelm-Sj___bergDavid-Costanzo-2016-0" popovertarget="--citation-Ronghui-GuZhong-ShaoHao-ChenXiongnan-Newman-WuJieung-KimVilhelm-Sj___bergDavid-Costanzo-2016-0"><span class="marginalia-accessible-label">Show marginal note</span></button></span><span class="marginalia-note" id="--citation-Ronghui-GuZhong-ShaoHao-ChenXiongnan-Newman-WuJieung-KimVilhelm-Sj___bergDavid-Costanzo-2016-0" role="note" popover="auto"><span class="citation">Ronghui Gu, Zhong Shao, Hao Chen, Xiongnan Newman Wu, Jieung Kim, Vilhelm Sjöberg,  and David Costanzo, 2016. <a href="https://www.usenix.org/conference/osdi16/technical-sessions/presentation/gu">“CertiKOS: An extensible architecture for building certified concurrent OS kernels”</a>. In <em>12th USENIX Symposium on Operating Systems Design and Implementation (OSDI 16).</em></span></span>, a fully verified hypervisor,
   and for proving the
   correctness of subtle algorithms involving floating point
   numbers, and as the basis for CertiCrypt, FCF, and SSProve,
@@ -2541,7 +2684,7 @@ suggestions for further reading in the <a href="Postscript/#Postscript">Postscri
                   1.3.1. System Requirements<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=Logical-Foundations--Preface--Practicalities--System-Requirements" title="Permalink">🔗</a></span></h3>
                 <p>
                   Lean runs on Linux, MacOS, and Windows.  The files in this book
-have been tested with Lean version <code>4.34.0</code>.</p>
+have been tested with Lean version <code>4.35.0</code>.</p>
                 </section>
               <section>
                 <h3 id="Logical-Foundations--Preface--Practicalities--Installation">
@@ -2852,7 +2995,7 @@ part, by the National Science Foundation under the NSF Expeditions grant
               </section>
             </section>
           <div class="sf-build-stamp">
-            Source revision: 534ea04, committed 2026-12-25 19:28 UTC</div>
+            Source revision: 877c49d, committed 2026-12-27 20:11 UTC</div>
           <nav class="prev-next-buttons">
             <a class="local-button active" href="#" rel="prev" title=" Logical Foundations"><span class="arrow">←</span><span class="where"> Logical Foundations</span></a><a class="local-button active" href="Basics/#Basics" rel="next" title="2. Basics: Functional Programming in Lean"><span class="where">2. Basics: Functional Programming in Lean</span><span class="arrow">→</span></a></nav>
           </div>

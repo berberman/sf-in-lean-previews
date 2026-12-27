@@ -77,9 +77,28 @@
   background: none;
 }
 </style><style>
-.marginalia .note {
-  position: relative;
+.marginalia-note {
+  box-sizing: border-box;
   padding: 0.5rem;
+  font-family: var(--verso-text-font-family);
+  font-size: 1rem;
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1.45;
+  color: var(--verso-text-color);
+  text-align: left;
+  white-space: normal;
+}
+
+/* Neutralize the user-agent popover box when the note is participating in document layout.
+   The user agent makes popovers scroll containers, which would clip the number that ::before
+   places to the left of the note. */
+.marginalia-note[popover] {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  overflow: visible;
 }
 
 /*
@@ -102,7 +121,8 @@ default ToC width these are the old 1400px and 1500px viewport breakpoints):
 
 /* Narrow viewport (e.g. phone): the ToC is hidden and the note spans the text column. */
 @media screen and (width <= 700px) {
-  .marginalia .note {
+  .marginalia-note[popover] {
+    position: static;
     float: left;
     clear: left;
     width: 90%;
@@ -114,18 +134,26 @@ default ToC width these are the old 1400px and 1500px viewport breakpoints):
    overlapping the content. The container queries below lift it into the true margin
    once there is room. */
 @media screen and (min-width: 701px) {
-  .marginalia .note {
+  .marginalia-note[popover] {
+    display: block;
+    position: relative;
+    inset: auto;
     float: right;
     clear: right;
     width: 40%;
     margin: 1rem 0;
     margin-left: 10%;
   }
+
+  /* The first note moved immediately before a barrier starts at the barrier's position. */
+  .marginalia-note[data-verso-hoisted="before"]:not(.marginalia-note + .marginalia-note) {
+    margin-top: 0;
+  }
 }
 
 /* Left-aligned content: a fixed-size note in the wide area to its right. */
 @container main (width >= 1112px) {
-  .marginalia .note {
+  .marginalia-note[popover] {
     float: right;
     clear: right;
     width: 13rem;
@@ -139,27 +167,39 @@ default ToC width these are the old 1400px and 1500px viewport breakpoints):
    The overhang (18cqi) stays below the gap, (100cqi - text column) / 2, for every
    content width at which the content is centered. */
 @container main (width >= 1212px) {
-  .marginalia .note {
+  .marginalia-note[popover] {
     width: 15cqi;
     margin-right: -18cqi;
   }
 }
 
-.marginalia:hover, .marginalia:hover .note, .marginalia:has(.note:hover) {
-  background-color: var(--lean-accent-light-blue);
+.marginalia-reference.marginalia-highlight, .marginalia-note.marginalia-highlight {
+  background-color: var(--verso-selected-color, #def);
+  border-radius: 0.2rem;
 }
 
 /* The counter must be established inside <main>, whose container declaration (see
    Html/Style.lean) applies style containment: a counter established outside the
    containment boundary cannot be incremented by the notes within it. */
 .content-wrapper {
-  counter-reset: margin-note-counter;
+  counter-reset: margin-note-reference-counter margin-note-body-counter;
 }
-.marginalia .note {
-  counter-increment: margin-note-counter;
+
+.content-wrapper::after {
+  content: "";
+  display: block;
+  clear: both;
+  height: 1rem;
 }
-.marginalia .note::before {
-  content: counter(margin-note-counter) ".";
+
+.marginalia-reference {
+  counter-increment: margin-note-reference-counter;
+}
+.marginalia-note {
+  counter-increment: margin-note-body-counter;
+}
+.marginalia-note::before {
+  content: counter(margin-note-body-counter) ".";
   position: absolute;
   vertical-align: baseline;
   font-size: 0.9em;
@@ -168,12 +208,76 @@ default ToC width these are the old 1400px and 1500px viewport breakpoints):
   width: 3rem;
   text-align: right;
 }
-.marginalia::after {
-  content: counter(margin-note-counter);
+.marginalia-marker::after {
+  content: counter(margin-note-reference-counter);
   vertical-align: super;
   font-size: 0.7em;
   font-weight: bold;
   margin-right: 0.5em;
+}
+
+.marginalia-marker-mobile {
+  display: none;
+}
+
+.marginalia-accessible-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@supports selector(:popover-open) {
+  @media screen and (width <= 700px) {
+    .marginalia-marker-desktop {
+      display: none;
+    }
+
+    .marginalia-marker-mobile {
+      display: inline;
+      appearance: none;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      background: transparent;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .marginalia-marker-mobile:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+
+    .marginalia-note[popover] {
+      position: fixed;
+      float: none;
+      inset: 50% auto auto 50%;
+      width: calc(100vw - 2rem);
+      max-width: min(32rem, calc(100vw - 2rem));
+      max-height: calc(100vh - 2rem);
+      margin: 0;
+      transform: translate(-50%, -50%);
+      overflow: auto;
+      border: 1px solid currentColor;
+      background: var(--verso-code-background-color, white);
+      color: inherit;
+      box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 30%);
+    }
+
+    .marginalia-note[popover]::before {
+      content: none;
+    }
+
+    .marginalia-note[popover]::backdrop {
+      background: rgb(0 0 0 / 18%);
+    }
+  }
 }
 </style><style>
 .namedocs {
@@ -933,262 +1037,6 @@ default ToC width these are the old 1400px and 1500px viewport breakpoints):
   opacity: 0.5;
 }
 </style><style>
-.exercise {
-  margin: 1.2em 0;
-  padding: 0.6em 1em;
-  border-left: 3px solid #a00;
-  background: #fdf8ee;
-}
-.exercise-header {
-  font-family: var(--verso-structure-font-family);
-  font-weight: 600;
-  margin-bottom: 0.5em;
-}
-.exercise-header .exercise-label,
-.exercise-header .exercise-stars,
-.exercise-header .exercise-name,
-.exercise-header .exercise-level {
-  font-family: inherit;
-}
-.exercise-stars { margin: 0 0.5em; color: #c08000; }
-.exercise-name  {
-  font-family: var(--verso-code-font-family);
-  font-style: italic;
-  color: #555;
-}
-.exercise-level {
-  margin-left: 0.5em;
-  font-weight: 700;
-  color: #a00;
-}
-</style><style>
-:root {
-  --sf-bg: #fffdf6;
-  --sf-text: #1a1208;
-  --sf-heading: #6b0d0d;
-  --sf-accent: #a00;
-  --sf-link: #7a1a1a;
-  --sf-link-hover: #a00;
-  /* Block-level surfaces (code blocks, the TOC column, callouts) are a neutral
-     light gray rather than a tint of the warm page color, so highlighted Lean
-     reads against a plain backdrop. */
-  --sf-code-bg: #f1f1f0;
-  --sf-rule: #dcdcda;
-  --sf-toc-bg: #f6f6f5;
-  --sf-surface: #f4f4f3;
-
-  /* Override Verso's syntax highlighting palette */
-  --verso-code-keyword-color: #697f2f;
-  --verso-code-const-color: #416DFF;
-}
-
-body {
-  /* Software Foundations LF background — same image and layout as the
-     original site (no-repeat, full width, scrolls with the page so it
-     fades off the top as you read down). The body color is plain white,
-     matching the original SF site, so the area below the image (once it
-     has scrolled off) shows the same neutral backdrop the SF book uses. */
-  background-color: white;
-  background-image: url('assets/prog_lang_bg.jpg');
-  background-repeat: no-repeat;
-  background-size: 100% auto;
-  background-position: top left;
-  background-attachment: scroll;
-  color: var(--sf-text);
-}
-
-/* Solid card behind the actual prose so the background image never bleeds
-   through the text itself. */
-main .content-wrapper {
-  background: var(--sf-bg);
-  padding: 1.5rem var(--verso--content-padding-x);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
-  border-radius: 2px;
-}
-
-main h1, main h2, main h3, main h4, main h5, main h6,
-.header-title, .toc-title h1 {
-  color: var(--sf-heading);
-}
-
-/* A section whose heading is full-only (see
-   SFLMeta.Block.suppressPreviousHeaderWhenTerse): the marker div is present
-   only in the terse build, where the heading hides. */
-section:has(> .suppress-previous-header-when-terse)
-    > :is(h1, h2, h3, h4, h5, h6):first-child {
-  display: none;
-}
-
-a, a:visited { color: var(--sf-link); }
-a:hover, a:active { color: var(--sf-link-hover); }
-
-header {
-  background: var(--sf-bg);
-  border-bottom: 1px solid var(--sf-rule);
-  box-shadow: none;
-}
-
-#toc {
-  background: var(--sf-toc-bg) !important;
-  border-right: 1px solid var(--sf-rule);
-}
-
-code:not(.hl), pre:not(.hl) {
-  background: var(--sf-code-bg);
-  padding: 0.1em 0.3em;
-  border-radius: 2px;
-}
-
-pre:not(.hl) {
-  padding: 0.6em 0.9em;
-  border-left: 3px solid var(--sf-accent);
-  background: var(--sf-code-bg);
-}
-
-.hl.lean.block {
-  background: var(--sf-code-bg);
-  border-left: 3px solid var(--sf-accent);
-  padding: 0.6em 0.9em;
-  border-radius: 2px;
-}
-
-blockquote {
-  border-left: 3px solid var(--sf-accent);
-  background: var(--sf-surface);
-  margin-left: 0;
-  padding: 0.4em 1em;
-  color: #2b2b28;
-}
-
-/* Build stamp: when this page was generated, matching the trailing comment in
-   the generated .lean file of the same chapter (SFLMeta/BuildStamp.lean).  It
-   is a provenance note, not something to read, so it is small, gray, and set
-   off below a rule. */
-.sf-build-stamp {
-  margin-top: 2.5em;
-  padding-top: 0.5em;
-  border-top: 1px solid var(--sf-rule);
-  font-size: 0.8em;
-  font-style: italic;
-  text-align: right;
-  color: #8c8c88;
-}
-
-/* Tighten the exercise box to share the same palette */
-.exercise {
-  background: var(--sf-surface);
-  border-left: 3px solid var(--sf-accent);
-}
-</style><style>
-/* +centered display: center the whole block as a rigid unit, so multi-line
-   ASCII art (e.g. inference rules) keeps its internal alignment -- unlike
-   text-align: center, which would center each line independently and
-   misalign the premises/bar/conclusion. */
-.sf-display-centered {
-  margin: 1em 0;
-  display: flex;
-  justify-content: center;
-}
-.sf-display-centered pre {
-  margin: 0;
-  overflow-x: auto;
-  width: fit-content;
-}
-.sf-display-centered pre code {
-  font-family: var(--verso-code-font-family, monospace);
-  white-space: pre;
-  /* Undo the theme's inline-code padding/background: on an inline <code>,
-     left padding only shifts the first line. */
-  padding: 0;
-  background: none;
-}
-</style><style>
-div.sf-quote {
-  font-style: italic;
-  margin: 1em 0;
-}
-</style><style>
-div.sf-quiz {
-  margin: 1em 0;
-  padding: 0.4em 0.8em;
-  border-left: 3px solid var(--sf-rule, #ccc);
-  background: rgba(0, 0, 0, 0.02);
-  border-radius: 2px;
-}
-div.sf-quiz > .sf-quiz-label {
-  font-family: var(--verso-structure-font-family);
-  font-weight: 600;
-  margin-bottom: 0.4em;
-}
-</style><style>
-div.sf-dev-note {
-  margin: 1em 0;
-  padding: 0.5em 0.9em;
-  border: 1px solid #e6a700;
-  border-left: 6px solid #e6a700;
-  background: #fff3b0;
-  border-radius: 3px;
-}
-div.sf-dev-note > .sf-dev-note-label {
-  font-family: var(--verso-structure-font-family);
-  font-weight: 700;
-  font-size: 0.85em;
-  letter-spacing: 0.03em;
-  color: #7a5800;
-  margin-bottom: 0.3em;
-}
-</style><style>
-details.sf-quiz-solution {
-  margin: 0.6em 0;
-}
-details.sf-quiz-solution > summary {
-  cursor: pointer;
-  display: inline-block;
-  font-family: var(--verso-structure-font-family);
-  font-weight: 600;
-  font-size: 0.85em;
-  padding: 0.2em 0.7em;
-  border: 1px solid var(--sf-rule, #ccc);
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.04);
-  user-select: none;
-}
-details.sf-quiz-solution[open] > summary {
-  margin-bottom: 0.5em;
-}
-details.sf-quiz-solution > .sf-quiz-solution-body {
-  padding: 0.2em 0.8em;
-  border-left: 3px solid var(--sf-rule, #ccc);
-}
-</style><style>
-details.sf-details {
-  margin: 1em 0;
-  padding: 0.4em 0.8em;
-  border-left: 3px solid var(--sf-rule, #ccc);
-  background: rgba(0, 0, 0, 0.015);
-  border-radius: 2px;
-}
-details.sf-details > summary {
-  cursor: pointer;
-  font-family: var(--verso-structure-font-family);
-  font-weight: 600;
-  color: var(--sf-heading, inherit);
-  list-style: none;
-}
-details.sf-details > summary::-webkit-details-marker { display: none; }
-details.sf-details > summary::before {
-  content: "▸ ";
-  display: inline-block;
-  width: 1em;
-  transition: transform 120ms ease-in-out;
-}
-details.sf-details[open] > summary::before {
-  content: "▾ ";
-}
-details.sf-details[open] {
-  background: rgba(0, 0, 0, 0.03);
-}
-</style><style>
 
 .hl.lean {
   white-space: pre;
@@ -1476,11 +1324,11 @@ severity accent to distinguish them.
 }
 
 .warning .verso-message, .warning .verso-message .token, .warning .verso-message label {
-  color: var(--verso-message-warning-color, black);
+  color: var(--verso-message-warning-color, currentcolor);
 }
 
 .warning .verso-message .case-label:has(input[type="checkbox"])::before {
-  background-color: var(--verso-message-warning-color, black) !important;
+  background-color: var(--verso-message-warning-color, currentcolor) !important;
 }
 
 
@@ -1504,11 +1352,11 @@ severity accent to distinguish them.
 }
 
 .information .verso-message, .information .verso-message .token, .information .verso-message label {
-  color: var(--verso-message-info-color, black);
+  color: var(--verso-message-info-color, currentcolor);
 }
 
 .information .verso-message .case-label:has(input[type="checkbox"])::before {
-  background-color: var(--verso-message-info-color, black) !important;
+  background-color: var(--verso-message-info-color, currentcolor) !important;
 }
 
 .hl.lean div.docstring {
@@ -1933,6 +1781,262 @@ and its border extension paints the outline triangle with the box's border color
   white-space: pre-wrap;
 }
 
+</style><style>
+.exercise {
+  margin: 1.2em 0;
+  padding: 0.6em 1em;
+  border-left: 3px solid #a00;
+  background: #fdf8ee;
+}
+.exercise-header {
+  font-family: var(--verso-structure-font-family);
+  font-weight: 600;
+  margin-bottom: 0.5em;
+}
+.exercise-header .exercise-label,
+.exercise-header .exercise-stars,
+.exercise-header .exercise-name,
+.exercise-header .exercise-level {
+  font-family: inherit;
+}
+.exercise-stars { margin: 0 0.5em; color: #c08000; }
+.exercise-name  {
+  font-family: var(--verso-code-font-family);
+  font-style: italic;
+  color: #555;
+}
+.exercise-level {
+  margin-left: 0.5em;
+  font-weight: 700;
+  color: #a00;
+}
+</style><style>
+:root {
+  --sf-bg: #fffdf6;
+  --sf-text: #1a1208;
+  --sf-heading: #6b0d0d;
+  --sf-accent: #a00;
+  --sf-link: #7a1a1a;
+  --sf-link-hover: #a00;
+  /* Block-level surfaces (code blocks, the TOC column, callouts) are a neutral
+     light gray rather than a tint of the warm page color, so highlighted Lean
+     reads against a plain backdrop. */
+  --sf-code-bg: #f1f1f0;
+  --sf-rule: #dcdcda;
+  --sf-toc-bg: #f6f6f5;
+  --sf-surface: #f4f4f3;
+
+  /* Override Verso's syntax highlighting palette */
+  --verso-code-keyword-color: #697f2f;
+  --verso-code-const-color: #416DFF;
+}
+
+body {
+  /* Software Foundations LF background — same image and layout as the
+     original site (no-repeat, full width, scrolls with the page so it
+     fades off the top as you read down). The body color is plain white,
+     matching the original SF site, so the area below the image (once it
+     has scrolled off) shows the same neutral backdrop the SF book uses. */
+  background-color: white;
+  background-image: url('assets/prog_lang_bg.jpg');
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  background-position: top left;
+  background-attachment: scroll;
+  color: var(--sf-text);
+}
+
+/* Solid card behind the actual prose so the background image never bleeds
+   through the text itself. */
+main .content-wrapper {
+  background: var(--sf-bg);
+  padding: 1.5rem var(--verso--content-padding-x);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+  border-radius: 2px;
+}
+
+main h1, main h2, main h3, main h4, main h5, main h6,
+.header-title, .toc-title h1 {
+  color: var(--sf-heading);
+}
+
+/* A section whose heading is full-only (see
+   SFLMeta.Block.suppressPreviousHeaderWhenTerse): the marker div is present
+   only in the terse build, where the heading hides. */
+section:has(> .suppress-previous-header-when-terse)
+    > :is(h1, h2, h3, h4, h5, h6):first-child {
+  display: none;
+}
+
+a, a:visited { color: var(--sf-link); }
+a:hover, a:active { color: var(--sf-link-hover); }
+
+header {
+  background: var(--sf-bg);
+  border-bottom: 1px solid var(--sf-rule);
+  box-shadow: none;
+}
+
+#toc {
+  background: var(--sf-toc-bg) !important;
+  border-right: 1px solid var(--sf-rule);
+}
+
+code:not(.hl), pre:not(.hl) {
+  background: var(--sf-code-bg);
+  padding: 0.1em 0.3em;
+  border-radius: 2px;
+}
+
+pre:not(.hl) {
+  padding: 0.6em 0.9em;
+  border-left: 3px solid var(--sf-accent);
+  background: var(--sf-code-bg);
+}
+
+.hl.lean.block {
+  background: var(--sf-code-bg);
+  border-left: 3px solid var(--sf-accent);
+  padding: 0.6em 0.9em;
+  border-radius: 2px;
+}
+
+blockquote {
+  border-left: 3px solid var(--sf-accent);
+  background: var(--sf-surface);
+  margin-left: 0;
+  padding: 0.4em 1em;
+  color: #2b2b28;
+}
+
+/* Build stamp: when this page was generated, matching the trailing comment in
+   the generated .lean file of the same chapter (SFLMeta/BuildStamp.lean).  It
+   is a provenance note, not something to read, so it is small, gray, and set
+   off below a rule. */
+.sf-build-stamp {
+  margin-top: 2.5em;
+  padding-top: 0.5em;
+  border-top: 1px solid var(--sf-rule);
+  font-size: 0.8em;
+  font-style: italic;
+  text-align: right;
+  color: #8c8c88;
+}
+
+/* Tighten the exercise box to share the same palette */
+.exercise {
+  background: var(--sf-surface);
+  border-left: 3px solid var(--sf-accent);
+}
+</style><style>
+/* +centered display: center the whole block as a rigid unit, so multi-line
+   ASCII art (e.g. inference rules) keeps its internal alignment -- unlike
+   text-align: center, which would center each line independently and
+   misalign the premises/bar/conclusion. */
+.sf-display-centered {
+  margin: 1em 0;
+  display: flex;
+  justify-content: center;
+}
+.sf-display-centered pre {
+  margin: 0;
+  overflow-x: auto;
+  width: fit-content;
+}
+.sf-display-centered pre code {
+  font-family: var(--verso-code-font-family, monospace);
+  white-space: pre;
+  /* Undo the theme's inline-code padding/background: on an inline <code>,
+     left padding only shifts the first line. */
+  padding: 0;
+  background: none;
+}
+</style><style>
+div.sf-quote {
+  font-style: italic;
+  margin: 1em 0;
+}
+</style><style>
+div.sf-quiz {
+  margin: 1em 0;
+  padding: 0.4em 0.8em;
+  border-left: 3px solid var(--sf-rule, #ccc);
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 2px;
+}
+div.sf-quiz > .sf-quiz-label {
+  font-family: var(--verso-structure-font-family);
+  font-weight: 600;
+  margin-bottom: 0.4em;
+}
+</style><style>
+div.sf-dev-note {
+  margin: 1em 0;
+  padding: 0.5em 0.9em;
+  border: 1px solid #e6a700;
+  border-left: 6px solid #e6a700;
+  background: #fff3b0;
+  border-radius: 3px;
+}
+div.sf-dev-note > .sf-dev-note-label {
+  font-family: var(--verso-structure-font-family);
+  font-weight: 700;
+  font-size: 0.85em;
+  letter-spacing: 0.03em;
+  color: #7a5800;
+  margin-bottom: 0.3em;
+}
+</style><style>
+details.sf-quiz-solution {
+  margin: 0.6em 0;
+}
+details.sf-quiz-solution > summary {
+  cursor: pointer;
+  display: inline-block;
+  font-family: var(--verso-structure-font-family);
+  font-weight: 600;
+  font-size: 0.85em;
+  padding: 0.2em 0.7em;
+  border: 1px solid var(--sf-rule, #ccc);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.04);
+  user-select: none;
+}
+details.sf-quiz-solution[open] > summary {
+  margin-bottom: 0.5em;
+}
+details.sf-quiz-solution > .sf-quiz-solution-body {
+  padding: 0.2em 0.8em;
+  border-left: 3px solid var(--sf-rule, #ccc);
+}
+</style><style>
+details.sf-details {
+  margin: 1em 0;
+  padding: 0.4em 0.8em;
+  border-left: 3px solid var(--sf-rule, #ccc);
+  background: rgba(0, 0, 0, 0.015);
+  border-radius: 2px;
+}
+details.sf-details > summary {
+  cursor: pointer;
+  font-family: var(--verso-structure-font-family);
+  font-weight: 600;
+  color: var(--sf-heading, inherit);
+  list-style: none;
+}
+details.sf-details > summary::-webkit-details-marker { display: none; }
+details.sf-details > summary::before {
+  content: "▸ ";
+  display: inline-block;
+  width: 1em;
+  transition: transform 120ms ease-in-out;
+}
+details.sf-details[open] > summary::before {
+  content: "▾ ";
+}
+details.sf-details[open] {
+  background: rgba(0, 0, 0, 0.03);
+}
 </style><script>
       
 window.onload = async () => {
@@ -2232,6 +2336,45 @@ window.onload = async () => {
   });
 }
 </script>
+    <script>
+      
+(() => {
+  const setupHover = () => {
+    document.querySelectorAll(".marginalia-reference").forEach(reference => {
+      const marker = reference.querySelector("[aria-details]");
+      const note = marker && document.getElementById(marker.getAttribute("aria-details"));
+      if (!note) return;
+
+      const highlight = () => {
+        reference.classList.add("marginalia-highlight");
+        note.classList.add("marginalia-highlight");
+      };
+      const unhighlight = () => {
+        reference.classList.remove("marginalia-highlight");
+        note.classList.remove("marginalia-highlight");
+      };
+      reference.addEventListener("pointerenter", highlight);
+      reference.addEventListener("pointerleave", unhighlight);
+      note.addEventListener("pointerenter", highlight);
+      note.addEventListener("pointerleave", unhighlight);
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupHover, {once: true});
+  } else {
+    setupHover();
+  }
+
+  const mobile = matchMedia("(width <= 700px)");
+  mobile.addEventListener("change", event => {
+    if (!event.matches) {
+      document.querySelectorAll(".marginalia-note:popover-open")
+        .forEach(note => note.hidePopover());
+    }
+  });
+})();
+</script>
     <style data-previewctl-verso-code-links>
 .hl.lean a,
 .hl.lean a:hover,
@@ -2427,7 +2570,7 @@ Note how each intermediate goal is visible in the source.</p>
               <p>
                 Here are some definitions about <code class="hl lean inline" data-lean-context="examples"><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span></code>s:</p>
               <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-11033">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-addTwice" data-verso-hover="274" id="addTwice">addTwice</span><span class="inter-text"> </span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-11046">(</span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-11046">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-11046">)</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.typeSpec-11056">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Command.declValSimple-11062">:=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_+_»-11065">+</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="44">n</span><span class="inter-text">
-</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-11071">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-addThrice" data-verso-hover="275" id="addThrice">addThrice</span><span class="inter-text"> </span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-11085">(</span><span class="var token" data-binding="var-_uniq.88" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-11085">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-11085">)</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.typeSpec-11095">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Command.declValSimple-11101">:=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.88" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_+_»-11104">+</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.88" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_+_»-11104">+</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.88" data-verso-hover="44">n</span><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-11071">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-addThrice" data-verso-hover="275" id="addThrice">addThrice</span><span class="inter-text"> </span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-11085">(</span><span class="var token" data-binding="var-_uniq.87" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-11085">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-11085">)</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.typeSpec-11095">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Command.declValSimple-11101">:=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.87" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_+_»-11104">+</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.87" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_+_»-11104">+</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.87" data-verso-hover="44">n</span><span class="inter-text">
 </span><span class="unknown token" data-binding=""></span></code><p>
                 Suppose we wish to prove that <code>addThrice n</code> is equal to adding <code>n</code> to <code>addTwice n</code>.
 We might hope to proceed by <code class="hl lean inline" data-lean-context="examples"><span class="keyword token" data-binding="" data-verso-hover="1">rfl</span></code>, but this doesn't work:</p>
@@ -2469,9 +2612,9 @@ We can do this using the <code class="hl lean inline" data-lean-context="example
                 Rewriting can also be used in places where <code class="hl lean inline" data-lean-context="examples"><span class="keyword token" data-binding="" data-verso-hover="1">rfl</span></code> can't, like hypotheses.</p>
               <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-13617">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-square" data-verso-hover="276" id="square">square</span><span class="inter-text"> </span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-13628">(</span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-13628">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-13628">)</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.typeSpec-13638">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Command.declValSimple-13644">:=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_*_»-13647">*</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="44">n</span><span class="inter-text">
 
-</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.example-13654">example</span><span class="inter-text"> </span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-13662">(</span><span class="var token" data-binding="var-_uniq.86" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-13662">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-13662">)</span><span class="inter-text"> </span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-13672">(</span><span class="var token" data-binding="var-_uniq.115" data-verso-hover="277">h</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-13672">:</span><span class="inter-text"> </span><a href="UsingLean/#square" title="Definition of example"><span class="const token" data-binding="const-square" data-verso-hover="276">square</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.86" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_=_»-13677">=</span><span class="inter-text"> </span><span class="literal number token" data-binding="" data-verso-hover="44">16</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-13672">)</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.typeSpec-13692">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.86" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_*_»-13694">*</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.86" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_=_»-13694">=</span><span class="inter-text"> </span><span class="literal number token" data-binding="" data-verso-hover="44">16</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Command.declValSimple-13705">:=</span><span class="inter-text"> </span><span class="tactic"><label for="tactic-state-1479423941732759186-13708-13710-643"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.byTactic-13708" data-verso-hover="37">by</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-1479423941732759186-13708-13710-643"><span class="tactic-state"><span class="goal"><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.2" data-verso-hover="44">n✝</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.86" data-verso-hover="44">n</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.115" data-verso-hover="277">h</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><a href="UsingLean/#square" title="Definition of example"><span class="const token" data-binding="const-square" data-verso-hover="276">square</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.86" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="38">=</span><span class="inter-text"> </span><span class="unknown token" data-binding="">16</span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.86" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="234">*</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.86" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="38">=</span><span class="inter-text"> </span><span class="unknown token" data-binding="">16</span></span></span></span></span></span><span class="inter-text">
-  </span><span class="tactic"><label for="tactic-state-2585979022580431760-13713-13729-645"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Tactic.rwSeq-13713" data-verso-hover="4">rw</span><span class="inter-text"> </span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Tactic.rwRuleSeq-13716">[</span><span class="tactic"><label for="tactic-state-2585979022580431760-13717-13723-646"><a href="UsingLean/#square" title="Definition of example"><span class="const token" data-binding="const-square" data-verso-hover="276">square</span></a></label><input type="checkbox" class="tactic-toggle" id="tactic-state-2585979022580431760-13717-13723-646"><span class="tactic-state"><span class="goal"><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.2" data-verso-hover="44">n✝</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.86" data-verso-hover="44">n</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.194" data-verso-hover="278">h</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.86" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="234">*</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.86" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="38">=</span><span class="inter-text"> </span><span class="unknown token" data-binding="">16</span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.86" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="234">*</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.86" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="38">=</span><span class="inter-text"> </span><span class="unknown token" data-binding="">16</span></span></span></span></span></span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Tactic.rwRuleSeq-13716">]</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Tactic.location-13725" data-verso-hover="279">at</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.115" data-verso-hover="277">h</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-2585979022580431760-13713-13729-645"><span class="tactic-state"><span class="goal"><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.2" data-verso-hover="44">n✝</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.86" data-verso-hover="44">n</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.194" data-verso-hover="278">h</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.86" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="234">*</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.86" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="38">=</span><span class="inter-text"> </span><span class="unknown token" data-binding="">16</span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.86" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="234">*</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.86" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="38">=</span><span class="inter-text"> </span><span class="unknown token" data-binding="">16</span></span></span></span></span></span><span class="inter-text">
-  </span><span class="tactic"><label for="tactic-state-7-13732-13739-649"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Tactic.exact-13732" data-verso-hover="3">exact</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.194" data-verso-hover="278">h</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-7-13732-13739-649"><span class="tactic-state">All goals completed! 🐙</span></span><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.example-13654">example</span><span class="inter-text"> </span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-13662">(</span><span class="var token" data-binding="var-_uniq.85" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-13662">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-13662">)</span><span class="inter-text"> </span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-13672">(</span><span class="var token" data-binding="var-_uniq.114" data-verso-hover="277">h</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-13672">:</span><span class="inter-text"> </span><a href="UsingLean/#square" title="Definition of example"><span class="const token" data-binding="const-square" data-verso-hover="276">square</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.85" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_=_»-13677">=</span><span class="inter-text"> </span><span class="literal number token" data-binding="" data-verso-hover="44">16</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-13672">)</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.typeSpec-13692">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.85" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_*_»-13694">*</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.85" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_=_»-13694">=</span><span class="inter-text"> </span><span class="literal number token" data-binding="" data-verso-hover="44">16</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Command.declValSimple-13705">:=</span><span class="inter-text"> </span><span class="tactic"><label for="tactic-state-14651020645875124962-13708-13710-643"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.byTactic-13708" data-verso-hover="37">by</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-14651020645875124962-13708-13710-643"><span class="tactic-state"><span class="goal"><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.2" data-verso-hover="44">n✝</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.85" data-verso-hover="44">n</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.114" data-verso-hover="277">h</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><a href="UsingLean/#square" title="Definition of example"><span class="const token" data-binding="const-square" data-verso-hover="276">square</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.85" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="38">=</span><span class="inter-text"> </span><span class="unknown token" data-binding="">16</span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.85" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="234">*</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.85" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="38">=</span><span class="inter-text"> </span><span class="unknown token" data-binding="">16</span></span></span></span></span></span><span class="inter-text">
+  </span><span class="tactic"><label for="tactic-state-12707465526265638405-13713-13729-645"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Tactic.rwSeq-13713" data-verso-hover="4">rw</span><span class="inter-text"> </span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Tactic.rwRuleSeq-13716">[</span><span class="tactic"><label for="tactic-state-12707465526265638405-13717-13723-646"><a href="UsingLean/#square" title="Definition of example"><span class="const token" data-binding="const-square" data-verso-hover="276">square</span></a></label><input type="checkbox" class="tactic-toggle" id="tactic-state-12707465526265638405-13717-13723-646"><span class="tactic-state"><span class="goal"><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.2" data-verso-hover="44">n✝</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.85" data-verso-hover="44">n</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.193" data-verso-hover="278">h</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.85" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="234">*</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.85" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="38">=</span><span class="inter-text"> </span><span class="unknown token" data-binding="">16</span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.85" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="234">*</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.85" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="38">=</span><span class="inter-text"> </span><span class="unknown token" data-binding="">16</span></span></span></span></span></span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Tactic.rwRuleSeq-13716">]</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Tactic.location-13725" data-verso-hover="279">at</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.114" data-verso-hover="277">h</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-12707465526265638405-13713-13729-645"><span class="tactic-state"><span class="goal"><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.2" data-verso-hover="44">n✝</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.85" data-verso-hover="44">n</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.193" data-verso-hover="278">h</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.85" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="234">*</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.85" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="38">=</span><span class="inter-text"> </span><span class="unknown token" data-binding="">16</span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.85" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="234">*</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.85" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="38">=</span><span class="inter-text"> </span><span class="unknown token" data-binding="">16</span></span></span></span></span></span><span class="inter-text">
+  </span><span class="tactic"><label for="tactic-state-7-13732-13739-649"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Tactic.exact-13732" data-verso-hover="3">exact</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.193" data-verso-hover="278">h</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-7-13732-13739-649"><span class="tactic-state">All goals completed! 🐙</span></span><span class="inter-text">
 </span><span class="unknown token" data-binding=""></span></code><p>
                 Aside: <code>rw? at h</code> also works on hypotheses:</p>
               <code class="hl lean block" data-lean-context="examples"><span class="has-info warning"><span class="hover-container"><span class="hover-info messages"><code class="verso-message warning"><span class="text"></span><span class="text">declaration uses `</span><span class="highlighted"><span class="inter-text"></span><span class="unknown token" data-binding="">sorry</span><span class="inter-text"></span></span><span class="text">`</span></code></span></span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.example-0">example</span></span><span class="inter-text"> </span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-8">(</span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="44">m</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-8">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-8">)</span><span class="inter-text"> </span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-20">(</span><span class="var token" data-binding="var-_uniq.111" data-verso-hover="280">h</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-20">:</span><span class="inter-text"> </span><span class="literal number token" data-binding="" data-verso-hover="44">2</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_*_»-25">*</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_=_»-25">=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="44">m</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_*_»-33">*</span><span class="inter-text"> </span><span class="literal number token" data-binding="" data-verso-hover="44">2</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-20">)</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.typeSpec-40">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_+_»-42">+</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_=_»-42">=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="44">m</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_+_»-50">+</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="44">m</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Command.declValSimple-56">:=</span><span class="inter-text"> </span><span class="tactic"><label for="tactic-state-18178787975811195276-59-61-650"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.byTactic-59" data-verso-hover="37">by</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-18178787975811195276-59-61-650"><span class="tactic-state"><span class="goal"><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.2" data-verso-hover="44">n✝</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.4" data-verso-hover="44">n</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.6" data-verso-hover="44">m</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.111" data-verso-hover="280">h</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="unknown token" data-binding="">2</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="234">*</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="38">=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="44">m</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="234">*</span><span class="inter-text"> </span><span class="unknown token" data-binding="">2</span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd" data-verso-hover="235">+</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="38">=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="44">m</span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd" data-verso-hover="235">+</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="44">m</span></span></span></span></span></span><span class="inter-text">
@@ -2534,20 +2677,20 @@ Thus each occurrence of a definition needs its own rewrite.</p>
   </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.matchAlts-18483">|</span><span class="inter-text"> </span><span class="literal number token" data-binding="" data-verso-hover="44">1</span><span class="inter-text">     </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.matchAlts-18483">=&gt;</span><span class="inter-text"> </span><span class="const token" data-binding="const-Bool.false" data-verso-hover="84">false</span><span class="inter-text">
   </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.matchAlts-18483">|</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.120" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_+_»-18522">+</span><span class="inter-text"> </span><span class="literal number token" data-binding="">2</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.matchAlts-18483">=&gt;</span><span class="inter-text"> </span><a href="UsingLean/#Nat___even" title="Definition of example"><span class="const token" data-binding="const-Nat.even" data-verso-hover="286">even</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.120" data-verso-hover="44">n</span><span class="inter-text">
 
-</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-18539">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat.odd" data-verso-hover="287" id="Nat___odd">Nat.odd</span><span class="inter-text"> </span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18551">(</span><span class="var token" data-binding="var-_uniq.398" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18551">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18551">)</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Command.declValSimple-18561">:=</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-term!_-18564">!</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.hygienicLParen-18565">(</span><a href="UsingLean/#Nat___even" title="Definition of example"><span class="const token" data-binding="const-Nat.even" data-verso-hover="286">even</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.398" data-verso-hover="44">n</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.paren-18565">)</span><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-18539">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat.odd" data-verso-hover="287" id="Nat___odd">Nat.odd</span><span class="inter-text"> </span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18551">(</span><span class="var token" data-binding="var-_uniq.379" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18551">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18551">)</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Command.declValSimple-18561">:=</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-term!_-18564">!</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.hygienicLParen-18565">(</span><a href="UsingLean/#Nat___even" title="Definition of example"><span class="const token" data-binding="const-Nat.even" data-verso-hover="286">even</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.379" data-verso-hover="44">n</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.paren-18565">)</span><span class="inter-text">
 
-</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.theorem-18575">theorem</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat.odd_def" data-verso-hover="288" id="Nat___odd_def">Nat.odd_def</span><span class="inter-text"> </span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18595">(</span><span class="var token" data-binding="var-_uniq.436" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18595">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18595">)</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.typeSpec-18605">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.436" data-verso-hover="44">n</span><span class="built-in delim token" data-binding="">.</span><a href="UsingLean/#Nat___odd" title="Definition of example"><span class="const token" data-binding="const-Nat.odd" data-verso-hover="287">odd</span></a><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_=_»-18607">=</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-term!_-18615">!</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.hygienicLParen-18616">(</span><span class="var token" data-binding="var-_uniq.436" data-verso-hover="44">n</span><span class="built-in delim token" data-binding="">.</span><a href="UsingLean/#Nat___even" title="Definition of example"><span class="const token" data-binding="const-Nat.even" data-verso-hover="286">even</span></a><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.paren-18616">)</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Command.declValSimple-18625">:=</span><span class="inter-text"> </span><span class="tactic"><label for="tactic-state-16197472952391917382-18628-18630-688"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.byTactic-18628" data-verso-hover="37">by</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-16197472952391917382-18628-18630-688"><span class="tactic-state"><span class="goal"><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.436" data-verso-hover="44">n</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"></span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.436" data-verso-hover="44">n</span><span class="inter-text"></span><span class="unknown token" data-binding="">.</span><a href="UsingLean/#Nat___odd" title="Definition of example"><span class="const token" data-binding="const-Nat.odd" data-verso-hover="287">odd</span></a><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="38">=</span><span class="inter-text"> </span><span class="const token" data-binding="const-Bool.not" data-verso-hover="71">!</span><span class="var token" data-binding="var-_uniq.436" data-verso-hover="44">n</span><span class="unknown token" data-binding="">.</span><a href="UsingLean/#Nat___even" title="Definition of example"><span class="const token" data-binding="const-Nat.even" data-verso-hover="286">even</span></a></span></span></span></span></span><span class="inter-text"> </span><span class="tactic"><label for="tactic-state-7-18631-18634-690"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Tactic.tacticRfl-18631" data-verso-hover="1">rfl</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-7-18631-18634-690"><span class="tactic-state">All goals completed! 🐙</span></span><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.theorem-18575">theorem</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat.odd_def" data-verso-hover="288" id="Nat___odd_def">Nat.odd_def</span><span class="inter-text"> </span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18595">(</span><span class="var token" data-binding="var-_uniq.416" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18595">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18595">)</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.typeSpec-18605">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.416" data-verso-hover="44">n</span><span class="built-in delim token" data-binding="">.</span><a href="UsingLean/#Nat___odd" title="Definition of example"><span class="const token" data-binding="const-Nat.odd" data-verso-hover="287">odd</span></a><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_=_»-18607">=</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-term!_-18615">!</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.hygienicLParen-18616">(</span><span class="var token" data-binding="var-_uniq.416" data-verso-hover="44">n</span><span class="built-in delim token" data-binding="">.</span><a href="UsingLean/#Nat___even" title="Definition of example"><span class="const token" data-binding="const-Nat.even" data-verso-hover="286">even</span></a><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.paren-18616">)</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Command.declValSimple-18625">:=</span><span class="inter-text"> </span><span class="tactic"><label for="tactic-state-12123042535723214617-18628-18630-688"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.byTactic-18628" data-verso-hover="37">by</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-12123042535723214617-18628-18630-688"><span class="tactic-state"><span class="goal"><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.416" data-verso-hover="44">n</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"></span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.416" data-verso-hover="44">n</span><span class="inter-text"></span><span class="unknown token" data-binding="">.</span><a href="UsingLean/#Nat___odd" title="Definition of example"><span class="const token" data-binding="const-Nat.odd" data-verso-hover="287">odd</span></a><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="38">=</span><span class="inter-text"> </span><span class="const token" data-binding="const-Bool.not" data-verso-hover="71">!</span><span class="var token" data-binding="var-_uniq.416" data-verso-hover="44">n</span><span class="unknown token" data-binding="">.</span><a href="UsingLean/#Nat___even" title="Definition of example"><span class="const token" data-binding="const-Nat.even" data-verso-hover="286">even</span></a></span></span></span></span></span><span class="inter-text"> </span><span class="tactic"><label for="tactic-state-7-18631-18634-690"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Tactic.tacticRfl-18631" data-verso-hover="1">rfl</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-7-18631-18634-690"><span class="tactic-state">All goals completed! 🐙</span></span><span class="inter-text">
 
-</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-18636">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat.minusTwo" data-verso-hover="289" id="Nat___minusTwo">Nat.minusTwo</span><span class="inter-text"> </span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18653">(</span><span class="var token" data-binding="var-_uniq.452" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18653">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18653">)</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.typeSpec-18663">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Command.declValSimple-18669">:=</span><span class="inter-text">
-  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.match-18674" data-verso-hover="35">match</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.452" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.match-18674" data-verso-hover="35">with</span><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-18636">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat.minusTwo" data-verso-hover="289" id="Nat___minusTwo">Nat.minusTwo</span><span class="inter-text"> </span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18653">(</span><span class="var token" data-binding="var-_uniq.432" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18653">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18653">)</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.typeSpec-18663">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Command.declValSimple-18669">:=</span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.match-18674" data-verso-hover="35">match</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.432" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.match-18674" data-verso-hover="35">with</span><span class="inter-text">
   </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.matchAlts-18689">|</span><span class="inter-text"> </span><span class="literal number token" data-binding="" data-verso-hover="44">0</span><span class="inter-text">      </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.matchAlts-18689">=&gt;</span><span class="inter-text"> </span><span class="literal number token" data-binding="">0</span><span class="inter-text">
   </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.matchAlts-18689">|</span><span class="inter-text"> </span><span class="literal number token" data-binding="" data-verso-hover="44">1</span><span class="inter-text">      </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.matchAlts-18689">=&gt;</span><span class="inter-text"> </span><span class="literal number token" data-binding="">0</span><span class="inter-text">
-  </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.matchAlts-18689">|</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.566" data-verso-hover="44">n'</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_+_»-18723">+</span><span class="inter-text"> </span><span class="literal number token" data-binding="">2</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.matchAlts-18689">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.566" data-verso-hover="44">n'</span><span class="inter-text">
+  </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.matchAlts-18689">|</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.546" data-verso-hover="44">n'</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_+_»-18723">+</span><span class="inter-text"> </span><span class="literal number token" data-binding="">2</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.matchAlts-18689">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.546" data-verso-hover="44">n'</span><span class="inter-text">
 
-</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-18737">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat.double" data-verso-hover="290" id="Nat___double">Nat.double</span><span class="inter-text"> </span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18752">(</span><span class="var token" data-binding="var-_uniq.755" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18752">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18752">)</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.typeSpec-18762">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Command.declValSimple-18768">:=</span><span class="inter-text">
-  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.match-18773" data-verso-hover="35">match</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.755" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.match-18773" data-verso-hover="35">with</span><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-18737">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat.double" data-verso-hover="290" id="Nat___double">Nat.double</span><span class="inter-text"> </span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18752">(</span><span class="var token" data-binding="var-_uniq.717" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18752">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-18752">)</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.typeSpec-18762">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Command.declValSimple-18768">:=</span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.match-18773" data-verso-hover="35">match</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.717" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.match-18773" data-verso-hover="35">with</span><span class="inter-text">
   </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.matchAlts-18788">|</span><span class="inter-text"> </span><span class="literal number token" data-binding="" data-verso-hover="44">0</span><span class="inter-text">      </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.matchAlts-18788">=&gt;</span><span class="inter-text"> </span><span class="literal number token" data-binding="">0</span><span class="inter-text">
-  </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.matchAlts-18788">|</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.856" data-verso-hover="44">n'</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_+_»-18806">+</span><span class="inter-text"> </span><span class="literal number token" data-binding="">1</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.matchAlts-18788">=&gt;</span><span class="inter-text"> </span><a href="UsingLean/#Nat___double" title="Definition of example"><span class="const token" data-binding="const-Nat.double" data-verso-hover="290">double</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.856" data-verso-hover="44">n'</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_+_»-18816">+</span><span class="inter-text"> </span><span class="literal number token" data-binding="" data-verso-hover="44">2</span><span class="inter-text">
+  </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.matchAlts-18788">|</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.818" data-verso-hover="44">n'</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_+_»-18806">+</span><span class="inter-text"> </span><span class="literal number token" data-binding="">1</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.matchAlts-18788">=&gt;</span><span class="inter-text"> </span><a href="UsingLean/#Nat___double" title="Definition of example"><span class="const token" data-binding="const-Nat.double" data-verso-hover="290">double</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.818" data-verso-hover="44">n'</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_+_»-18816">+</span><span class="inter-text"> </span><span class="literal number token" data-binding="" data-verso-hover="44">2</span><span class="inter-text">
 </span><span class="unknown token" data-binding=""></span></code><p>
                 Defining functions in the <code class="hl lean inline" data-lean-context="examples"><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span></code> namespace changes how they print:</p>
               <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.theorem-19343">theorem</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat.even_add_three" data-verso-hover="291" id="Nat___even_add_three">Nat.even_add_three</span><span class="inter-text"> </span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-19370">(</span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-19370">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.explicitBinder-19370">)</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Term.typeSpec-19380">:</span><span class="inter-text"> </span><a href="UsingLean/#Nat___even" title="Definition of example"><span class="const token" data-binding="const-Nat.even" data-verso-hover="286">even</span></a><span class="inter-text"> </span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.hygienicLParen-19387">(</span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_+_»-19388">+</span><span class="inter-text"> </span><span class="literal number token" data-binding="" data-verso-hover="44">3</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.paren-19387">)</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_=_»-19382">=</span><span class="inter-text"> </span><a href="UsingLean/#Nat___even" title="Definition of example"><span class="const token" data-binding="const-Nat.even" data-verso-hover="286">even</span></a><span class="inter-text"> </span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.hygienicLParen-19402">(</span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="punctuation operator token" data-binding="kw-occ-«term_+_»-19403">+</span><span class="inter-text"> </span><span class="literal number token" data-binding="" data-verso-hover="44">1</span><span class="punctuation bracket token" data-binding="kw-occ-Lean.Parser.Term.paren-19402">)</span><span class="inter-text"> </span><span class="built-in delim token" data-binding="kw-occ-Lean.Parser.Command.declValSimple-19410">:=</span><span class="inter-text"> </span><span class="tactic"><label for="tactic-state-17884899761296018930-19413-19415-691"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.byTactic-19413" data-verso-hover="37">by</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-17884899761296018930-19413-19415-691"><span class="tactic-state"><span class="goal"><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.4" data-verso-hover="44">n</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Nat" data-verso-hover="45">Nat</span><span class="inter-text"></span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="const token" data-binding="const-HAdd.hAdd" data-verso-hover="235">(</span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd" data-verso-hover="235">+</span><span class="inter-text"> </span><span class="unknown token" data-binding="">3</span><span class="const token" data-binding="const-HAdd.hAdd" data-verso-hover="235">)</span><span class="unknown token" data-binding="">.</span><a href="UsingLean/#Nat___even" title="Definition of example"><span class="const token" data-binding="const-Nat.even" data-verso-hover="286">even</span></a><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="38">=</span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd" data-verso-hover="235">(</span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="44">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd" data-verso-hover="235">+</span><span class="inter-text"> </span><span class="unknown token" data-binding="">1</span><span class="const token" data-binding="const-HAdd.hAdd" data-verso-hover="235">)</span><span class="unknown token" data-binding="">.</span><a href="UsingLean/#Nat___even" title="Definition of example"><span class="const token" data-binding="const-Nat.even" data-verso-hover="286">even</span></a></span></span></span></span></span><span class="inter-text">
@@ -2574,7 +2717,7 @@ proven for our custom <code class="hl lean inline" data-lean-context="examples">
 </span><span class="unknown token" data-binding=""></span></code></section>
             </section>
           <div class="sf-build-stamp">
-            Source revision: 534ea04, committed 2026-12-25 19:28 UTC</div>
+            Source revision: 877c49d, committed 2026-12-27 20:11 UTC</div>
           <nav class="prev-next-buttons">
             <a class="local-button active" href="Induction/#Induction" rel="prev" title="3. Induction: Proof by Induction"><span class="arrow">←</span><span class="where">3. Induction: Proof by Induction</span></a><a class="local-button active" href="Lists/#Lists" rel="next" title="5. Lists: Working with Structured Data"><span class="where">5. Lists: Working with Structured Data</span><span class="arrow">→</span></a></nav>
           </div>

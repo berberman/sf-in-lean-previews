@@ -104,7 +104,7 @@
  "930":
  "<code class=\"docstring\">`try tac` runs `tac` and succeeds even if `tac` failed. </code>",
  "93":
- "<code class=\"docstring\">`lia` solves linear integer arithmetic goals.\n\nIt is a implemented as a thin wrapper around the `grind` tactic, enabling only the `lia` solver.\nPlease use `grind` instead if you need additional capabilities.\n</code>",
+ "<code class=\"docstring\">`lia` solves linear integer arithmetic goals.\n\nIt is a implemented as a thin wrapper around the `grind` tactic, enabling only the `lia` solver.\nPlease use `grind` instead if you need additional capabilities.\n\nLike `grind`, it accepts a list of extra facts and lemmas, e.g. `lia [foo n, = bar]`.\n</code>",
  "929": "<code>b.foldConstants = Bexp.bool b✝</code>",
  "928": "<code>Bexp.foldConstants_sound : TransSound Bexp.foldConstants</code>",
  "927": "<code>b.foldConstants ≃ b</code>",
@@ -432,7 +432,7 @@
  "710":
  "<code>Com.while_false {b : Bexp} {c : Com} (hb : b ≃ bexp {false}) : imp {while (b) {c}} ≃ imp {skip}</code>",
  "71":
- "<code>Nat.succ (n : Nat) : Nat</code><span class=\"sep\"></span><code class=\"docstring\">The successor of a natural number `n`.\n\nUsing `Nat.succ n` should usually be avoided in favor of `n + 1`, which is the [simp normal\nform](https://lean-lang.org/doc/reference/4.34.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
+ "<code>Nat.succ (n : Nat) : Nat</code><span class=\"sep\"></span><code class=\"docstring\">The successor of a natural number `n`.\n\nUsing `Nat.succ n` should usually be avoided in favor of `n + 1`, which is the [simp normal\nform](https://lean-lang.org/doc/reference/4.35.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
  "709":
  "<code>Com.swap_if_branches {b : Bexp} {c₁ c₂ : Com} : imp {if (b) {c₁} else {c₂}} ≃ imp {if (¬ b) {c₂} else {c₁}}</code>",
  "708": "<code>bexp {false} ≃ b</code>",
@@ -507,7 +507,7 @@
  "<code>Imp.Break.break_ignore {c : Com} (st st' : State) {s : Result} (h : st =[ imp {brk; c} ]=&gt; st' // s) : st = st'</code>",
  "660": "<code><span class=\"literal string\">\" // \"</span> : String</code>",
  "66":
- "<code>Nat.zero : Nat</code><span class=\"sep\"></span><code class=\"docstring\">Zero, the smallest natural number.\n\nUsing `Nat.zero` explicitly should usually be avoided in favor of the literal `0`, which is the\n[simp normal form](https://lean-lang.org/doc/reference/4.34.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
+ "<code>Nat.zero : Nat</code><span class=\"sep\"></span><code class=\"docstring\">Zero, the smallest natural number.\n\nUsing `Nat.zero` explicitly should usually be avoided in favor of the literal `0`, which is the\n[simp normal form](https://lean-lang.org/doc/reference/4.35.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
  "659":
  "<code>Imp.Break.Com.EvalR.skip {st : State} : imp {skip}.EvalR st st sContinue</code>",
  "658":
@@ -829,7 +829,7 @@
  "430":
  "<code>quiz3_answer (b : Bexp) (c : Com) (st st' : State) (h : st =[ if (b) {c} else {c} ]=&gt; st') : st =[ c ]=&gt; st'</code>",
  "43":
- "<code>Decidable.decide (p : Prop) [h : Decidable p] : Bool</code><span class=\"sep\"></span><code class=\"docstring\">Converts a decidable proposition into a `Bool`.\n\nIf `p : Prop` is decidable, then `decide p : Bool` is the Boolean value\nthat is `true` if `p` is true and `false` if `p` is false.\n</code>",
+ "<code>Decidable.decide (p : Prop) [self : Decidable p] : Bool</code><span class=\"sep\"></span><code class=\"docstring\">Converts a decidable proposition into a `Bool`.\n\nIf `p : Prop` is decidable, then `decide p : Bool` is the Boolean value\nthat is `true` if `p` is true and `false` if `p` is false.\n</code>",
  "429": "<code>c.EvalR st st'</code>",
  "428": "<code>c.EvalR smid st'</code>",
  "427": "<code>imp {skip}.EvalR st smid</code>",
@@ -1263,40 +1263,44 @@
  "166": "<code>Slang.AevalRExtended.Aexp.any : Aexp</code>",
  "165": "<code>Slang.AevalRExtended.Aexp : Type</code>",
  "164": "<code>n₂ * n₃ = n₁</code>",
- "1635": "<code>HimpHoare.Com.havoc : Ident → HimpHoare.Com</code>",
- "1634": "<code>HimpHoare.ValidHoareTriple p (imp {havoc x}) q</code>",
- "1633":
+ "1637": "<code>HimpHoare.Com.havoc : Ident → HimpHoare.Com</code>",
+ "1636": "<code>HimpHoare.ValidHoareTriple p (imp {havoc x}) q</code>",
+ "1635":
  "<code>HimpHoare2.hoare_havoc_weakest (p q : Assertion) (x : Ident) (h : HimpHoare.ValidHoareTriple p (imp {havoc x}) q) :\n  p ↠ havoc_pre x q</code>",
- "1632":
+ "1634":
  "<code>HimpHoare.validHoareTriple_def {P : Assertion} {c : HimpHoare.Com} {Q : Assertion} :\n  {{P}} ~c {{Q}} ↔ ∀ {st st' : State}, (st =[ c ]=&gt; st') → P st → Q st'</code>",
- "1631":
+ "1633":
  "<code>HimpHoare.ValidHoareTriple (P : Assertion) (c : HimpHoare.Com) (Q : Assertion) : Prop</code>",
- "1630": "<code>HimpHoare.Com</code>",
+ "1632": "<code>HimpHoare.Com</code>",
+ "1631":
+ "<code>HimpHoare2.validHoareTriple_def' {P : Assertion} {c : HimpHoare.Com} {Q : Assertion} :\n  HimpHoare.ValidHoareTriple P c Q ↔ ∀ {st st' : State}, (st =[ c ]=&gt; st') → P st → Q st'</code>",
+ "1630":
+ "<code>hoare_asgn_weakest (q : Assertion) (x : Ident) (a : Aexp) : IsWp ({{q [x ↦ a]}}) (imp {x := a}) q</code>",
  "163": "<code>n₂ &gt; 0</code>",
  "1629":
- "<code>HimpHoare2.validHoareTriple_def' {P : Assertion} {c : HimpHoare.Com} {Q : Assertion} :\n  HimpHoare.ValidHoareTriple P c Q ↔ ∀ {st st' : State}, (st =[ c ]=&gt; st') → P st → Q st'</code>",
- "1628":
- "<code>hoare_asgn_weakest (q : Assertion) (x : Ident) (a : Aexp) : IsWp ({{q [x ↦ a]}}) (imp {x := a}) q</code>",
- "1627":
  "<code>is_wp_example : IsWp ({{Y ≤ 4}}) (imp {X := Y + 1}) ({{X ≤ 5}})</code>",
- "1626":
+ "1628":
  "<code>isWp_def {p : Assertion} {c : Com} {q : Assertion} :\n  IsWp p c q ↔ ValidHoareTriple p c q ∧ ∀ (p' : Assertion), {{p'}} ~c {{q}} → p' ↠ p</code>",
- "1625": "<code>IsWp (p : Assertion) (c : Com) (q : Assertion) : Prop</code>",
- "1624": "<code>dfib_correct (n : Nat) : (dfib n).OuterTripleValid</code>",
- "1623": "<code>dfib (n : Nat) : Decorated</code>",
- "1622": "<code><span class=\"literal string\">\"T\"</span> : String</code>",
- "1621": "<code>T : Ident</code>",
- "1620":
+ "1627": "<code>IsWp (p : Assertion) (c : Com) (q : Assertion) : Prop</code>",
+ "1626": "<code>dfib_correct (n : Nat) : (dfib n).OuterTripleValid</code>",
+ "1625": "<code>dfib (n : Nat) : Decorated</code>",
+ "1624": "<code><span class=\"literal string\">\"T\"</span> : String</code>",
+ "1623": "<code>T : Ident</code>",
+ "1622":
  "<code>Nat.pred : Nat → Nat</code><span class=\"sep\"></span><code class=\"docstring\">The predecessor of a natural number is one less than it. The predecessor of `0` is defined to be\n`0`.\n\nThis definition is overridden in the compiler with an efficient implementation. This definition is\nthe logical model.\n</code>",
+ "1621": "<code>n &gt; 0</code>",
+ "1620":
+ "<code>fib_eqn (n : Nat) (h : n &gt; 0) : fib n + fib n.pred = fib (1 + n)</code>",
  "162":
  "<code>Slang.AevalRDivision.Aexp.EvalR.div (a₁ a₂ : Aexp) (n₁ n₂ n₃ : Nat) (h₁ : a₁.EvalR n₁) (h₂ : a₂.EvalR n₂)\n  (hpos : n₂ &gt; 0) (hdiv : n₂ * n₃ = n₁) : (a₁.div a₂).EvalR n₃</code>",
- "1619": "<code>n &gt; 0</code>",
+ "1619": "<code>fib : Nat → Nat</code>",
  "1618":
- "<code>fib_eqn (n : Nat) (h : n &gt; 0) : fib n + fib n.pred = fib (1 + n)</code>",
- "1617": "<code>fib : Nat → Nat</code>",
- "1616":
  "<code>dpow2_down_correct (n : Nat) : (dpow2Dec n).OuterTripleValid</code>",
- "1615": "<code>1 ≤ pow2 n</code>",
+ "1617": "<code>1 ≤ pow2 n</code>",
+ "1616":
+ "<code>Nat.le.step {n m : Nat} : n.le m → n.le m.succ</code><span class=\"sep\"></span><code class=\"docstring\">If `n ≤ m`, then `n ≤ m + 1`. </code>",
+ "1615":
+ "<code>Nat.le.refl {n : Nat} : n.le n</code><span class=\"sep\"></span><code class=\"docstring\">Non-strict inequality is reflexive: `n ≤ n` </code>",
  "1614": "<code>one_le_pow2 (n : Nat) : 1 ≤ pow2 n</code>",
  "1613": "<code>pow2_add_one (n : Nat) : pow2 (n + 1) = pow2 n + pow2 n</code>",
  "1612": "<code>dpow2Dec (n : Nat) : Decorated</code>",
@@ -1903,7 +1907,7 @@
  "1240":
  "<code>If1.Com.EvalR.whileTrue {st st' st'' : State} {b : Bexp} {c : Com} (hb : Bexp.eval st b = true) (hc : c.EvalR st st')\n  (hloop : imp {while (b) {c} }.EvalR st' st'') : imp {while (b) {c} }.EvalR st st''</code>",
  "124":
- "<code class=\"docstring\">If the main goal's target type is an inductive type, `constructor` solves it with\nthe first matching constructor, or else fails.\n</code>",
+ "<code class=\"docstring\">If the main goal's target type is an inductive type, `constructor` solves it with\nthe first matching constructor, or else fails.\n\nIf more than one constructor matches, `constructor` still uses the first one, but it issues a\nwarning. Use `constructor!`, which is short for `constructor +first`, to select the first matching\nconstructor without a warning. To choose a specific constructor of a two-constructor inductive type,\nuse `left` or `right`.\n</code>",
  "1239":
  "<code>If1.Com.EvalR.whileFalse {b : Bexp} {st : State} {c : Com} (hb : Bexp.eval st b = false) :\n  imp {while (b) {c} }.EvalR st st</code>",
  "1238":

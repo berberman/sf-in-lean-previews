@@ -1,568 +1,568 @@
-{"999":
+{"999": "<code>l = l'.rev</code>",
+ "998":
  "<code>rev_exercise1 {α : Type} (l l' : List α) (h : l = l'.rev) : l' = l.rev</code>",
- "998": "<code>n = 0</code>",
- "997": "<code>n = 0 → n = m</code>",
- "996": "<code>m.even = true</code>",
- "995": "<code>∀ (n : Nat), n.even = false → n.odd = true</code>",
- "994": "<code>∀ (n : Nat), n.even = true → (n + 1).even = false</code>",
- "993":
+ "997": "<code>n = 0</code>",
+ "996": "<code>n = 0 → n = m</code>",
+ "995": "<code>m.even = true</code>",
+ "994": "<code>∀ (n : Nat), n.even = false → n.odd = true</code>",
+ "993": "<code>∀ (n : Nat), n.even = true → (n + 1).even = false</code>",
+ "992":
  "<code>apply_exercise (m : Nat) (h₁ : ∀ (n : Nat), n.even = true → (n + 1).even = false)\n  (h₂ : ∀ (n : Nat), n.even = false → n.odd = true) (hEven : m.even = true) : (m + 1).odd = true</code>",
- "992": "<code>∀ (q r : Nat), (q, q) = (r, r) → [q] = [r]</code>",
- "991": "<code>(n, n) = (m, m)</code>",
- "990": "<code>n = m → [n, o] = [m, p]</code>",
+ "991": "<code>∀ (q r : Nat), (q, q) = (r, r) → [q] = [r]</code>",
+ "990": "<code>(n, n) = (m, m)</code>",
  "99": "<code>is_weekend_test2 : is_weekend Day.friday = false</code>",
- "989": "<code>p</code>",
- "988": "<code>p → q</code>",
- "987": "<code>Prop</code>",
- "986": "<code>f true = true</code>",
- "985": "<code>f true = false</code>",
- "984": "<code>f false = true</code>",
- "983": "<code>f false = false</code>",
- "982":
+ "989": "<code>n = m → [n, o] = [m, p]</code>",
+ "988": "<code>p</code>",
+ "987": "<code>p → q</code>",
+ "986": "<code>Prop</code>",
+ "985": "<code>f true = true</code>",
+ "984": "<code>f true = false</code>",
+ "983": "<code>f false = true</code>",
+ "982": "<code>f false = false</code>",
+ "981":
  "<code>bool_fn_iterate_three_eq_one (f : Bool → Bool) (b : Bool) : f (f (f b)) = f b</code>",
- "981": "<code>(bif true then some x else none) = some y</code>",
- "980": "<code>(bif false then some x else none) = some y</code>",
+ "980": "<code>(bif true then some x else none) = some y</code>",
  "98": "<code>is_weekend_test1 : is_weekend Day.sunday = true</code>",
- "979": "<code>(bif test x then some x else none) = some y</code>",
- "978": "<code>keepIf test x = some y</code>",
- "977":
+ "979": "<code>(bif false then some x else none) = some y</code>",
+ "978": "<code>(bif test x then some x else none) = some y</code>",
+ "977": "<code>keepIf test x = some y</code>",
+ "976":
  "<code>keepIf_some {α : Type} (test : α → Bool) (x y : α) (h : keepIf test x = some y) : x = y</code>",
- "976": "<code>keepIf {α : Type} (test : α → Bool) (x : α) : Option α</code>",
- "975": "<code>b :: (unzip' xs).snd = l₂</code>",
- "974": "<code>a :: (unzip' xs).fst = l₁</code>",
- "973":
+ "975": "<code>keepIf {α : Type} (test : α → Bool) (x : α) : Option α</code>",
+ "974": "<code>b :: (unzip' xs).snd = l₂</code>",
+ "973": "<code>a :: (unzip' xs).fst = l₁</code>",
+ "972":
  "<code>(match unzip' xs with\n  | (lx, ly) =&gt; (a :: lx, b :: ly)) =\n  (l₁, l₂)</code>",
- "972": "<code>unzip' ((a, b) :: xs) = (l₁, l₂)</code>",
- "971":
+ "971": "<code>unzip' ((a, b) :: xs) = (l₁, l₂)</code>",
+ "970":
  "<code class=\"docstring\">The `let` tactic is for adding definitions to the local context of the main goal.\nThe definition can be unfolded, unlike definitions introduced by `have`.\n\n* `let x : t := e` adds the definition `x : t := e` if `e` is a term of type `t`.\n* `let x := e` uses the type of `e` for `t`.\n* `let : t := e` and `let := e` use `this` for the name of the hypothesis.\n* `let pat := e` for a pattern `pat` is equivalent to `match e with | pat =&gt; _`,\n  where `_` stands for the tactics that follow this one.\n  It is convenient for types that let only one applicable constructor.\n  For example, given `p : α × β × γ`, `let ⟨x, y, z⟩ := p` produces the\n  local variables `x : α`, `y : β`, and `z : γ`.\n* The syntax `let (eq := h) pat := e` is equivalent to `match h : e with | pat =&gt; _`,\n  which adds the equation `h : e = pat` to the local context.\n\nThe tactic supports all the same syntax variants and options as the `let` term.\n\n## Properties and relations\n\n* Unlike `have`, it is possible to unfold definitions introduced using `let`, using tactics\n  such as `simp`, `dsimp`, `unfold`, and `subst`.\n* The `clear_value` tactic turns a `let` definition into a `have` definition after the fact.\n  The tactic might fail if the local context depends on the value of the variable.\n* The `let` tactic is preferred for data (non-propositions).\n* Sometimes `have` is used for non-propositions to ensure that the variable is never unfolded,\n  which may be important for performance reasons.\n</code>",
- "970": "<code>unzip' (x :: xs) = (l₁, l₂)</code>",
  "97": "<code>is_weekend (d : Day) : Bool</code>",
- "969":
+ "969": "<code>unzip' (x :: xs) = (l₁, l₂)</code>",
+ "968":
  "<code>∀ (l₁ : List α) (l₂ : List β), unzip' xs = (l₁, l₂) → zip l₁ l₂ = xs</code>",
- "968": "<code>[] = l₂</code>",
- "967": "<code>[] = l₁</code>",
- "966": "<code>([], []) = (l₁, l₂)</code>",
- "965": "<code>unzip' [] = (l₁, l₂)</code>",
- "964": "<code>unzip' l = (l₁, l₂)</code>",
- "963":
+ "967": "<code>[] = l₂</code>",
+ "966": "<code>[] = l₁</code>",
+ "965": "<code>([], []) = (l₁, l₂)</code>",
+ "964": "<code>unzip' [] = (l₁, l₂)</code>",
+ "963": "<code>unzip' l = (l₁, l₂)</code>",
+ "962":
  "<code>zip_unzip' {α β : Type} (l : List (α × β)) (l₁ : List α) (l₂ : List β) (h : unzip' l = (l₁, l₂)) : zip l₁ l₂ = l</code>",
- "962": "<code>unzip' {α β : Type} (l : List (α × β)) : List α × List β</code>",
- "961":
+ "961": "<code>unzip' {α β : Type} (l : List (α × β)) : List α × List β</code>",
+ "960":
  "<code>chooseIf_self {α : Type} (test : α → Bool) (x : α) : chooseIf test x x = x</code>",
- "960": "<code>chooseIf {α : Type} (test : α → Bool) (x y : α) : α</code>",
  "96": "<code>isRed' (c : Color) : Bool</code>",
- "959": "<code>d = c + 1</code>",
- "958": "<code>a = b + 1</code>",
- "957": "<code>1 + x = 1 + y</code>",
- "956": "<code>x + 1 = y + 1</code>",
- "955":
- "<code>Decidable.decide (p : Prop) [h : Decidable p] : Bool</code><span class=\"sep\"></span><code class=\"docstring\">Converts a decidable proposition into a `Bool`.\n\nIf `p : Prop` is decidable, then `decide p : Bool` is the Boolean value\nthat is `true` if `p` is true and `false` if `p` is false.\n</code>",
- "954": "<code>(!decide (x = !y)) = true</code>",
- "953":
- "<code class=\"docstring\">`assumption` tries to solve the main goal using a hypothesis of compatible type, or else fails.\nNote also the `‹t›` term notation, which is a shorthand for `show t by assumption`.\n</code>",
+ "959": "<code>chooseIf {α : Type} (test : α → Bool) (x y : α) : α</code>",
+ "958": "<code>d = c + 1</code>",
+ "957": "<code>a = b + 1</code>",
+ "956": "<code>1 + x = 1 + y</code>",
+ "955": "<code>x + 1 = y + 1</code>",
+ "954":
+ "<code>Decidable.decide (p : Prop) [self : Decidable p] : Bool</code><span class=\"sep\"></span><code class=\"docstring\">Converts a decidable proposition into a `Bool`.\n\nIf `p : Prop` is decidable, then `decide p : Bool` is the Boolean value\nthat is `true` if `p` is true and `false` if `p` is false.\n</code>",
+ "953": "<code>(!decide (x = !y)) = true</code>",
  "952":
+ "<code class=\"docstring\">`assumption` tries to solve the main goal using a hypothesis of compatible type, or else fails.\nNote also the `‹t›` term notation, which is a shorthand for `show t by assumption`.\n</code>",
+ "951":
  "<code class=\"docstring\">* `symm` applies to a goal whose target has the form `t ~ u` where `~` is a symmetric relation,\n  that is, a relation which has a symmetry lemma tagged with the attribute [symm].\n  It replaces the target with `u ~ t`.\n* `symm at h` will rewrite a hypothesis `h : t ~ u` to `h : u ~ t`.\n</code>",
- "951": "<code>x = y</code>",
- "950": "<code>Color.primary x = Color.primary y</code>",
+ "950": "<code>x = y</code>",
  "95": "<code>isRed (c : Color) : Bool</code>",
- "949": "<code>x :: y :: l = []</code>",
- "948":
+ "949": "<code>Color.primary x = Color.primary y</code>",
+ "948": "<code>x :: y :: l = []</code>",
+ "947":
  "<code>disjoint_ex3 {α : Type} (x y z : α) (l : List α) (h : x :: y :: l = []) : x = z</code>",
- "947": "<code>n.succ = 0</code>",
- "946": "<code>Nat.one_add (n : Nat) : 1 + n = n.succ</code>",
- "945": "<code>1 + n = 0</code>",
- "944": "<code>n + 1 = 0</code>",
- "943": "<code>false = true</code>",
- "942": "<code>l = l</code>",
- "941": "<code>y = z</code>",
- "940": "<code>y :: l = z :: l</code>",
+ "946": "<code>n.succ = 0</code>",
+ "945": "<code>Nat.one_add (n : Nat) : 1 + n = n.succ</code>",
+ "944": "<code>1 + n = 0</code>",
+ "943": "<code>n + 1 = 0</code>",
+ "942": "<code>false = true</code>",
+ "941": "<code>l = l</code>",
+ "940": "<code>y = z</code>",
  "94": "<code>monochrome' (c : Color) : Bool</code>",
- "939": "<code>y :: l = j</code>",
- "938": "<code>x = z</code>",
- "937": "<code>j = z :: l</code>",
- "936": "<code>x :: y :: l = z :: j</code>",
- "935":
+ "939": "<code>y :: l = z :: l</code>",
+ "938": "<code>y :: l = j</code>",
+ "937": "<code>x = z</code>",
+ "936": "<code>j = z :: l</code>",
+ "935": "<code>x :: y :: l = z :: j</code>",
+ "934":
  "<code>injection_ex3 {α : Type} (x y z : α) (l j : List α) (h₁ : x :: y :: l = z :: j) (h₂ : j = z :: l) : x = y</code>",
- "934": "<code>[n] ++ [m] = ([o] ++ [o]).reverse</code>",
- "933":
- "<code>List.reverse.{u} {α : Type u} (as : List α) : List α</code><span class=\"sep\"></span><code class=\"docstring\">Reverses a list.\n\n`O(|as|)`.\n\nBecause of the “functional but in place” optimization implemented by Lean's compiler, this function\ndoes not allocate a new list when its reference to the input list is unshared: it simply walks the\nlinked list and reverses all the node pointers.\n\nExamples:\n* `[1, 2, 3, 4].reverse = [4, 3, 2, 1]`\n* `[].reverse = []`\n</code>",
+ "933": "<code>[n] ++ [m] = ([o] ++ [o]).reverse</code>",
  "932":
+ "<code>List.reverse.{u} {α : Type u} (as : List α) : List α</code><span class=\"sep\"></span><code class=\"docstring\">Reverses a list.\n\n`O(|as|)`.\n\nBecause of the “functional but in place” optimization implemented by Lean's compiler, this function\ndoes not allocate a new list when its reference to the input list is unshared: it simply walks the\nlinked list and reverses all the node pointers.\n\nExamples:\n* `[1, 2, 3, 4].reverse = [4, 3, 2, 1]`\n* `[].reverse = []`\n</code>",
+ "931":
  "<code class=\"docstring\">`injections` applies `injection` to all hypotheses recursively\n(since `injection` can produce new hypotheses). Useful for destructing nested\nconstructor equalities like `(a::b::c) = (d::e::f)`. </code>",
- "931": "<code>[] = []</code>",
- "930": "<code>[m] = [o]</code>",
+ "930": "<code>[] = []</code>",
  "93": "<code>Color</code>",
- "929": "<code>n = o</code>",
- "928": "<code>[n, m] = [o, o]</code>",
- "927": "<code>Nat.pred_succ (n : Nat) : n.succ.pred = n</code>",
- "926": "<code>n = (n + 1).pred</code>",
- "925": "<code>n + 1 = m + 1</code>",
- "924":
+ "929": "<code>[m] = [o]</code>",
+ "928": "<code>n = o</code>",
+ "927": "<code>[n, m] = [o, o]</code>",
+ "926": "<code>Nat.pred_succ (n : Nat) : n.succ.pred = n</code>",
+ "925": "<code>n = (n + 1).pred</code>",
+ "924": "<code>n + 1 = m + 1</code>",
+ "923":
  "<code>Church.exp_3 : exp three two = plus (mult two (mult two two)) one</code>",
- "923": "<code>Church.exp_2 : exp three zero = one</code>",
- "922": "<code>Church.exp_1 : exp two two = plus two two</code>",
- "921": "<code>Church.exp (n m : CNat) : CNat</code>",
- "920": "<code>Church.mult_3 : mult two three = plus three three</code>",
+ "922": "<code>Church.exp_2 : exp three zero = one</code>",
+ "921": "<code>Church.exp_1 : exp two two = plus two two</code>",
+ "920": "<code>Church.exp (n m : CNat) : CNat</code>",
  "92": "<code>monochrome (c : Color) : Bool</code>",
- "919": "<code>Church.mult_2 : mult zero (plus three three) = zero</code>",
- "918": "<code>Church.mult_1 : mult one one = one</code>",
- "917": "<code>Church.mult (n m : CNat) : CNat</code>",
- "916": "<code class=\"docstring\">The universe level 2</code>",
- "915": "<code class=\"docstring\">The universe level 1</code>",
- "914":
+ "919": "<code>Church.mult_3 : mult two three = plus three three</code>",
+ "918": "<code>Church.mult_2 : mult zero (plus three three) = zero</code>",
+ "917": "<code>Church.mult_1 : mult one one = one</code>",
+ "916": "<code>Church.mult (n m : CNat) : CNat</code>",
+ "915": "<code class=\"docstring\">The universe level 2</code>",
+ "914": "<code class=\"docstring\">The universe level 1</code>",
+ "913":
  "<code>Church.plus_3 : plus (plus two two) three = plus one (plus three three)</code>",
- "913": "<code>Church.plus_2 : plus two three = plus three two</code>",
- "912": "<code>Church.plus_1 : plus zero one = one</code>",
- "911": "<code>Church.plus (n m : CNat) : CNat</code>",
- "910": "<code>Church.scc_3 : scc two = three</code>",
+ "912": "<code>Church.plus_2 : plus two three = plus three two</code>",
+ "911": "<code>Church.plus_1 : plus zero one = one</code>",
+ "910": "<code>Church.plus (n m : CNat) : CNat</code>",
  "91": "<code>RGB</code>",
- "909": "<code>Church.scc_2 : scc one = two</code>",
- "908": "<code>CNat</code>",
- "907": "<code>Church.scc (n : CNat) : CNat</code>",
- "906": "<code>Church.two' : CNat</code>",
- "905": "<code>Church.one' : CNat</code>",
- "904": "<code>Church.zero' : CNat</code>",
- "903": "<code>Church.three : CNat</code>",
- "902": "<code>Church.zero : CNat</code>",
- "901": "<code>Church.two : CNat</code>",
- "900": "<code>Church.one : CNat</code>",
+ "909": "<code>Church.scc_3 : scc two = three</code>",
+ "908": "<code>Church.scc_2 : scc one = two</code>",
+ "907": "<code>CNat</code>",
+ "906": "<code>Church.scc (n : CNat) : CNat</code>",
+ "905": "<code>Church.two' : CNat</code>",
+ "904": "<code>Church.one' : CNat</code>",
+ "903": "<code>Church.zero' : CNat</code>",
+ "902": "<code>Church.three : CNat</code>",
+ "901": "<code>Church.zero : CNat</code>",
+ "900": "<code>Church.two : CNat</code>",
  "90": "<code>Color.primary (p : RGB) : Color</code>",
  "9":
  "<code class=\"docstring\">`contradiction` closes the main goal if its hypotheses are \"trivially contradictory\".\n\n- Inductive type/family with no applicable constructors\n  ```lean\n  example (h : False) : p := by contradiction\n  ```\n- Injectivity of constructors\n  ```lean\n  example (h : none = some true) : p := by contradiction  --\n  ```\n- Decidable false proposition\n  ```lean\n  example (h : 2 + 2 = 3) : p := by contradiction\n  ```\n- Contradictory hypotheses\n  ```lean\n  example (h : p) (h' : ¬ p) : q := by contradiction\n  ```\n- Other simple contradictions such as\n  ```lean\n  example (x : Nat) (h : x ≠ x) : p := by contradiction\n  ```\n</code>",
- "899": "<code>Church.CNat : Type 1</code>",
- "898":
- "<code>curry_uncurry {α β γ : Type} {p : α × β} {f : α × β → γ} : prodUncurry (prodCurry f) p = f p</code>",
+ "899": "<code>Church.one : CNat</code>",
+ "898": "<code>Church.CNat : Type 1</code>",
  "897":
+ "<code>curry_uncurry {α β γ : Type} {p : α × β} {f : α × β → γ} : prodUncurry (prodCurry f) p = f p</code>",
+ "896":
  "<code>uncurry_curry {α β γ : Type} {x : α} {y : β} {f : α → β → γ} : prodCurry (prodUncurry f) x y = f x y</code>",
- "896": "<code>α × β</code>",
- "895": "<code>α → β → γ</code>",
- "894":
+ "895": "<code>α × β</code>",
+ "894": "<code>α → β → γ</code>",
+ "893":
  "<code>prodUncurry {α β γ : Type} (f : α → β → γ) (p : α × β) : γ</code>",
- "893": "<code>α × β → γ</code>",
- "892":
+ "892": "<code>α × β → γ</code>",
+ "891":
  "<code>prodCurry {α β γ : Type} (f : α × β → γ) (x : α) (y : β) : γ</code>",
- "891": "<code>fold (fun x l' =&gt; f x :: l') tail✝ [] = map f tail✝</code>",
- "890": "<code>foldMap f tail✝ = map f tail✝</code>",
+ "890": "<code>fold (fun x l' =&gt; f x :: l') tail✝ [] = map f tail✝</code>",
  "89": "<code>Color.white : Color</code>",
- "889":
+ "889": "<code>foldMap f tail✝ = map f tail✝</code>",
+ "888":
  "<code>fold_map_correct {α β : Type} {f : α → β} {l : List α} : foldMap f l = map f l</code>",
- "888": "<code>foldMap {α β : Type} (f : α → β) (l : List α) : List β</code>",
- "887": "<code>fold (fun x n =&gt; n + 1) tail✝ 0 = tail✝.length</code>",
- "886": "<code>foldLength tail✝ = tail✝.length</code>",
- "885":
+ "887": "<code>foldMap {α β : Type} (f : α → β) (l : List α) : List β</code>",
+ "886": "<code>fold (fun x n =&gt; n + 1) tail✝ 0 = tail✝.length</code>",
+ "885": "<code>foldLength tail✝ = tail✝.length</code>",
+ "884":
  "<code>fold_length_correct {α : Type} {l : List α} : foldLength l = l.length</code>",
- "884": "<code>foldLength {α : Type} (l : List α) : Nat</code>",
- "883": "<code>fold_plus : List Nat → Nat → Nat</code>",
- "882": "<code>plus3 : Nat → Nat</code>",
- "881": "<code>fTrue : Nat → Bool</code>",
- "880": "<code>constFun {α : Type} (x : α) : Nat → α</code>",
+ "883": "<code>foldLength {α : Type} (l : List α) : Nat</code>",
+ "882": "<code>fold_plus : List Nat → Nat → Nat</code>",
+ "881": "<code>plus3 : Nat → Nat</code>",
+ "880": "<code>fTrue : Nat → Bool</code>",
  "88": "<code>Color.black : Color</code>",
- "879":
- "<code>fold_cons {α β : Type} {f : α → β → β} {a : α} {l : List α} {b : β} : fold f (a :: l) b = f a (fold f l b)</code>",
+ "879": "<code>constFun {α : Type} (x : α) : Nat → α</code>",
  "878":
+ "<code>fold_cons {α β : Type} {f : α → β → β} {a : α} {l : List α} {b : β} : fold f (a :: l) b = f a (fold f l b)</code>",
+ "877":
  "<code>fold_nil {α β : Type} {f : α → β → β} {b : β} : fold f [] b = b</code>",
- "877": "<code>α → β → β</code>",
- "876":
+ "876": "<code>α → β → β</code>",
+ "875":
  "<code>fold {α β : Type} (f : α → β → β) (l : List α) (b : β) : β</code>",
- "875": "<code>Option α</code>",
- "874":
- "<code>optionMap {α β : Type} (f : α → β) (x? : Option α) : Option β</code>",
+ "874": "<code>Option α</code>",
  "873":
- "<code>flatMap_cons {α β : Type} (f : α → List β) (h : α) (t : List α) : flatMap f (h :: t) = f h ++ flatMap f t</code>",
+ "<code>optionMap {α β : Type} (f : α → β) (x? : Option α) : Option β</code>",
  "872":
- "<code>flatMap_nil {α β : Type} (f : α → List β) : flatMap f [] = []</code>",
+ "<code>flatMap_cons {α β : Type} (f : α → List β) (h : α) (t : List α) : flatMap f (h :: t) = f h ++ flatMap f t</code>",
  "871":
+ "<code>flatMap_nil {α β : Type} (f : α → List β) : flatMap f [] = []</code>",
+ "870":
  "<code>test_flatMap : flatMap (fun n =&gt; [n, n, n]) [1, 5, 4] = [1, 1, 1, 5, 5, 5, 4, 4, 4]</code>",
- "870": "<code>α → List β</code>",
  "87": "<code>Color : Type</code>",
- "869":
+ "869": "<code>α → List β</code>",
+ "868":
  "<code>flatMap {α β : Type} (f : α → List β) (l : List α) : List β</code>",
- "868": "<code>map f tail✝.rev = (map f tail✝).rev</code>",
- "867":
+ "867": "<code>map f tail✝.rev = (map f tail✝).rev</code>",
+ "866":
  "<code>map_rev {α β : Type} {f : α → β} {l : List α} : map f l.rev = (map f l).rev</code>",
- "866": "<code>map f (tail✝ ++ l') = map f tail✝ ++ map f l'</code>",
- "865":
- "<code>map_append {α β : Type} {f : α → β} {l l' : List α} : map f (l ++ l') = map f l ++ map f l'</code>",
+ "865": "<code>map f (tail✝ ++ l') = map f tail✝ ++ map f l'</code>",
  "864":
+ "<code>map_append {α β : Type} {f : α → β} {l l' : List α} : map f (l ++ l') = map f l ++ map f l'</code>",
+ "863":
  "<code>map_cons {α β : Type} {f : α → β} {x : α} {l : List α} : map f (x :: l) = f x :: map f l</code>",
- "863": "<code>map_nil {α β : Type} {f : α → β} : map f [] = []</code>",
- "862": "<code>α → β</code>",
- "861": "<code>map {α β : Type} (f : α → β) (l : List α) : List β</code>",
- "860":
- "<code>test_partition2 : partition (fun x =&gt; false) [5, 9, 0] = ([], [5, 9, 0])</code>",
+ "862": "<code>map_nil {α β : Type} {f : α → β} : map f [] = []</code>",
+ "861": "<code>α → β</code>",
+ "860": "<code>map {α β : Type} (f : α → β) (l : List α) : List β</code>",
  "86": "<code>RGB.blue : RGB</code>",
  "859":
- "<code>bne.{u} {α : Type u} [BEq α] (a b : α) : Bool</code><span class=\"sep\"></span><code class=\"docstring\">`x != y` is boolean not-equal. It is the negation of `x == y` which is supplied by\nthe `BEq` typeclass.\n\nUnlike `x ≠ y` (which is notation for `Ne x y`), this is `Bool` valued instead of\n`Prop` valued. It is mainly intended for programming applications.\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `!=` in identifiers is `bne`.</code>",
+ "<code>test_partition2 : partition (fun x =&gt; false) [5, 9, 0] = ([], [5, 9, 0])</code>",
  "858":
- "<code>test_partition1 : partition (fun x =&gt; x % 2 != 0) [1, 2, 3, 4, 5] = ([1, 3, 5], [2, 4])</code>",
+ "<code>bne.{u} {α : Type u} [BEq α] (a b : α) : Bool</code><span class=\"sep\"></span><code class=\"docstring\">`x != y` is boolean not-equal. It is the negation of `x == y` which is supplied by\nthe `BEq` typeclass.\n\nUnlike `x ≠ y` (which is notation for `Ne x y`), this is `Bool` valued instead of\n`Prop` valued. It is mainly intended for programming applications.\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `!=` in identifiers is `bne`.</code>",
  "857":
- "<code>partition {α : Type} (test : α → Bool) (l : List α) : List α × List α</code>",
+ "<code>test_partition1 : partition (fun x =&gt; x % 2 != 0) [1, 2, 3, 4, 5] = ([1, 3, 5], [2, 4])</code>",
  "856":
- "<code>test_filterEvenGt7_2 : filterEvenGt7 [5, 2, 6, 19, 129] = []</code>",
+ "<code>partition {α : Type} (test : α → Bool) (l : List α) : List α × List α</code>",
  "855":
+ "<code>test_filterEvenGt7_2 : filterEvenGt7 [5, 2, 6, 19, 129] = []</code>",
+ "854":
  "<code>test_filterEvenGt7_1 : filterEvenGt7 [1, 2, 6, 9, 10, 3, 12, 8] = [10, 12, 8]</code>",
- "854": "<code>filterEvenGt7 (l : List Nat) : List Nat</code>",
- "853": "<code>List Nat</code>",
- "852": "<code>countOddMembers (l : List Nat) : Nat</code>",
- "851": "<code>test x = false</code>",
- "850":
- "<code>filter_cons_of_neg {α : Type} {test : α → Bool} {x : α} {l : List α} (h : test x = false) :\n  filter test (x :: l) = filter test l</code>",
+ "853": "<code>filterEvenGt7 (l : List Nat) : List Nat</code>",
+ "852": "<code>List Nat</code>",
+ "851": "<code>countOddMembers (l : List Nat) : Nat</code>",
+ "850": "<code>test x = false</code>",
  "85": "<code>RGB.green : RGB</code>",
- "849": "<code>test x = true</code>",
- "848":
- "<code>filter_cons_of_pos {α : Type} {test : α → Bool} {x : α} {l : List α} (h : test x = true) :\n  filter test (x :: l) = x :: filter test l</code>",
+ "849":
+ "<code>filter_cons_of_neg {α : Type} {test : α → Bool} {x : α} {l : List α} (h : test x = false) :\n  filter test (x :: l) = filter test l</code>",
+ "848": "<code>test x = true</code>",
  "847":
+ "<code>filter_cons_of_pos {α : Type} {test : α → Bool} {x : α} {l : List α} (h : test x = true) :\n  filter test (x :: l) = x :: filter test l</code>",
+ "846":
  "<code>filter_nil {α : Type} {test : α → Bool} : filter test [] = []</code>",
- "846": "<code>isLength1 {α : Type} (l : List α) : Bool</code>",
- "845": "<code>α → Bool</code>",
- "844":
+ "845": "<code>isLength1 {α : Type} (l : List α) : Bool</code>",
+ "844": "<code>α → Bool</code>",
+ "843":
  "<code>filter {α : Type} (test : α → Bool) (l : List α) : List α</code>",
- "843": "<code>α → a</code>",
- "842": "<code>α → α</code>",
- "841": "<code>doIt3Times {α : Type} (f : α → α) (x : α) : α</code>",
- "840": "<code>test_head?2 : head? [[1], [2]] = some [1]</code>",
+ "842": "<code>α → a</code>",
+ "841": "<code>α → α</code>",
+ "840": "<code>doIt3Times {α : Type} (f : α → α) (x : α) : α</code>",
  "84": "<code>RGB.red : RGB</code>",
- "839": "<code>test_head?1 : head? [1, 2] = some 1</code>",
- "838":
+ "839": "<code>test_head?2 : head? [[1], [2]] = some [1]</code>",
+ "838": "<code>test_head?1 : head? [1, 2] = some 1</code>",
+ "837":
  "<code>head?_cons {α : Type} {head : α} {tail : List α} : head? (head :: tail) = some head</code>",
- "837": "<code>head?_nil {α : Type} : head? [] = none</code>",
- "836": "<code>head? {α : Type} (l : List α) : Option α</code>",
- "835":
- "<code>nth?_cons_succ {α : Type} {x : α} {l' : List α} {n : Nat} : nth? (x :: l') (n + 1) = nth? l' n</code>",
+ "836": "<code>head?_nil {α : Type} : head? [] = none</code>",
+ "835": "<code>head? {α : Type} (l : List α) : Option α</code>",
  "834":
+ "<code>nth?_cons_succ {α : Type} {x : α} {l' : List α} {n : Nat} : nth? (x :: l') (n + 1) = nth? l' n</code>",
+ "833":
  "<code>nth?_cons_zero {α : Type} {x : α} {l' : List α} : nth? (x :: l') 0 = some x</code>",
- "833": "<code>nth?_nil {α : Type} {n : Nat} : nth? [] n = none</code>",
- "832": "<code>nth? {α : Type} (l : List α) (n : Nat) : Option α</code>",
- "831":
+ "832": "<code>nth?_nil {α : Type} {n : Nat} : nth? [] n = none</code>",
+ "831": "<code>nth? {α : Type} (l : List α) (n : Nat) : Option α</code>",
+ "830":
  "<code>OptionPlayground.Option.some {α : Type} (x : α) : Option α</code>",
- "830": "<code>OptionPlayground.Option.none {α : Type} : Option α</code>",
  "83": "<code>RGB : Type</code>",
- "829": "<code>OptionPlayground.Option (α : Type) : Type</code>",
- "828":
- "<code>Option.some.{u} {α : Type u} (val : α) : Option α</code><span class=\"sep\"></span><code class=\"docstring\">Some value of type `α`. </code>",
+ "829": "<code>OptionPlayground.Option.none {α : Type} : Option α</code>",
+ "828": "<code>OptionPlayground.Option (α : Type) : Type</code>",
  "827":
- "<code>Option.{u} (α : Type u) : Type u</code><span class=\"sep\"></span><code class=\"docstring\">Optional values, which are either `some` around a value from the underlying type or `none`.\n\n`Option` can represent nullable types or computations that might fail. In the codomain of a function\ntype, it can also represent partiality.\n</code>",
+ "<code>Option.some.{u} {α : Type u} (val : α) : Option α</code><span class=\"sep\"></span><code class=\"docstring\">Some value of type `α`. </code>",
  "826":
- "<code>unzip_test_snd' : (unzip [(1, false), (2, true)]).snd = [false, true]</code>",
+ "<code>Option.{u} (α : Type u) : Type u</code><span class=\"sep\"></span><code class=\"docstring\">Optional values, which are either `some` around a value from the underlying type or `none`.\n\n`Option` can represent nullable types or computations that might fail. In the codomain of a function\ntype, it can also represent partiality.\n</code>",
  "825":
- "<code>unzip_test_fst' : (unzip [(1, false), (2, true)]).fst = [1, 2]</code>",
+ "<code>unzip_test_snd' : (unzip [(1, false), (2, true)]).snd = [false, true]</code>",
  "824":
- "<code>unzip_test_snd : (unzip [(1, false), (2, true)]).snd = [false, true]</code>",
+ "<code>unzip_test_fst' : (unzip [(1, false), (2, true)]).fst = [1, 2]</code>",
  "823":
- "<code>unzip_test_fst : (unzip [(1, false), (2, true)]).fst = [1, 2]</code>",
+ "<code>unzip_test_snd : (unzip [(1, false), (2, true)]).snd = [false, true]</code>",
  "822":
- "<code>unzip_test1 : unzip [(1, false), (2, true)] = ([1, 2], [false, true])</code>",
+ "<code>unzip_test_fst : (unzip [(1, false), (2, true)]).fst = [1, 2]</code>",
  "821":
- "<code>unzip_cons_snd {α β : Type} {x : α} {y : β} {l : List (α × β)} : (unzip ((x, y) :: l)).snd = y :: (unzip l).snd</code>",
+ "<code>unzip_test1 : unzip [(1, false), (2, true)] = ([1, 2], [false, true])</code>",
  "820":
- "<code>unzip_cons_fst {α β : Type} {x : α} {y : β} {l : List (α × β)} : (unzip ((x, y) :: l)).fst = x :: (unzip l).fst</code>",
+ "<code>unzip_cons_snd {α β : Type} {x : α} {y : β} {l : List (α × β)} : (unzip ((x, y) :: l)).snd = y :: (unzip l).snd</code>",
  "82":
  "<code>Bool.and (x y : Bool) : Bool</code><span class=\"sep\"></span><code class=\"docstring\">Boolean “and”, also known as conjunction. `and x y` can be written `x &amp;&amp; y`.\n\nThe corresponding propositional connective is `And : Prop → Prop → Prop`, written with the `∧`\noperator.\n\nThe Boolean `and` is a `@[macro_inline]` function in order to give it short-circuiting evaluation:\nif `x` is `false` then `y` is not evaluated at runtime.\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `&amp;&amp;` in identifiers is `and`.\n\n * The recommended spelling of `||` in identifiers is `or`.</code>",
  "819":
+ "<code>unzip_cons_fst {α β : Type} {x : α} {y : β} {l : List (α × β)} : (unzip ((x, y) :: l)).fst = x :: (unzip l).fst</code>",
+ "818":
  "<code>unzip_cons {α β : Type} {x : α} {y : β} {l : List (α × β)} :\n  unzip ((x, y) :: l) = (x :: (unzip l).fst, y :: (unzip l).snd)</code>",
- "818": "<code>unzip_nil' {α β : Type} : unzip [] = ([], [])</code>",
- "817": "<code>unzip_nil {α β : Type} : unzip [] = ([], [])</code>",
- "816":
+ "817": "<code>unzip_nil' {α β : Type} : unzip [] = ([], [])</code>",
+ "816": "<code>unzip_nil {α β : Type} : unzip [] = ([], [])</code>",
+ "815":
  "<code class=\"docstring\">`let` is used to declare a local definition. Example:\n```\nlet x := 1\nlet y := x + 1\nx + y\n```\nSince functions are first class citizens in Lean, you can use `let` to declare\nlocal functions too.\n```\nlet double := fun x =&gt; 2*x\ndouble (double 3)\n```\nFor recursive definitions, you should use `let rec`.\nYou can also perform pattern matching using `let`. For example,\nassume `p` has type `Nat × Nat`, then you can write\n```\nlet (x, y) := p\nx + y\n```\n\nThe *anaphoric let* `let := v` defines a variable called `this`.\n</code>",
- "815": "<code>List (α × β)</code>",
- "814": "<code>unzip {α β : Type} (l : List (α × β)) : List α × List β</code>",
- "813":
- "<code>zip_cons_cons {α β : Type} {x : α} {y : β} {l₁ : List α} {l₂ : List β} : zip (x :: l₁) (y :: l₂) = (x, y) :: zip l₁ l₂</code>",
+ "814": "<code>List (α × β)</code>",
+ "813": "<code>unzip {α β : Type} (l : List (α × β)) : List α × List β</code>",
  "812":
+ "<code>zip_cons_cons {α β : Type} {x : α} {y : β} {l₁ : List α} {l₂ : List β} : zip (x :: l₁) (y :: l₂) = (x, y) :: zip l₁ l₂</code>",
+ "811":
  "<code>zip_nil_right {α β : Type} (l₂ : List β) : zip [] l₂ = []</code>",
- "811": "<code>zip_nil_left {α β : Type} (l₁ : List α) : zip l₁ [] = []</code>",
- "810": "<code>List β</code>",
+ "810": "<code>zip_nil_left {α β : Type} (l₁ : List α) : zip l₁ [] = []</code>",
  "81": "<code>Bool</code>",
- "809":
- "<code>zip {α β : Type} (l₁ : List α) (l₂ : List β) : List (α × β)</code>",
+ "809": "<code>List β</code>",
  "808":
- "<code>Prod.snd.{u, v} {α : Type u} {β : Type v} (self : α × β) : β</code><span class=\"sep\"></span><code class=\"docstring\">The second element of a pair. </code>",
+ "<code>zip {α β : Type} (l₁ : List α) (l₂ : List β) : List (α × β)</code>",
  "807":
- "<code>Prod.fst.{u, v} {α : Type u} {β : Type v} (self : α × β) : α</code><span class=\"sep\"></span><code class=\"docstring\">The first element of a pair. </code>",
+ "<code>Prod.snd.{u, v} {α : Type u} {β : Type v} (self : α × β) : β</code><span class=\"sep\"></span><code class=\"docstring\">The second element of a pair. </code>",
  "806":
- "<code>Prod.mk.{u, v} {α : Type u} {β : Type v} (fst : α) (snd : β) : α × β</code><span class=\"sep\"></span><code class=\"docstring\">Constructs a pair. This is usually written `(x, y)` instead of `Prod.mk x y`.\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `(a, b)` in identifiers is `mk`.</code>",
+ "<code>Prod.fst.{u, v} {α : Type u} {β : Type v} (self : α × β) : α</code><span class=\"sep\"></span><code class=\"docstring\">The first element of a pair. </code>",
  "805":
+ "<code>Prod.mk.{u, v} {α : Type u} {β : Type v} (fst : α) (snd : β) : α × β</code><span class=\"sep\"></span><code class=\"docstring\">Constructs a pair. This is usually written `(x, y)` instead of `Prod.mk x y`.\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `(a, b)` in identifiers is `mk`.</code>",
+ "804":
  "<code>Prod.{u, v} (α : Type u) (β : Type v) : Type (max u v)</code><span class=\"sep\"></span><code class=\"docstring\">The product type, usually written `α × β`. Product types are also called pair or tuple types.\nElements of this type are pairs in which the first element is an `α` and the second element is a\n`β`.\n\nProducts nest to the right, so `(x, y, z) : α × β × γ` is equivalent to `(x, (y, z)) : α × (β × γ)`.\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `×` in identifiers is `Prod`.</code>",
- "804": "<code>MyProd.snd {α β : Type} (self : MyProd α β) : β</code>",
- "803": "<code>MyProd.fst {α β : Type} (self : MyProd α β) : α</code>",
- "802": "<code>MyProd (α β : Type) : Type</code>",
- "801": "<code>tail✝.rev.rev = tail✝</code>",
- "800": "<code>reverse_reverse {α : Type} (l : List α) : l.rev.rev = l</code>",
+ "803": "<code>MyProd.snd {α β : Type} (self : MyProd α β) : β</code>",
+ "802": "<code>MyProd.fst {α β : Type} (self : MyProd α β) : α</code>",
+ "801": "<code>MyProd (α β : Type) : Type</code>",
+ "800": "<code>tail✝.rev.rev = tail✝</code>",
  "80":
  "<code>Bool.false : Bool</code><span class=\"sep\"></span><code class=\"docstring\">The Boolean value `false`, not to be confused with the proposition `False`. </code>",
  "8":
  "<code class=\"docstring\">The `injection` tactic is based on the fact that constructors of inductive data\ntypes are injections.\nThat means that if `c` is a constructor of an inductive datatype, and if `(c t₁)`\nand `(c t₂)` are two terms that are equal then  `t₁` and `t₂` are equal too.\nIf `q` is a proof of a statement of conclusion `t₁ = t₂`, then injection applies\ninjectivity to derive the equality of all arguments of `t₁` and `t₂` placed in\nthe same positions. For example, from `(a::b) = (c::d)` we derive `a=c` and `b=d`.\nTo use this tactic `t₁` and `t₂` should be constructor applications of the same constructor.\nGiven `h : a::b = c::d`, the tactic `injection h` adds two new hypothesis with types\n`a = c` and `b = d` to the main goal.\nThe tactic `injection h with h₁ h₂` uses the names `h₁` and `h₂` to name the new hypotheses.\n</code>",
- "799": "<code>(tail✝ ++ l₂).rev = l₂.rev ++ tail✝.rev</code>",
- "798":
- "<code>reverse_append {α : Type} {l₁ l₂ : List α} : (l₁ ++ l₂).rev = l₂.rev ++ l₁.rev</code>",
+ "799": "<code>reverse_reverse {α : Type} (l : List α) : l.rev.rev = l</code>",
+ "798": "<code>(tail✝ ++ l₂).rev = l₂.rev ++ tail✝.rev</code>",
  "797":
+ "<code>reverse_append {α : Type} {l₁ l₂ : List α} : (l₁ ++ l₂).rev = l₂.rev ++ l₁.rev</code>",
+ "796":
  "<code>List.length_cons.{u} {α : Type u} {a : α} {as : List α} : (a :: as).length = as.length + 1</code>",
- "796": "<code>(tail✝ ++ l₂).length = tail✝.length + l₂.length</code>",
- "795": "<code>List.length_nil.{u} {α : Type u} : [].length = 0</code>",
- "794":
- "<code>List.length.{u_1} {α : Type u_1} : List α → Nat</code><span class=\"sep\"></span><code class=\"docstring\">The length of a list.\n\nThis function is overridden in the compiler to `lengthTR`, which uses constant stack space.\n\nExamples:\n* `([] : List String).length = 0`\n* `[\"green\", \"brown\"].length = 2`\n</code>",
+ "795": "<code>(tail✝ ++ l₂).length = tail✝.length + l₂.length</code>",
+ "794": "<code>List.length_nil.{u} {α : Type u} : [].length = 0</code>",
  "793":
+ "<code>List.length.{u_1} {α : Type u_1} : List α → Nat</code><span class=\"sep\"></span><code class=\"docstring\">The length of a list.\n\nThis function is overridden in the compiler to `lengthTR`, which uses constant stack space.\n\nExamples:\n* `([] : List String).length = 0`\n* `[\"green\", \"brown\"].length = 2`\n</code>",
+ "792":
  "<code>append_length {α : Type} {l₁ l₂ : List α} : (l₁ ++ l₂).length = l₁.length + l₂.length</code>",
- "792": "<code>tail✝ ++ l₂ ++ l₃ = tail✝ ++ (l₂ ++ l₃)</code>",
- "791":
+ "791": "<code>tail✝ ++ l₂ ++ l₃ = tail✝ ++ (l₂ ++ l₃)</code>",
+ "790":
  "<code>append_assoc {α : Type} {l₁ l₂ l₃ : List α} : l₁ ++ l₂ ++ l₃ = l₁ ++ (l₂ ++ l₃)</code>",
- "790": "<code>tail✝ ++ [] = tail✝</code>",
  "79":
  "<code>Bool.not (x : Bool) : Bool</code><span class=\"sep\"></span><code class=\"docstring\">Boolean negation, also known as Boolean complement. `not x` can be written `!x`.\n\nThis is a function that maps the value `true` to `false` and the value `false` to `true`. The\npropositional connective is `Not : Prop → Prop`.\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `!` in identifiers is `not`.</code>",
- "789": "<code>append_nil {α : Type} {l : List α} : l ++ [] = l</code>",
- "788":
+ "789": "<code>tail✝ ++ [] = tail✝</code>",
+ "788": "<code>append_nil {α : Type} {l : List α} : l ++ [] = l</code>",
+ "787":
  "<code>List.cons_append.{u} {α : Type u} {a : α} {as bs : List α} : a :: as ++ bs = a :: (as ++ bs)</code>",
- "787": "<code>Type u</code>",
- "786":
- "<code>List.nil_append.{u} {α : Type u} (as : List α) : [] ++ as = as</code>",
+ "786": "<code>Type u</code>",
  "785":
+ "<code>List.nil_append.{u} {α : Type u} (as : List α) : [] ++ as = as</code>",
+ "784":
  "<code>rev_cons {α : Type} {x : α} {l : List α} : (x :: l).rev = l.rev ++ [x]</code>",
- "784": "<code>rev_nil {α : Type} : [].rev = []</code>",
- "783": "<code>List α</code>",
- "782": "<code>List.rev {α : Type} (l : List α) : List α</code>",
- "781": "<code>Grumble.e {α : Type} (x : α) : Grumble α</code>",
- "780": "<code>Grumble.d {α : Type} (m : Mumble) : Grumble α</code>",
+ "783": "<code>rev_nil {α : Type} : [].rev = []</code>",
+ "782": "<code>List α</code>",
+ "781": "<code>List.rev {α : Type} (l : List α) : List α</code>",
+ "780": "<code>Grumble.e {α : Type} (x : α) : Grumble α</code>",
  "78":
  "<code>Bool.true : Bool</code><span class=\"sep\"></span><code class=\"docstring\">The Boolean value `true`, not to be confused with the proposition `True`. </code>",
- "779": "<code>Grumble (α : Type) : Type</code>",
- "778": "<code>Mumble.c : Mumble</code>",
- "777": "<code>Mumble</code>",
- "776": "<code>Mumble.b (x : Mumble) (y : Nat) : Mumble</code>",
- "775": "<code>Mumble.a : Mumble</code>",
- "774": "<code>Mumble : Type</code>",
- "773": "<code>myNil' : List Nat</code>",
- "772": "<code>Type u_1</code>",
- "771": "<code>replicate'' {α : Type} (x : α) (count : Nat) : List α</code>",
- "770": "<code>replicate' (α : Type) (x : α) (count : Nat) : List α</code>",
+ "779": "<code>Grumble.d {α : Type} (m : Mumble) : Grumble α</code>",
+ "778": "<code>Grumble (α : Type) : Type</code>",
+ "777": "<code>Mumble.c : Mumble</code>",
+ "776": "<code>Mumble</code>",
+ "775": "<code>Mumble.b (x : Mumble) (y : Nat) : Mumble</code>",
+ "774": "<code>Mumble.a : Mumble</code>",
+ "773": "<code>Mumble : Type</code>",
+ "772": "<code>myNil' : List Nat</code>",
+ "771": "<code>Type u_1</code>",
+ "770": "<code>replicate'' {α : Type} (x : α) (count : Nat) : List α</code>",
  "77":
  "<code class=\"docstring\">`end` closes a `section` or `namespace` scope. If the scope is named `&lt;id&gt;`, it has to be closed\nwith `end &lt;id&gt;`. The `end` command is optional at the end of a file.\n</code>",
- "769":
- "<code>List.cons.{u} {α : Type u} (head : α) (tail : List α) : List α</code><span class=\"sep\"></span><code class=\"docstring\">The list whose first element is `head`, where `tail` is the rest of the list.\nUsually written `head :: tail`.\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `::` in identifiers is `cons`.\n\n * The recommended spelling of `[a]` in identifiers is `singleton`.</code>",
+ "769": "<code>replicate' (α : Type) (x : α) (count : Nat) : List α</code>",
  "768":
- "<code>List.nil.{u} {α : Type u} : List α</code><span class=\"sep\"></span><code class=\"docstring\">The empty list, usually written `[]`. \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `[]` in identifiers is `nil`.</code>",
+ "<code>List.cons.{u} {α : Type u} (head : α) (tail : List α) : List α</code><span class=\"sep\"></span><code class=\"docstring\">The list whose first element is `head`, where `tail` is the rest of the list.\nUsually written `head :: tail`.\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `::` in identifiers is `cons`.\n\n * The recommended spelling of `[a]` in identifiers is `singleton`.</code>",
  "767":
+ "<code>List.nil.{u} {α : Type u} : List α</code><span class=\"sep\"></span><code class=\"docstring\">The empty list, usually written `[]`. \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `[]` in identifiers is `nil`.</code>",
+ "766":
  "<code>List.{u} (α : Type u) : Type u</code><span class=\"sep\"></span><code class=\"docstring\">Linked lists: ordered lists, in which each element has a reference to the next element.\n\nMost operations on linked lists take time proportional to the length of the list, because each\nelement must be traversed to find the next element.\n\n`List α` is isomorphic to `Array α`, but they are useful for different things:\n* `List α` is easier for reasoning, and `Array α` is modeled as a wrapper around `List α`.\n* `List α` works well as a persistent data structure, when many copies of the tail are shared. When\n  the value is not shared, `Array α` will have better performance because it can do destructive\n  updates.\n</code>",
- "766": "<code>β</code>",
- "765":
- "<code>replicate_succ (α : Type) (a : α) (count : Nat) : replicate α a (count + 1) = MyList.cons a (replicate α a count)</code>",
+ "765": "<code>β</code>",
  "764":
+ "<code>replicate_succ (α : Type) (a : α) (count : Nat) : replicate α a (count + 1) = MyList.cons a (replicate α a count)</code>",
+ "763":
  "<code>replicate_zero (α : Type) (a : α) : replicate α a 0 = MyList.nil</code>",
- "763": "<code>replicate (α : Type) (x : α) (count : Nat) : MyList α</code>",
- "762": "<code>MyList α</code>",
- "761": "<code>MyList.cons {α : Type} (x : α) (l : MyList α) : MyList α</code>",
- "760": "<code>MyList.nil {α : Type} : MyList α</code>",
+ "762": "<code>replicate (α : Type) (x : α) (count : Nat) : MyList α</code>",
+ "761": "<code>MyList α</code>",
+ "760": "<code>MyList.cons {α : Type} (x : α) (l : MyList α) : MyList α</code>",
  "76": "<code>MyBool.really_bad : true = false</code>",
- "759": "<code>Type</code>",
- "758": "<code>MyList (α : Type) : Type</code>",
- "757": "<code>BoolList</code>",
- "756": "<code>BoolList.cons (b : Bool) (l : BoolList) : BoolList</code>",
- "755": "<code>BoolList.nil : BoolList</code>",
- "754": "<code>BoolList : Type</code>",
- "753":
- "<code>Lists.PartialMap.update_neq (d : PartialMap) (x y : MyId) (o : Nat) : x.beq y = false → find x (d.update y o) = find x d</code>",
+ "759": "<code>MyList.nil {α : Type} : MyList α</code>",
+ "758": "<code>Type</code>",
+ "757": "<code>MyList (α : Type) : Type</code>",
+ "756": "<code>BoolList</code>",
+ "755": "<code>BoolList.cons (b : Bool) (l : BoolList) : BoolList</code>",
+ "754": "<code>BoolList.nil : BoolList</code>",
+ "753": "<code>BoolList : Type</code>",
  "752":
+ "<code>Lists.PartialMap.update_neq (d : PartialMap) (x y : MyId) (o : Nat) : x.beq y = false → find x (d.update y o) = find x d</code>",
+ "751":
  "<code>Lists.PartialMap.update_eq (d : PartialMap) (x : MyId) (n : Nat) : find x (d.update x n) = NatOption.some n</code>",
- "751": "<code>x.beq y = false</code>",
- "750":
- "<code>Lists.PartialMap.find (x : MyId) (d : PartialMap) : NatOption</code>",
+ "750": "<code>x.beq y = false</code>",
  "75": "<code>MyBool.false_or (b : MyBool) : (false || b) = b</code>",
  "749":
- "<code>Option.none.{u} {α : Type u} : Option α</code><span class=\"sep\"></span><code class=\"docstring\">No value. </code>",
+ "<code>Lists.PartialMap.find (x : MyId) (d : PartialMap) : NatOption</code>",
  "748":
+ "<code>Option.none.{u} {α : Type u} : Option α</code><span class=\"sep\"></span><code class=\"docstring\">No value. </code>",
+ "747":
  "<code>Lists.PartialMap.update (d : PartialMap) (x : MyId) (value : Nat) : PartialMap</code>",
- "747": "<code>PartialMap</code>",
- "746":
+ "746": "<code>PartialMap</code>",
+ "745":
  "<code>Lists.PartialMap.record (i : MyId) (n : Nat) (m : PartialMap) : PartialMap</code>",
- "745": "<code>Lists.PartialMap.empty : PartialMap</code>",
- "744": "<code>Lists.PartialMap : Type</code>",
- "743": "<code>Lists.MyId.beq_refl (x : MyId) : x.beq x = true</code>",
- "742": "<code>MyId</code>",
- "741": "<code>Lists.MyId.beq (x₁ x₂ : MyId) : Bool</code>",
- "740": "<code>Lists.MyId.val (self : MyId) : Nat</code>",
+ "744": "<code>Lists.PartialMap.empty : PartialMap</code>",
+ "743": "<code>Lists.PartialMap : Type</code>",
+ "742": "<code>Lists.MyId.beq_refl (x : MyId) : x.beq x = true</code>",
+ "741": "<code>MyId</code>",
+ "740": "<code>Lists.MyId.beq (x₁ x₂ : MyId) : Bool</code>",
  "74": "<code>MyBool.true_and' (b : MyBool) : (true &amp;&amp; b) = b</code>",
- "739": "<code>Lists.MyId : Type</code>",
- "738":
- "<code>Lists.NatList.NatOption.elim_some (d₁ d₂ : Nat) : NatOption.elim d₁ (NatOption.some d₂) = d₂</code>",
+ "739": "<code>Lists.MyId.val (self : MyId) : Nat</code>",
+ "738": "<code>Lists.MyId : Type</code>",
  "737":
- "<code>Lists.NatList.NatOption.elim_none (d : Nat) : NatOption.elim d NatOption.none = d</code>",
+ "<code>Lists.NatList.NatOption.elim_some (d₁ d₂ : Nat) : NatOption.elim d₁ (NatOption.some d₂) = d₂</code>",
  "736":
- "<code>Lists.NatList.option_elim_head? (l : NatList) (default : Nat) : head default l = NatOption.elim default l.head?</code>",
+ "<code>Lists.NatList.NatOption.elim_none (d : Nat) : NatOption.elim d NatOption.none = d</code>",
  "735":
+ "<code>Lists.NatList.option_elim_head? (l : NatList) (default : Nat) : head default l = NatOption.elim default l.head?</code>",
+ "734":
  "<code>Lists.NatList.head?_cons (h : Nat) (t : NatList) : (h :: t).head? = NatOption.some h</code>",
- "734": "<code>Lists.NatList.head?_nil : [].head? = NatOption.none</code>",
- "733":
+ "733": "<code>Lists.NatList.head?_nil : [].head? = NatOption.none</code>",
+ "732":
  "<code>Lists.NatList.test_head?2 : [5, 6].head? = NatOption.some 5</code>",
- "732": "<code>Lists.NatList.test_head?1 : [1].head? = NatOption.some 1</code>",
- "731": "<code>Lists.NatList.head? (l : NatList) : NatOption</code>",
- "730":
- "<code>Lists.NatList.NatOption.elim_some (d₁ d₂ : Nat) : elim d₁ (NatOption.some d₂) = d₂</code>",
+ "731": "<code>Lists.NatList.test_head?1 : [1].head? = NatOption.some 1</code>",
+ "730": "<code>Lists.NatList.head? (l : NatList) : NatOption</code>",
  "73":
  "<code>MyBool.true_and_wrong (b : MyBool) : (true &amp;&amp; b) = b</code>",
  "729":
+ "<code>Lists.NatList.NatOption.elim_some (d₁ d₂ : Nat) : elim d₁ (NatOption.some d₂) = d₂</code>",
+ "728":
  "<code>Lists.NatList.NatOption.elim_none (d : Nat) : elim d NatOption.none = d</code>",
- "728": "<code>NatOption</code>",
- "727":
+ "727": "<code>NatOption</code>",
+ "726":
  "<code>Lists.NatList.NatOption.elim (d : Nat) (o : NatOption) : Nat</code>",
- "726": "<code>Lists.NatList.nth? (l : NatList) (n : Nat) : NatOption</code>",
- "725": "<code>Lists.NatOption.none : Lists.NatOption</code>",
- "724": "<code>Lists.NatList.nthBad (l : Lists.NatList) (n : Nat) : Nat</code>",
- "723": "<code>Lists.NatOption.none : NatOption</code>",
- "722": "<code>Lists.NatOption.some (n : Nat) : NatOption</code>",
- "721": "<code>Lists.NatOption : Type</code>",
- "720": "<code>Lists.NatList.nthBad (l : NatList) (n : Nat) : Nat</code>",
+ "725": "<code>Lists.NatList.nth? (l : NatList) (n : Nat) : NatOption</code>",
+ "724": "<code>Lists.NatOption.none : Lists.NatOption</code>",
+ "723": "<code>Lists.NatList.nthBad (l : Lists.NatList) (n : Nat) : Nat</code>",
+ "722": "<code>Lists.NatOption.none : NatOption</code>",
+ "721": "<code>Lists.NatOption.some (n : Nat) : NatOption</code>",
+ "720": "<code>Lists.NatOption : Type</code>",
  "72":
  "<code>MyBool.true_and_explained (b : MyBool) : (true &amp;&amp; b) = b</code>",
- "719": "<code>l₁.reverse = l₂.reverse</code>",
- "718":
- "<code>Lists.NatList.reverse_injective (l₁ l₂ : NatList) (h : l₁.reverse = l₂.reverse) : l₁ = l₂</code>",
+ "719": "<code>Lists.NatList.nthBad (l : NatList) (n : Nat) : Nat</code>",
+ "718": "<code>l₁.reverse = l₂.reverse</code>",
  "717":
+ "<code>Lists.NatList.reverse_injective (l₁ l₂ : NatList) (h : l₁.reverse = l₂.reverse) : l₁ = l₂</code>",
+ "716":
  "<code>Lists.NatList.reverse (l : Lists.NatList) : Lists.NatList</code>",
- "716": "<code>f n₁ = f n₂</code>",
- "715": "<code>∀ (n : Nat), n = f (f n)</code>",
- "714": "<code>Nat → Nat</code>",
- "713":
- "<code>Lists.NatList.involutive_injective (f : Nat → Nat) (hInv : ∀ (n : Nat), n = f (f n)) (n₁ n₂ : Nat) :\n  f n₁ = f n₂ → n₁ = n₂</code>",
+ "715": "<code>f n₁ = f n₂</code>",
+ "714": "<code>∀ (n : Nat), n = f (f n)</code>",
+ "713": "<code>Nat → Nat</code>",
  "712":
+ "<code>Lists.NatList.involutive_injective (f : Nat → Nat) (hInv : ∀ (n : Nat), n = f (f n)) (n₁ n₂ : Nat) :\n  f n₁ = f n₂ → n₁ = n₂</code>",
+ "711":
  "<code>Lists.NatList.reverse_involutive (l : Lists.NatList) : l.reverse.reverse = l</code>",
- "711": "<code>(n == h) = true</code>",
- "710": "<code>(n == h) = false</code>",
+ "710": "<code>(n == h) = true</code>",
  "71":
  "<code class=\"docstring\">Introduces one or more hypotheses, optionally naming and/or pattern-matching them.\nFor each hypothesis to be introduced, the remaining main goal's target type must\nbe a `let` or function type.\n\n* `intro` by itself introduces one anonymous hypothesis, which can be accessed\n  by e.g. `assumption`. It is equivalent to `intro _`.\n* `intro x y` introduces two hypotheses and names them. Individual hypotheses\n  can be anonymized via `_`, given a type ascription, or matched against a pattern:\n  ```lean\n  -- ... ⊢ α × β → ...\n  intro (a, b)\n  -- ..., a : α, b : β ⊢ ...\n  ```\n* `intro rfl` is short for `intro h; subst h`, if `h` is an equality where the left-hand or right-hand side\n  is a variable.\n* Alternatively, `intro` can be combined with pattern matching much like `fun`:\n  ```lean\n  intro\n  | n + 1, 0 =&gt; tac\n  | ...\n  ```\n</code>",
- "709": "<code>count n (s1' ++ l₂) = count n s1' + count n l₂</code>",
- "708":
+ "709": "<code>(n == h) = false</code>",
+ "708": "<code>count n (s1' ++ l₂) = count n s1' + count n l₂</code>",
+ "707":
  "<code>Lists.NatList.count_append (l₁ l₂ : NatList) (n : Nat) : count n (l₁ ++ l₂) = count n l₁ + count n l₂</code>",
- "707": "<code>Lists.NatList.count (n : Nat) (l : Lists.NatList) : Nat</code>",
- "706": "<code>(count 0 (removeOne 0 s')).ble (count 0 s') = true</code>",
- "705":
+ "706": "<code>Lists.NatList.count (n : Nat) (l : Lists.NatList) : Nat</code>",
+ "705": "<code>(count 0 (removeOne 0 s')).ble (count 0 s') = true</code>",
+ "704":
  "<code>Lists.NatList.remove_does_not_increase_count (l : NatList) : (count 0 (removeOne 0 l)).ble (count 0 l) = true</code>",
- "704": "<code>n'.ble (n' + 1) = true</code>",
- "703":
- "<code>Lists.NatList.ble_self_succ (n : Nat) : n.ble (n + 1) = true</code>",
+ "703": "<code>n'.ble (n' + 1) = true</code>",
  "702":
- "<code>Nat.ble : Nat → Nat → Bool</code><span class=\"sep\"></span><code class=\"docstring\">The Boolean less-than-or-equal-to comparison on natural numbers.\n\nThis function is overridden in both the kernel and the compiler to efficiently evaluate using the\narbitrary-precision arithmetic library. The definition provided here is the logical model.\n\nExamples:\n * `Nat.ble 2 5 = true`\n * `Nat.ble 5 2 = false`\n * `Nat.ble 5 5 = true`\n</code>",
+ "<code>Lists.NatList.ble_self_succ (n : Nat) : n.ble (n + 1) = true</code>",
  "701":
+ "<code>Nat.ble : Nat → Nat → Bool</code><span class=\"sep\"></span><code class=\"docstring\">The Boolean less-than-or-equal-to comparison on natural numbers.\n\nThis function is overridden in both the kernel and the compiler to efficiently evaluate using the\narbitrary-precision arithmetic library. The definition provided here is the logical model.\n\nExamples:\n * `Nat.ble 2 5 = true`\n * `Nat.ble 5 2 = false`\n * `Nat.ble 5 5 = true`\n</code>",
+ "700":
  "<code>Lists.NatList.count_member_nonZero (l : NatList) : Nat.ble 1 (count 1 (1 :: l)) = true</code>",
- "700": "<code>l'.beq l' = true</code>",
  "70": "<code>MyBool.true_and (b : MyBool) : (true &amp;&amp; b) = b</code>",
  "7":
  "<code class=\"docstring\">`repeat tac` repeatedly applies `tac` so long as it succeeds.\nThe tactic `tac` may be a tactic sequence, and if `tac` fails at any point in its execution,\n`repeat` will revert any partial changes that `tac` made to the tactic state.\n\nThe tactic `tac` should eventually fail, otherwise `repeat tac` will run indefinitely.\n\nSee also:\n* `try tac` is like `repeat tac` but will apply `tac` at most once.\n* `repeat' tac` recursively applies `tac` to each goal.\n* `first | tac1 | tac2` implements the backtracking used by `repeat`\n</code>",
- "699": "<code>Lists.NatList.beq_refl (l : NatList) : l.beq l = true</code>",
- "698": "<code>(h₁ == h₂) = false</code>",
- "697":
+ "699": "<code>l'.beq l' = true</code>",
+ "698": "<code>Lists.NatList.beq_refl (l : NatList) : l.beq l = true</code>",
+ "697": "<code>(h₁ == h₂) = false</code>",
+ "696":
  "<code>Lists.NatList.beq_cons_diff (h₁ h₂ : Nat) (t₁ t₂ : NatList) (h : (h₁ == h₂) = false) : (h₁ :: t₁).beq (h₂ :: t₂) = false</code>",
- "696": "<code>(h₁ == h₂) = true</code>",
- "695":
+ "695": "<code>(h₁ == h₂) = true</code>",
+ "694":
  "<code>Lists.NatList.beq_cons_same (h₁ h₂ : Nat) (t₁ t₂ : NatList) (h : (h₁ == h₂) = true) :\n  (h₁ :: t₁).beq (h₂ :: t₂) = t₁.beq t₂</code>",
- "694": "<code>Lists.NatList.beq_nil : [].beq [] = true</code>",
- "693": "<code>Lists.NatList.beq (l₁ l₂ : NatList) : Bool</code>",
- "692": "<code>(l₁' ++ l₂).nonZeros = l₁'.nonZeros ++ l₂.nonZeros</code>",
- "691":
- "<code>Lists.NatList.nonZeros_append (l₁ l₂ : NatList) : (l₁ ++ l₂).nonZeros = l₁.nonZeros ++ l₂.nonZeros</code>",
+ "693": "<code>Lists.NatList.beq_nil : [].beq [] = true</code>",
+ "692": "<code>Lists.NatList.beq (l₁ l₂ : NatList) : Bool</code>",
+ "691": "<code>(l₁' ++ l₂).nonZeros = l₁'.nonZeros ++ l₂.nonZeros</code>",
  "690":
- "<code>Lists.NatList.nonZeros (l : Lists.NatList) : Lists.NatList</code>",
+ "<code>Lists.NatList.nonZeros_append (l₁ l₂ : NatList) : (l₁ ++ l₂).nonZeros = l₁.nonZeros ++ l₂.nonZeros</code>",
  "69": "<code>MyBool.and3_test4 : and3 true true false = false</code>",
  "689":
+ "<code>Lists.NatList.nonZeros (l : Lists.NatList) : Lists.NatList</code>",
+ "688":
  "<code>Lists.NatList.append_assoc4 (l₁ l₂ l₃ l4 : NatList) : l₁ ++ (l₂ ++ (l₃ ++ l4)) = l₁ ++ l₂ ++ l₃ ++ l4</code>",
- "688": "<code>l'.reverse.reverse = l'</code>",
- "687":
+ "687": "<code>l'.reverse.reverse = l'</code>",
+ "686":
  "<code>Lists.NatList.reverse_involutive (l : NatList) : l.reverse.reverse = l</code>",
- "686": "<code>(l₁' ++ l₂).reverse = l₂.reverse ++ l₁'.reverse</code>",
- "685":
+ "685": "<code>(l₁' ++ l₂).reverse = l₂.reverse ++ l₁'.reverse</code>",
+ "684":
  "<code>Lists.NatList.reverse_append (l₁ l₂ : NatList) : (l₁ ++ l₂).reverse = l₂.reverse ++ l₁.reverse</code>",
- "684": "<code>l' ++ [] = l'</code>",
- "683": "<code>Lists.NatList.append_nil (l : NatList) : l ++ [] = l</code>",
- "682": "<code>(l₁' ++ l₂).length = l₁'.length + l₂.length</code>",
- "681":
- "<code>Lists.NatList.length_append (l₁ l₂ : NatList) : (l₁ ++ l₂).length = l₁.length + l₂.length</code>",
+ "683": "<code>l' ++ [] = l'</code>",
+ "682": "<code>Lists.NatList.append_nil (l : NatList) : l ++ [] = l</code>",
+ "681": "<code>(l₁' ++ l₂).length = l₁'.length + l₂.length</code>",
  "680":
- "<code>Lists.NatList.length_reverse (l : NatList) : l.reverse.length = l.length</code>",
+ "<code>Lists.NatList.length_append (l₁ l₂ : NatList) : (l₁ ++ l₂).length = l₁.length + l₂.length</code>",
  "68": "<code>MyBool.and3_test3 : and3 true false true = false</code>",
- "679": "<code>(l' ++ [n]).length = l'.length + 1</code>",
- "678":
+ "679":
+ "<code>Lists.NatList.length_reverse (l : NatList) : l.reverse.length = l.length</code>",
+ "678": "<code>(l' ++ [n]).length = l'.length + 1</code>",
+ "677":
  "<code>Lists.NatList.append_length_succ (l : NatList) (n : Nat) : (l ++ [n]).length = l.length + 1</code>",
- "677": "<code>(l'.reverse ++ [n]).length = l'.reverse.length + 1</code>",
- "676":
+ "676": "<code>(l'.reverse ++ [n]).length = l'.reverse.length + 1</code>",
+ "675":
  "<code>Lists.NatList.length_append_succ (l : NatList) (n : Nat) : (l.reverse ++ [n]).length = l.reverse.length + 1</code>",
- "675": "<code>l'.reverse.length = l'.length</code>",
- "674":
+ "674": "<code>l'.reverse.length = l'.length</code>",
+ "673":
  "<code>Lists.NatList.reverse_cons (h : Nat) (t : NatList) : (h :: t).reverse = t.reverse ++ [h]</code>",
- "673": "<code>Lists.NatList.reverse_nil : [].reverse = []</code>",
- "672": "<code>Lists.NatList.reverse (l : NatList) : NatList</code>",
- "671":
- "<code>Lists.NatList.replicate_append (c n : Nat) : replicate n c ++ replicate n c = replicate n (c + c)</code>",
+ "672": "<code>Lists.NatList.reverse_nil : [].reverse = []</code>",
+ "671": "<code>Lists.NatList.reverse (l : NatList) : NatList</code>",
  "670":
- "<code>replicate n c1' ++ replicate n c₂ = replicate n (c1' + c₂)</code>",
+ "<code>Lists.NatList.replicate_append (c n : Nat) : replicate n c ++ replicate n c = replicate n (c + c)</code>",
  "67": "<code>MyBool.and3_test2 : and3 false true true = false</code>",
- "669": "<code>Nat.zero_add (n : Nat) : 0 + n = n</code>",
- "668":
+ "669":
+ "<code>replicate n c1' ++ replicate n c₂ = replicate n (c1' + c₂)</code>",
+ "668": "<code>Nat.zero_add (n : Nat) : 0 + n = n</code>",
+ "667":
  "<code>Lists.NatList.replicate_append_general (c₁ c₂ n : Nat) : replicate n c₁ ++ replicate n c₂ = replicate n (c₁ + c₂)</code>",
- "667": "<code>replicate n c' ++ replicate n c' = replicate n (c' + c')</code>",
- "666":
+ "666": "<code>replicate n c' ++ replicate n c' = replicate n (c' + c')</code>",
+ "665":
  "<code>Lists.NatList.replicate_append_fail (c n : Nat) : replicate n c ++ replicate n c = replicate n (c + c)</code>",
- "665": "<code>l₁' ++ l₂ ++ l₃ = l₁' ++ (l₂ ++ l₃)</code>",
- "664":
+ "664": "<code>l₁' ++ l₂ ++ l₃ = l₁' ++ (l₂ ++ l₃)</code>",
+ "663":
  "<code>Lists.NatList.append_assoc (l₁ l₂ l₃ : NatList) : l₁ ++ l₂ ++ l₃ = l₁ ++ (l₂ ++ l₃)</code>",
- "663": "<code>Lists.NatList.nil : Lists.NatList</code>",
- "662":
- "<code>Nat.pred : Nat → Nat</code><span class=\"sep\"></span><code class=\"docstring\">The predecessor of a natural number is one less than it. The predecessor of `0` is defined to be\n`0`.\n\nThis definition is overridden in the compiler with an efficient implementation. This definition is\nthe logical model.\n</code>",
+ "662": "<code>Lists.NatList.nil : Lists.NatList</code>",
  "661":
- "<code>Lists.NatList.tail_length_pred (l : NatList) : l.length.pred = l.tail.length</code>",
+ "<code>Nat.pred : Nat → Nat</code><span class=\"sep\"></span><code class=\"docstring\">The predecessor of a natural number is one less than it. The predecessor of `0` is defined to be\n`0`.\n\nThis definition is overridden in the compiler with an efficient implementation. This definition is\nthe logical model.\n</code>",
  "660":
- "<code>Lists.NatList.test_included2 : [1, 2, 2].included [2, 1, 4, 1] = false</code>",
+ "<code>Lists.NatList.tail_length_pred (l : NatList) : l.length.pred = l.tail.length</code>",
  "66": "<code>MyBool.and3_test1 : and3 true true true = true</code>",
  "659":
+ "<code>Lists.NatList.test_included2 : [1, 2, 2].included [2, 1, 4, 1] = false</code>",
+ "658":
  "<code>Lists.NatList.test_included1 : [1, 2].included [2, 1, 4, 1] = true</code>",
- "658": "<code>member n l₂ = false</code>",
- "657":
+ "657": "<code>member n l₂ = false</code>",
+ "656":
  "<code>Lists.NatList.included_cons_nonmember (n : Nat) (l₁ l₂ : NatList) (h : member n l₂ = false) :\n  (n :: l₁).included l₂ = false</code>",
- "656": "<code>member n l₂ = true</code>",
- "655":
- "<code>Lists.NatList.included_cons_member (n : Nat) (l₁ l₂ : NatList) (h : member n l₂ = true) :\n  (n :: l₁).included l₂ = l₁.included (removeOne n l₂)</code>",
+ "655": "<code>member n l₂ = true</code>",
  "654":
+ "<code>Lists.NatList.included_cons_member (n : Nat) (l₁ l₂ : NatList) (h : member n l₂ = true) :\n  (n :: l₁).included l₂ = l₁.included (removeOne n l₂)</code>",
+ "653":
  "<code>Lists.NatList.included_nil (l₂ : NatList) : [].included l₂ = true</code>",
- "653": "<code>Lists.NatList.included (l₁ l₂ : NatList) : Bool</code>",
- "652":
- "<code>Lists.NatList.test_removeAll2 : count 5 (removeAll 5 [2, 5, 5, 5, 1]) = 0</code>",
+ "652": "<code>Lists.NatList.included (l₁ l₂ : NatList) : Bool</code>",
  "651":
- "<code>Lists.NatList.test_removeAll1 : count 4 (removeAll 5 [4, 5, 4]) = 2</code>",
+ "<code>Lists.NatList.test_removeAll2 : count 5 (removeAll 5 [2, 5, 5, 5, 1]) = 0</code>",
  "650":
- "<code>Lists.NatList.removeAll_cons_diff (n₁ n₂ : Nat) (t : NatList) (h : (n₁ == n₂) = false) :\n  removeAll n₁ (n₂ :: t) = n₂ :: removeAll n₁ t</code>",
+ "<code>Lists.NatList.test_removeAll1 : count 4 (removeAll 5 [4, 5, 4]) = 2</code>",
  "65": "<code>MyBool.and3 (b1 b2 b3 : MyBool) : MyBool</code>",
  "649":
- "<code>Lists.NatList.removeAll_cons_same (n₁ n₂ : Nat) (t : NatList) (h : (n₁ == n₂) = true) :\n  removeAll n₁ (n₂ :: t) = removeAll n₁ t</code>",
+ "<code>Lists.NatList.removeAll_cons_diff (n₁ n₂ : Nat) (t : NatList) (h : (n₁ == n₂) = false) :\n  removeAll n₁ (n₂ :: t) = n₂ :: removeAll n₁ t</code>",
  "648":
- "<code>Lists.NatList.removeAll_nil (n : Nat) : removeAll n [] = []</code>",
+ "<code>Lists.NatList.removeAll_cons_same (n₁ n₂ : Nat) (t : NatList) (h : (n₁ == n₂) = true) :\n  removeAll n₁ (n₂ :: t) = removeAll n₁ t</code>",
  "647":
- "<code>Lists.NatList.removeAll (n : Nat) (l : NatList) : NatList</code>",
+ "<code>Lists.NatList.removeAll_nil (n : Nat) : removeAll n [] = []</code>",
  "646":
- "<code>Lists.NatList.test_removeOne2 : count 5 (removeOne 5 [1, 5, 5, 4]) = 1</code>",
+ "<code>Lists.NatList.removeAll (n : Nat) (l : NatList) : NatList</code>",
  "645":
- "<code>Lists.NatList.test_removeOne1 : count 4 (removeOne 5 [4, 5, 1, 4]) = 2</code>",
+ "<code>Lists.NatList.test_removeOne2 : count 5 (removeOne 5 [1, 5, 5, 4]) = 1</code>",
  "644":
- "<code>Lists.NatList.removeOne_cons_diff (n₁ n₂ : Nat) (t : NatList) (h : (n₁ == n₂) = false) :\n  removeOne n₁ (n₂ :: t) = n₂ :: removeOne n₁ t</code>",
+ "<code>Lists.NatList.test_removeOne1 : count 4 (removeOne 5 [4, 5, 1, 4]) = 2</code>",
  "643":
- "<code>Lists.NatList.removeOne_cons_same (n₁ n₂ : Nat) (t : NatList) (h : (n₁ == n₂) = true) : removeOne n₁ (n₂ :: t) = t</code>",
+ "<code>Lists.NatList.removeOne_cons_diff (n₁ n₂ : Nat) (t : NatList) (h : (n₁ == n₂) = false) :\n  removeOne n₁ (n₂ :: t) = n₂ :: removeOne n₁ t</code>",
  "642":
- "<code>Lists.NatList.removeOne_nil (n : Nat) : removeOne n [] = []</code>",
+ "<code>Lists.NatList.removeOne_cons_same (n₁ n₂ : Nat) (t : NatList) (h : (n₁ == n₂) = true) : removeOne n₁ (n₂ :: t) = t</code>",
  "641":
+ "<code>Lists.NatList.removeOne_nil (n : Nat) : removeOne n [] = []</code>",
+ "640":
  "<code>Lists.NatList.removeOne (n : Nat) (l : NatList) : NatList</code>",
- "640": "<code>Lists.NatList.test_member2 : member 2 [1, 4, 1] = false</code>",
  "64": "<code>MyBool.nand_test4 : nand true true = false</code>",
- "639": "<code>Lists.NatList.test_member1 : member 1 [1, 4, 1] = true</code>",
- "638":
- "<code>Lists.NatList.member_cons_diff (n₁ n₂ : Nat) (t : NatList) (h : (n₁ == n₂) = false) : member n₁ (n₂ :: t) = member n₁ t</code>",
+ "639": "<code>Lists.NatList.test_member2 : member 2 [1, 4, 1] = false</code>",
+ "638": "<code>Lists.NatList.test_member1 : member 1 [1, 4, 1] = true</code>",
  "637":
+ "<code>Lists.NatList.member_cons_diff (n₁ n₂ : Nat) (t : NatList) (h : (n₁ == n₂) = false) : member n₁ (n₂ :: t) = member n₁ t</code>",
+ "636":
  "<code>Lists.NatList.member_cons_same (n₁ n₂ : Nat) (t : NatList) (h : (n₁ == n₂) = true) : member n₁ (n₂ :: t) = true</code>",
- "636": "<code>Lists.NatList.member_nil (n : Nat) : member n [] = false</code>",
- "635": "<code>Lists.NatList.member (n : Nat) (l : NatList) : Bool</code>",
- "634": "<code>Lists.NatList.test_count2 : count 5 [1, 1, 4] = 0</code>",
- "633": "<code>Lists.NatList.test_count1 : count 1 [1, 1, 4] = 2</code>",
- "632":
+ "635": "<code>Lists.NatList.member_nil (n : Nat) : member n [] = false</code>",
+ "634": "<code>Lists.NatList.member (n : Nat) (l : NatList) : Bool</code>",
+ "633": "<code>Lists.NatList.test_count2 : count 5 [1, 1, 4] = 0</code>",
+ "632": "<code>Lists.NatList.test_count1 : count 1 [1, 1, 4] = 2</code>",
+ "631":
  "<code>cond_false.{u_1} {α : Sort u_1} (a b : α) : (bif false then a else b) = b</code>",
- "631": "<code>(n₁ == n₂) = false</code>",
- "630":
- "<code>Lists.NatList.count_cons_diff (n₁ n₂ : Nat) (t : NatList) (h : (n₁ == n₂) = false) : count n₁ (n₂ :: t) = count n₁ t</code>",
+ "630": "<code>(n₁ == n₂) = false</code>",
  "63": "<code>MyBool.nand_test3 : nand false true = true</code>",
- "629": "<code>Sort u</code>",
+ "629":
+ "<code>Lists.NatList.count_cons_diff (n₁ n₂ : Nat) (t : NatList) (h : (n₁ == n₂) = false) : count n₁ (n₂ :: t) = count n₁ t</code>",
  "628":
  "<code>cond_true.{u_1} {α : Sort u_1} (a b : α) : (bif true then a else b) = a</code>",
  "627": "<code>(n₁ == n₂) = true</code>",
@@ -751,7 +751,7 @@
  "51": "<code>MyBool.and (b1 b2 : MyBool) : MyBool</code>",
  "509": "<code>Nat.even (n : Nat) : Bool</code>",
  "508":
- "<code>Nat.zero : Nat</code><span class=\"sep\"></span><code class=\"docstring\">Zero, the smallest natural number.\n\nUsing `Nat.zero` explicitly should usually be avoided in favor of the literal `0`, which is the\n[simp normal form](https://lean-lang.org/doc/reference/4.34.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
+ "<code>Nat.zero : Nat</code><span class=\"sep\"></span><code class=\"docstring\">Zero, the smallest natural number.\n\nUsing `Nat.zero` explicitly should usually be avoided in favor of the literal `0`, which is the\n[simp normal form](https://lean-lang.org/doc/reference/4.35.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
  "507": "<code>n * n + m * m + k * k = 0</code>",
  "506": "<code>n * n + m * m + square k = 0</code>",
  "505": "<code>n * n + square m + square k = 0</code>",
@@ -816,7 +816,7 @@
  "468":
  "<code>Nat.max_add_left_self {a b : Nat} : max a (b + a) = b + a</code>",
  "467":
- "<code>Nat.succ (n : Nat) : Nat</code><span class=\"sep\"></span><code class=\"docstring\">The successor of a natural number `n`.\n\nUsing `Nat.succ n` should usually be avoided in favor of `n + 1`, which is the [simp normal\nform](https://lean-lang.org/doc/reference/4.34.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
+ "<code>Nat.succ (n : Nat) : Nat</code><span class=\"sep\"></span><code class=\"docstring\">The successor of a natural number `n`.\n\nUsing `Nat.succ n` should usually be avoided in favor of `n + 1`, which is the [simp normal\nform](https://lean-lang.org/doc/reference/4.35.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
  "466":
  "<code>Nat.succ_add_sub_one (n m : Nat) : m.succ + n - 1 = m + n</code>",
  "465":
@@ -855,7 +855,7 @@
  "449":
  "<code>Nat.ext_div_mod_iff (n a b : Nat) : a = b ↔ a / n = b / n ∧ a % n = b % n</code>",
  "448":
- "<code>propext {a b : Prop} : (a ↔ b) → a = b</code><span class=\"sep\"></span><code class=\"docstring\">The [axiom](https://lean-lang.org/doc/reference/4.34.0/find/?domain=Verso.Genre.Manual.section&amp;name=axioms) of **propositional extensionality**. It asserts that if\npropositions `a` and `b` are logically equivalent (that is, if `a` can be proved from `b` and vice\nversa), then `a` and `b` are *equal*, meaning `a` can be replaced with `b` in all contexts.\n\nThe standard logical connectives provably respect propositional extensionality. However, an axiom is\nneeded for higher order expressions like `P a` where `P : Prop → Prop` is unknown, as well as for\nequality. Propositional extensionality is intuitionistically valid.\n</code>",
+ "<code>propext {a b : Prop} : (a ↔ b) → a = b</code><span class=\"sep\"></span><code class=\"docstring\">The [axiom](https://lean-lang.org/doc/reference/4.35.0/find/?domain=Verso.Genre.Manual.section&amp;name=axioms) of **propositional extensionality**. It asserts that if\npropositions `a` and `b` are logically equivalent (that is, if `a` can be proved from `b` and vice\nversa), then `a` and `b` are *equal*, meaning `a` can be replaced with `b` in all contexts.\n\nThe standard logical connectives provably respect propositional extensionality. However, an axiom is\nneeded for higher order expressions like `P a` where `P : Prop → Prop` is unknown, as well as for\nequality. Propositional extensionality is intuitionistically valid.\n</code>",
  "447":
  "<code>Nat.testBit (m n : Nat) : Bool</code><span class=\"sep\"></span><code class=\"docstring\">Returns `true` if the `(n+1)`th least significant bit is `1`, or `false` if it is `0`.\n</code>",
  "446":
@@ -1108,68 +1108,74 @@
  "<code>NatPlayground.Airport.checkIn_checkedIn (bagContent : BagContent) (screeningStatus : ScreeningStatus) :\n  checkIn (Traveler.checkedIn bagContent screeningStatus) = Traveler.checkedIn bagContent screeningStatus</code>",
  "307":
  "<code>NatPlayground.Airport.checkIn_ticketed (bagContent : BagContent) :\n  checkIn (Traveler.ticketed bagContent) = Traveler.checkedIn bagContent ScreeningStatus.notScreened</code>",
- "3065":
+ "3068":
  "<code>Classical.propDecidable (a : Prop) : Decidable a</code><span class=\"sep\"></span><code class=\"docstring\">All propositions are `Decidable`. </code>",
- "3064": "<code>Reflection.eq {α : Type} (x y : α) : Bool</code>",
- "3063": "<code>Reflection.odd (n : Nat) : Bool</code>",
- "3062":
+ "3067": "<code>Reflection.eq {α : Type} (x y : α) : Bool</code>",
+ "3066":
+ "<code>Reflection.even_reflects_Even (n : Nat) : (even n).Reflects (Even n)</code>",
+ "3065": "<code>Reflection.odd (n : Nat) : Bool</code>",
+ "3064":
  "<code><span class=\"literal string\">\"is odd\"</span> : String</code>",
- "3061":
+ "3063":
  "<code><span class=\"literal string\">\"is even\"</span> : String</code>",
+ "3062":
+ "<code>decidable_of_decidable_of_iff {p q : Prop} [dp : Decidable p] (h : p ↔ q) : Decidable q</code><span class=\"sep\"></span><code class=\"docstring\">Transfer a decidability proof across an equivalence of propositions. </code>",
+ "3061":
+ "<code>Reflection.even_iff_Even {n : Nat} : Reflection.even n = true ↔ Reflection.Even n</code>",
  "3060":
- "<code>decidable_of_decidable_of_iff {p q : Prop} [Decidable p] (h : p ↔ q) : Decidable q</code><span class=\"sep\"></span><code class=\"docstring\">Transfer a decidability proof across an equivalence of propositions. </code>",
+ "<code>Even n → even n = true</code><span class=\"sep\"></span><code class=\"docstring\">Modus ponens for if and only if, reversed. If `a ↔ b` and `b`, then `a`. </code>",
  "306":
  "<code>NatPlayground.Airport.checkIn_noTicket (bagContent : BagContent) :\n  checkIn (Traveler.noTicket bagContent) = Traveler.noTicket bagContent</code>",
- "3059":
- "<code>Reflection.even_iff_Even {n : Nat} : Reflection.even n = true ↔ Reflection.Even n</code>",
- "3058":
- "<code>Even n → even n = true</code><span class=\"sep\"></span><code class=\"docstring\">Modus ponens for if and only if, reversed. If `a ↔ b` and `b`, then `a`. </code>",
- "3057": "<code>even (double k) = true</code>",
- "3056": "<code>n = double k</code>",
- "3055":
+ "3059": "<code>even (double k) = true</code>",
+ "3058": "<code>n = double k</code>",
+ "3057":
  "<code>even n = true → Even n</code><span class=\"sep\"></span><code class=\"docstring\">Modus ponens for if and only if. If `a ↔ b` and `a`, then `b`. </code>",
- "3054":
+ "3056":
  "<code>Reflection.even_iff_Even {n : Nat} : even n = true ↔ Even n</code>",
- "3053":
+ "3055":
  "<code>even (bif false then double k else double k + 1) = false</code>",
- "3052": "<code>n = bif false then double k else double k + 1</code>",
- "3051": "<code>even n = false</code>",
- "3050": "<code>Bool.not_eq_true (b : Bool) : (¬b = true) = (b = false)</code>",
+ "3054": "<code>n = bif false then double k else double k + 1</code>",
+ "3053": "<code>even n = false</code>",
+ "3052": "<code>Bool.not_eq_true (b : Bool) : (¬b = true) = (b = false)</code>",
+ "3051": "<code>even (bif true then double k else double k + 1) = true</code>",
+ "3050": "<code>n = bif true then double k else double k + 1</code>",
  "305":
  "<code>NatPlayground.Airport.checkIn_test3 :\n  checkIn (Traveler.checkedIn BagContent.ordinary ScreeningStatus.cleared) =\n    Traveler.checkedIn BagContent.ordinary ScreeningStatus.cleared</code>",
- "3049": "<code>even (bif true then double k else double k + 1) = true</code>",
- "3048": "<code>n = bif true then double k else double k + 1</code>",
- "3047": "<code>¬even n = true</code>",
- "3046": "<code>even n = true</code>",
- "3045": "<code>n = bif even n then double k else double k + 1</code>",
- "3044": "<code>∃ k, n = bif even n then double k else double k + 1</code>",
- "3043":
+ "3049": "<code>¬even n = true</code>",
+ "3048": "<code>even n = true</code>",
+ "3047": "<code>n = bif even n then double k else double k + 1</code>",
+ "3046": "<code>∃ k, n = bif even n then double k else double k + 1</code>",
+ "3045":
  "<code>Reflection.even_double_exists (n : Nat) : ∃ k, n = bif even n then double k else double k + 1</code>",
- "3042": "<code>even (double n) = true</code>",
- "3041":
+ "3044": "<code>even (double n) = true</code>",
+ "3043":
  "<code>Reflection.even_double (k : Nat) : even (double k) = true</code>",
- "3040": "<code>Reflection.Even (x : Nat) : Prop</code>",
+ "3042": "<code>Reflection.Even (x : Nat) : Prop</code>",
+ "3041":
+ "<code>Reflection.double_succ (n : Nat) : double (n + 1) = double n + 2</code>",
+ "3040": "<code>Reflection.double_zero : double 0 = 0</code>",
  "304":
  "<code>NatPlayground.Airport.checkIn_test2 :\n  checkIn (Traveler.ticketed BagContent.prohibited) =\n    Traveler.checkedIn BagContent.prohibited ScreeningStatus.notScreened</code>",
- "3039":
- "<code>Reflection.double_succ (n : Nat) : double (n + 1) = double n + 2</code>",
- "3038": "<code>Reflection.double_zero : double 0 = 0</code>",
- "3037": "<code>Reflection.double (n : Nat) : Nat</code>",
- "3036": "<code>even (n' + 1) = !even n'</code>",
- "3035": "<code>Reflection.even_succ (n : Nat) : even (n + 1) = !even n</code>",
- "3034": "<code>Reflection.even_zero : even 0 = true</code>",
- "3033": "<code>Reflection.even (n : Nat) : Bool</code>",
- "3032":
+ "3039": "<code>Reflection.double (n : Nat) : Nat</code>",
+ "3038": "<code>even (n' + 1) = !even n'</code>",
+ "3037": "<code>Reflection.even_succ (n : Nat) : even (n + 1) = !even n</code>",
+ "3036": "<code>Reflection.even_zero : even 0 = true</code>",
+ "3035": "<code>Reflection.even (n : Nat) : Bool</code>",
+ "3034":
  "<code>decide_eq_false_iff_not {p : Prop} {x✝ : Decidable p} : decide p = false ↔ ¬p</code>",
- "3031":
+ "3033":
  "<code>decide_eq_true_iff {p : Prop} [Decidable p] : decide p = true ↔ p</code>",
- "3030":
+ "3032":
  "<code class=\"docstring\">`decide` attempts to prove the main goal (with target type `p`) by synthesizing an instance of `Decidable p`\nand then reducing that instance to evaluate the truth value of `p`.\nIf it reduces to `isTrue h`, then `h` is a proof of `p` that closes the goal.\n\nThe target is not allowed to contain local variables or metavariables.\nIf there are local variables, you can first try using the `revert` tactic with these local variables to move them into the target,\nor you can use the `+revert` option, described below.\n\nOptions:\n- `decide +revert` begins by reverting local variables that the target depends on,\n  after cleaning up the local context of irrelevant variables.\n  A variable is *relevant* if it appears in the target, if it appears in a relevant variable,\n  or if it is a proposition that refers to a relevant variable.\n- `decide +kernel` uses kernel for reduction instead of the elaborator.\n  It has two key properties: (1) since it uses the kernel, it ignores transparency and can unfold everything,\n  and (2) it reduces the `Decidable` instance only once instead of twice.\n- `decide +native` uses the native code compiler (`#eval`) to evaluate the `Decidable` instance,\n  admitting the result via an axiom.\n  This can be significantly more efficient than using reduction, but it is at the cost of increasing the size\n  of the trusted code base.\n  Namely, it depends on the correctness of the Lean compiler and all definitions with an `@[implemented_by]` attribute.\n  Like with `+kernel`, the `Decidable` instance is evaluated only once.\n\nLimitation: In the default mode or `+kernel` mode, since `decide` uses reduction to evaluate the term,\n`Decidable` instances defined by well-founded recursion might not work because evaluating them requires reducing proofs.\nReduction can also get stuck on `Decidable` instances with `Eq.rec` terms.\nThese can appear in instances defined using tactics (such as `rw` and `simp`).\nTo avoid this, create such instances using definitions such as `decidable_of_iff` instead.\n\n## Examples\n\nProving inequalities:\n```lean\nexample : 2 + 2 ≠ 5 := by decide\n```\n\nTrying to prove a false proposition:\n```lean\nexample : 1 ≠ 1 := by decide\n/-\ntactic 'decide' proved that the proposition\n  1 ≠ 1\nis false\n-/\n```\n\nTrying to prove a proposition whose `Decidable` instance fails to reduce\n```lean\nopaque unknownProp : Prop\n\nopen scoped Classical in\nexample : unknownProp := by decide\n/-\ntactic 'decide' failed for proposition\n  unknownProp\nsince its 'Decidable' instance reduced to\n  Classical.choice ⋯\nrather than to the 'isTrue' constructor.\n-/\n```\n\n## Properties and relations\n\nFor equality goals for types with decidable equality, usually `rfl` can be used in place of `decide`.\n```lean\nexample : 1 + 1 = 2 := by decide\nexample : 1 + 1 = 2 := by rfl\n```\n</code>",
+ "3031": "<code>eq_dec {α : Type} [DecidableEq α] (x y : α) : Bool</code>",
+ "3030": "<code>eq {α : Type} (x y : α) : Bool</code>",
  "303":
  "<code>NatPlayground.Airport.checkIn_test1 :\n  checkIn (Traveler.noTicket BagContent.ordinary) = Traveler.noTicket BagContent.ordinary</code>",
- "3029": "<code>eq_dec {α : Type} [DecidableEq α] (x y : α) : Bool</code>",
- "3028": "<code>eq {α : Type} (x y : α) : Bool</code>",
- "3027": "<code>nat_eq (m n : Nat) : Bool</code>",
+ "3029": "<code>nat_eq (m n : Nat) : Bool</code>",
+ "3028":
+ "<code>(n.beq m).Reflects (n = m)</code><span class=\"sep\"></span><code class=\"docstring\">`decide p` reflects `p`, i.e. `decide p` is equivalent to `p`. Reduces to a proof of `p` or `¬p`\ndepending on the value of `decide p`.\n</code>",
+ "3027":
+ "<code>Bool</code><span class=\"sep\"></span><code class=\"docstring\">Converts a decidable proposition into a `Bool`.\n\nIf `p : Prop` is decidable, then `decide p : Bool` is the Boolean value\nthat is `true` if `p` is true and `false` if `p` is false.\n</code>",
  "3026":
  "<code>Nat.decEq (n m : Nat) : Decidable (n = m)</code><span class=\"sep\"></span><code class=\"docstring\">A decision procedure for equality of natural numbers, usually accessed via the `DecidableEq Nat`\ninstance.\n\nThis function is overridden in both the kernel and the compiler to efficiently evaluate using the\narbitrary-precision arithmetic library. The definition provided here is the logical model.\n\nExamples:\n * `Nat.decEq 5 5 = isTrue rfl`\n * `(if 3 = 4 then \"yes\" else \"no\") = \"no\"`\n * `show 12 = 12 by decide`\n</code>",
  "3025": "<code>instDecidableEqNat : DecidableEq Nat</code>",
@@ -1179,11 +1185,12 @@
  "<code><span class=\"literal string\">\"wrong\"</span> : String</code>",
  "3022": "<code><span class=\"literal string\">\"ok\"</span> : String</code>",
  "3021":
- "<code>Decidable.isTrue {p : Prop} (h : p) : Decidable p</code><span class=\"sep\"></span><code class=\"docstring\">Proves that `p` is decidable by supplying a proof of `p` </code>",
- "3020": "<code>¬p</code>",
+ "<code>Bool.Reflects : Bool → Prop → Prop</code><span class=\"sep\"></span><code class=\"docstring\">Equivalence between a boolean and a proposition.\n\n`b.Reflects p` is propositionally equivalent to `b = true ↔ p` but has the definitional equalities\n`true.Reflects p ↔ p` and `false.Reflects p ↔ ¬p`.\n</code>",
+ "3020":
+ "<code>Decidable.reflects_decide (p : Prop) [self : Decidable p] : (decide p).Reflects p</code><span class=\"sep\"></span><code class=\"docstring\">`decide p` reflects `p`, i.e. `decide p` is equivalent to `p`. Reduces to a proof of `p` or `¬p`\ndepending on the value of `decide p`.\n</code>",
  "302": "<code>NatPlayground.Airport.checkIn (t : Traveler) : Traveler</code>",
  "3019":
- "<code>Decidable.isFalse {p : Prop} (h : ¬p) : Decidable p</code><span class=\"sep\"></span><code class=\"docstring\">Proves that `p` is decidable by supplying a proof of `¬p` </code>",
+ "<code>Decidable.intro {p : Prop} (decide : Bool) (reflects_decide : decide.Reflects p) : Decidable p</code><span class=\"sep\"></span><code class=\"docstring\">Introduces `Decidable p` using a boolean `decide` and a proof of `¬p` if `decide` is `false`\nor `p` if `decide` is `true`.\n</code>",
  "3018": "<code>Decidable p</code>",
  "3017":
  "<code>instBEqOfDecidableEq.{u_1} {α : Type u_1} [DecidableEq α] : BEq α</code>",
@@ -2154,7 +2161,7 @@
  "2403": "<code>x ∈ l₂ → x ∈ l₃</code>",
  "2402": "<code>x ∈ l₁ → x ∈ l₂</code>",
  "2401":
- "<code class=\"docstring\">`grind` is a tactic inspired by modern SMT solvers. **Picture a virtual whiteboard**:\nevery time grind discovers a new equality, inequality, or logical fact,\nit writes it on the board, groups together terms known to be equal,\nand lets each reasoning engine read from and contribute to the shared workspace.\nThese engines work together to handle equality reasoning, apply known theorems,\npropagate new facts, perform case analysis, and run specialized solvers\nfor domains like linear arithmetic and commutative rings.\n\nSee [the reference manual's chapter on `grind`](https://lean-lang.org/doc/reference/4.34.0/find/?domain=Verso.Genre.Manual.section&amp;name=grind-tactic) for more information.\n\n`grind` is *not* designed for goals whose search space explodes combinatorially,\nthink large pigeonhole instances, graph‑coloring reductions, high‑order N‑queens boards,\nor a 200‑variable Sudoku encoded as Boolean constraints.  Such encodings require\n thousands (or millions) of case‑splits that overwhelm `grind`’s branching search.\n\nFor **bit‑level or combinatorial problems**, consider using **`bv_decide`**.\n`bv_decide` calls a state‑of‑the‑art SAT solver (CaDiCaL) and then returns a\n*compact, machine‑checkable certificate*.\n\n### Equality reasoning\n\n`grind` uses **congruence closure** to track equalities between terms.\nWhen two terms are known to be equal, congruence closure automatically deduces\nequalities between more complex expressions built from them.\nFor example, if `a = b`, then congruence closure will also conclude that `f a` = `f b`\nfor any function `f`. This forms the foundation for efficient equality reasoning in `grind`.\nHere is an example:\n```\nexample (f : Nat → Nat) (h : a = b) : f (f b) = f (f a) := by\n  grind\n```\n\n### Applying theorems using E-matching\n\nTo apply existing theorems, `grind` uses a technique called **E-matching**,\nwhich finds matches for known theorem patterns while taking equalities into account.\nCombined with congruence closure, E-matching helps `grind` discover\nnon-obvious consequences of theorems and equalities automatically.\n\nConsider the following functions and theorems:\n```\ndef f (a : Nat) : Nat :=\n  a + 1\n\ndef g (a : Nat) : Nat :=\n  a - 1\n\n@[grind =]\ntheorem gf (x : Nat) : g (f x) = x := by\n  simp [f, g]\n```\nThe theorem `gf` asserts that `g (f x) = x` for all natural numbers `x`.\nThe attribute `[grind =]` instructs `grind` to use the left-hand side of the equation,\n`g (f x)`, as a pattern for E-matching.\nSuppose we now have a goal involving:\n```\nexample {a b} (h : f b = a) : g a = b := by\n  grind\n```\nAlthough `g a` is not an instance of the pattern `g (f x)`,\nit becomes one modulo the equation `f b = a`. By substituting `a`\nwith `f b` in `g a`, we obtain the term `g (f b)`,\nwhich matches the pattern `g (f x)` with the assignment `x := b`.\nThus, the theorem `gf` is instantiated with `x := b`,\nand the new equality `g (f b) = b` is asserted.\n`grind` then uses congruence closure to derive the implied equality\n`g a = g (f b)` and completes the proof.\n\nThe pattern used to instantiate theorems affects the effectiveness of `grind`.\nFor example, the pattern `g (f x)` is too restrictive in the following case:\nthe theorem `gf` will not be instantiated because the goal does not even\ncontain the function symbol `g`.\n\n```\nexample (h₁ : f b = a) (h₂ : f c = a) : b = c := by\n  grind\n```\n\nYou can use the command `grind_pattern` to manually select a pattern for a given theorem.\nIn the following example, we instruct `grind` to use `f x` as the pattern,\nallowing it to solve the goal automatically:\n```\ngrind_pattern gf =&gt; f x\n\nexample {a b c} (h₁ : f b = a) (h₂ : f c = a) : b = c := by\n  grind\n```\nYou can enable the option `trace.grind.ematch.instance` to make `grind` print a\ntrace message for each theorem instance it generates.\n\nYou can also specify a **multi-pattern** to control when `grind` should apply a theorem.\nA multi-pattern requires that all specified patterns are matched in the current context\nbefore the theorem is applied. This is useful for theorems such as transitivity rules,\nwhere multiple premises must be simultaneously present for the rule to apply.\nThe following example demonstrates this feature using a transitivity axiom for a binary relation `R`:\n```\nopaque R : Int → Int → Prop\naxiom Rtrans {x y z : Int} : R x y → R y z → R x z\n\ngrind_pattern Rtrans =&gt; R x y, R y z\n\nexample {a b c d} : R a b → R b c → R c d → R a d := by\n  grind\n```\nBy specifying the multi-pattern `R x y, R y z`, we instruct `grind` to\ninstantiate `Rtrans` only when both `R x y` and `R y z` are available in the context.\nIn the example, `grind` applies `Rtrans` to derive `R a c` from `R a b` and `R b c`,\nand can then repeat the same reasoning to deduce `R a d` from `R a c` and `R c d`.\n\nInstead of using `grind_pattern` to explicitly specify a pattern,\nyou can use the `@[grind]` attribute or one of its variants, which will use a heuristic to\ngenerate a (multi-)pattern. The complete list is available in the reference manual. The main ones are:\n\n- `@[grind →]` will select a multi-pattern from the hypotheses of the theorem (i.e. it will use the theorem for forwards reasoning).\n  In more detail, it will traverse the hypotheses of the theorem from left-to-right, and each time it encounters a minimal indexable\n  (i.e. has a constant as its head) subexpression which \"covers\" (i.e. fixes the value of) an argument which was not\n  previously covered, it will add that subexpression as a pattern, until all arguments have been covered.\n- `@[grind ←]` will select a multi-pattern from the conclusion of theorem (i.e. it will use the theorem for backwards reasoning).\n  This may fail if not all the arguments to the theorem appear in the conclusion.\n- `@[grind]` will traverse the conclusion and then the hypotheses left-to-right, adding patterns as they increase the coverage,\n  stopping when all arguments are covered.\n- `@[grind =]` checks that the conclusion of the theorem is an equality, and then uses the left-hand-side of the equality as a pattern.\n  This may fail if not all of the arguments appear in the left-hand-side.\n\nHere is the previous example again but using the attribute `[grind →]`\n```\nopaque R : Int → Int → Prop\n@[grind →] axiom Rtrans {x y z : Int} : R x y → R y z → R x z\n\nexample {a b c d} : R a b → R b c → R c d → R a d := by\n  grind\n```\n\nTo control theorem instantiation and avoid generating an unbounded number of instances,\n`grind` uses a generation counter. Terms in the original goal are assigned generation zero.\nWhen `grind` applies a theorem using terms of generation `≤ n`, any new terms it creates\nare assigned generation `n + 1`. This limits how far the tactic explores when applying\ntheorems and helps prevent an excessive number of instantiations.\n\n#### Key options:\n- `grind (ematch := &lt;num&gt;)` controls the number of E-matching rounds.\n- `grind [&lt;name&gt;, ...]` instructs `grind` to use the declaration `name` during E-matching.\n- `grind only [&lt;name&gt;, ...]` is like `grind [&lt;name&gt;, ...]` but does not use theorems tagged with `@[grind]`.\n- `grind (gen := &lt;num&gt;)` sets the maximum generation.\n\n### Linear integer arithmetic (`lia`)\n\n`grind` can solve goals that reduce to **linear integer arithmetic (LIA)** using an\nintegrated decision procedure called **`lia`**.  It understands\n\n* equalities   `p = 0`\n* inequalities  `p ≤ 0`\n* disequalities `p ≠ 0`\n* divisibility  `d ∣ p`\n\nThe solver incrementally assigns integer values to variables; when a partial\nassignment violates a constraint it adds a new, implied constraint and retries.\nThis *model-based* search is **complete for LIA**.\n\n#### Key options:\n\n* `grind -lia` disable the solver (useful for debugging)\n* `grind +qlia` accept rational models (shrinks the search space but is incomplete for ℤ)\n* `grind (liaSteps := n)` cap the number of steps performed by the model search (the solver becomes incomplete when the threshold is reached)\n\n#### Examples:\n\n```\n-- Even + even is never odd.\nexample {x y : Int} : 2 * x + 4 * y ≠ 5 := by\n  grind\n\n-- Mixing equalities and inequalities.\nexample {x y : Int} :\n    2 * x + 3 * y = 0 → 1 ≤ x → y &lt; 1 := by\n  grind\n\n-- Reasoning with divisibility.\nexample (a b : Int) :\n    2 ∣ a + 1 → 2 ∣ b + a → ¬ 2 ∣ b + 2 * a := by\n  grind\n\nexample (x y : Int) :\n    27 ≤ 11*x + 13*y →\n    11*x + 13*y ≤ 45 →\n    -10 ≤ 7*x - 9*y →\n    7*x - 9*y ≤ 4 → False := by\n  grind\n\n-- Types that implement the `ToInt` type-class.\nexample (a b c : UInt64)\n    : a ≤ 2 → b ≤ 3 → c - a - b = 0 → c ≤ 5 := by\n  grind\n```\n\n### Algebraic solver (`ring`)\n\n`grind` ships with an algebraic solver nick-named **`ring`** for goals that can\nbe phrased as polynomial equations (or disequations) over commutative rings,\nsemirings, or fields.\n\n*Works out of the box*\nAll core numeric types and relevant Mathlib types already provide the required\ntype-class instances, so the solver is ready to use in most developments.\n\nWhat it can decide:\n\n* equalities of the form `p = q`\n* disequalities `p ≠ q`\n* basic reasoning under field inverses (`a / b := a * b⁻¹`)\n* goals that mix ring facts with other `grind` engines\n\n#### Key options:\n\n* `grind -ring` turn the solver off (useful when debugging)\n* `grind (ringSteps := n)` cap the number of steps performed by this procedure.\n\n#### Examples\n\n```\nopen Lean Grind\n\nexample [CommRing α] (x : α) : (x + 1) * (x - 1) = x^2 - 1 := by\n  grind\n\n-- Characteristic 256 means 16 * 16 = 0.\nexample [CommRing α] [IsCharP α 256] (x : α) :\n    (x + 16) * (x - 16) = x^2 := by\n  grind\n\n-- Works on built-in rings such as `UInt8`.\nexample (x : UInt8) : (x + 16) * (x - 16) = x^2 := by\n  grind\n\nexample [CommRing α] (a b c : α) :\n    a + b + c = 3 →\n    a^2 + b^2 + c^2 = 5 →\n    a^3 + b^3 + c^3 = 7 →\n    a^4 + b^4 = 9 - c^4 := by\n  grind\n\nexample [Field α] [NoNatZeroDivisors α] (a : α) :\n    1 / a + 1 / (2 * a) = 3 / (2 * a) := by\n  grind\n```\n\n### Other options\n\n- `grind (splits := &lt;num&gt;)` caps the *depth* of the search tree.  Once a branch performs `num` splits\n  `grind` stops splitting further in that branch.\n- `grind -splitIte` disables case splitting on if-then-else expressions.\n- `grind -splitMatch` disables case splitting on `match` expressions.\n- `grind +splitImp` instructs `grind` to split on any hypothesis `A → B` whose antecedent `A` is **propositional**.\n- `grind -linarith` disables the linear arithmetic solver for (ordered) modules and rings.\n\n### Additional Examples\n\n```\nexample {a b} {as bs : List α} : (as ++ bs ++ [b]).getLastD a = b := by\n  grind\n\nexample (x : BitVec (w+1)) : (BitVec.cons x.msb (x.setWidth w)) = x := by\n  grind\n\nexample (as : Array α) (lo hi i j : Nat) :\n    lo ≤ i → i &lt; j → j ≤ hi → j &lt; as.size → min lo (as.size - 1) ≤ i := by\n  grind\n```\n</code>",
+ "<code class=\"docstring\">`grind` is a tactic inspired by modern SMT solvers. **Picture a virtual whiteboard**:\nevery time grind discovers a new equality, inequality, or logical fact,\nit writes it on the board, groups together terms known to be equal,\nand lets each reasoning engine read from and contribute to the shared workspace.\nThese engines work together to handle equality reasoning, apply known theorems,\npropagate new facts, perform case analysis, and run specialized solvers\nfor domains like linear arithmetic and commutative rings.\n\nSee [the reference manual's chapter on `grind`](https://lean-lang.org/doc/reference/4.35.0/find/?domain=Verso.Genre.Manual.section&amp;name=grind-tactic) for more information.\n\n`grind` is *not* designed for goals whose search space explodes combinatorially,\nthink large pigeonhole instances, graph‑coloring reductions, high‑order N‑queens boards,\nor a 200‑variable Sudoku encoded as Boolean constraints.  Such encodings require\n thousands (or millions) of case‑splits that overwhelm `grind`’s branching search.\n\nFor **bit‑level or combinatorial problems**, consider using **`bv_decide`**.\n`bv_decide` calls a state‑of‑the‑art SAT solver (CaDiCaL) and then returns a\n*compact, machine‑checkable certificate*.\n\n### Equality reasoning\n\n`grind` uses **congruence closure** to track equalities between terms.\nWhen two terms are known to be equal, congruence closure automatically deduces\nequalities between more complex expressions built from them.\nFor example, if `a = b`, then congruence closure will also conclude that `f a` = `f b`\nfor any function `f`. This forms the foundation for efficient equality reasoning in `grind`.\nHere is an example:\n```\nexample (f : Nat → Nat) (h : a = b) : f (f b) = f (f a) := by\n  grind\n```\n\n### Applying theorems using E-matching\n\nTo apply existing theorems, `grind` uses a technique called **E-matching**,\nwhich finds matches for known theorem patterns while taking equalities into account.\nCombined with congruence closure, E-matching helps `grind` discover\nnon-obvious consequences of theorems and equalities automatically.\n\nConsider the following functions and theorems:\n```\ndef f (a : Nat) : Nat :=\n  a + 1\n\ndef g (a : Nat) : Nat :=\n  a - 1\n\n@[grind =]\ntheorem gf (x : Nat) : g (f x) = x := by\n  simp [f, g]\n```\nThe theorem `gf` asserts that `g (f x) = x` for all natural numbers `x`.\nThe attribute `[grind =]` instructs `grind` to use the left-hand side of the equation,\n`g (f x)`, as a pattern for E-matching.\nSuppose we now have a goal involving:\n```\nexample {a b} (h : f b = a) : g a = b := by\n  grind\n```\nAlthough `g a` is not an instance of the pattern `g (f x)`,\nit becomes one modulo the equation `f b = a`. By substituting `a`\nwith `f b` in `g a`, we obtain the term `g (f b)`,\nwhich matches the pattern `g (f x)` with the assignment `x := b`.\nThus, the theorem `gf` is instantiated with `x := b`,\nand the new equality `g (f b) = b` is asserted.\n`grind` then uses congruence closure to derive the implied equality\n`g a = g (f b)` and completes the proof.\n\nThe pattern used to instantiate theorems affects the effectiveness of `grind`.\nFor example, the pattern `g (f x)` is too restrictive in the following case:\nthe theorem `gf` will not be instantiated because the goal does not even\ncontain the function symbol `g`.\n\n```\nexample (h₁ : f b = a) (h₂ : f c = a) : b = c := by\n  grind\n```\n\nYou can use the command `grind_pattern` to manually select a pattern for a given theorem.\nIn the following example, we instruct `grind` to use `f x` as the pattern,\nallowing it to solve the goal automatically:\n```\ngrind_pattern gf =&gt; f x\n\nexample {a b c} (h₁ : f b = a) (h₂ : f c = a) : b = c := by\n  grind\n```\nYou can enable the option `trace.grind.ematch.instance` to make `grind` print a\ntrace message for each theorem instance it generates.\n\nYou can also specify a **multi-pattern** to control when `grind` should apply a theorem.\nA multi-pattern requires that all specified patterns are matched in the current context\nbefore the theorem is applied. This is useful for theorems such as transitivity rules,\nwhere multiple premises must be simultaneously present for the rule to apply.\nThe following example demonstrates this feature using a transitivity axiom for a binary relation `R`:\n```\nopaque R : Int → Int → Prop\naxiom Rtrans {x y z : Int} : R x y → R y z → R x z\n\ngrind_pattern Rtrans =&gt; R x y, R y z\n\nexample {a b c d} : R a b → R b c → R c d → R a d := by\n  grind\n```\nBy specifying the multi-pattern `R x y, R y z`, we instruct `grind` to\ninstantiate `Rtrans` only when both `R x y` and `R y z` are available in the context.\nIn the example, `grind` applies `Rtrans` to derive `R a c` from `R a b` and `R b c`,\nand can then repeat the same reasoning to deduce `R a d` from `R a c` and `R c d`.\n\nInstead of using `grind_pattern` to explicitly specify a pattern,\nyou can use the `@[grind]` attribute or one of its variants, which will use a heuristic to\ngenerate a (multi-)pattern. The complete list is available in the reference manual. The main ones are:\n\n- `@[grind →]` will select a multi-pattern from the hypotheses of the theorem (i.e. it will use the theorem for forwards reasoning).\n  In more detail, it will traverse the hypotheses of the theorem from left-to-right, and each time it encounters a minimal indexable\n  (i.e. has a constant as its head) subexpression which \"covers\" (i.e. fixes the value of) an argument which was not\n  previously covered, it will add that subexpression as a pattern, until all arguments have been covered.\n- `@[grind ←]` will select a multi-pattern from the conclusion of theorem (i.e. it will use the theorem for backwards reasoning).\n  This may fail if not all the arguments to the theorem appear in the conclusion.\n- `@[grind]` will traverse the conclusion and then the hypotheses left-to-right, adding patterns as they increase the coverage,\n  stopping when all arguments are covered.\n- `@[grind =]` checks that the conclusion of the theorem is an equality, and then uses the left-hand-side of the equality as a pattern.\n  This may fail if not all of the arguments appear in the left-hand-side.\n\nHere is the previous example again but using the attribute `[grind →]`\n```\nopaque R : Int → Int → Prop\n@[grind →] axiom Rtrans {x y z : Int} : R x y → R y z → R x z\n\nexample {a b c d} : R a b → R b c → R c d → R a d := by\n  grind\n```\n\nTo control theorem instantiation and avoid generating an unbounded number of instances,\n`grind` uses a generation counter. Terms in the original goal are assigned generation zero.\nWhen `grind` applies a theorem using terms of generation `≤ n`, any new terms it creates\nare assigned generation `n + 1`. This limits how far the tactic explores when applying\ntheorems and helps prevent an excessive number of instantiations.\n\n#### Key options:\n- `grind (ematch := &lt;num&gt;)` controls the number of E-matching rounds.\n- `grind [&lt;name&gt;, ...]` instructs `grind` to use the declaration `name` during E-matching.\n- `grind only [&lt;name&gt;, ...]` is like `grind [&lt;name&gt;, ...]` but does not use theorems tagged with `@[grind]`.\n- `grind (gen := &lt;num&gt;)` sets the maximum generation.\n\n### Linear integer arithmetic (`lia`)\n\n`grind` can solve goals that reduce to **linear integer arithmetic (LIA)** using an\nintegrated decision procedure called **`lia`**.  It understands\n\n* equalities   `p = 0`\n* inequalities  `p ≤ 0`\n* disequalities `p ≠ 0`\n* divisibility  `d ∣ p`\n\nThe solver incrementally assigns integer values to variables; when a partial\nassignment violates a constraint it adds a new, implied constraint and retries.\nThis *model-based* search is **complete for LIA**.\n\n#### Key options:\n\n* `grind -lia` disable the solver (useful for debugging)\n* `grind +qlia` accept rational models (shrinks the search space but is incomplete for ℤ)\n* `grind (liaSteps := n)` cap the number of steps performed by the model search (the solver becomes incomplete when the threshold is reached)\n\n#### Examples:\n\n```\n-- Even + even is never odd.\nexample {x y : Int} : 2 * x + 4 * y ≠ 5 := by\n  grind\n\n-- Mixing equalities and inequalities.\nexample {x y : Int} :\n    2 * x + 3 * y = 0 → 1 ≤ x → y &lt; 1 := by\n  grind\n\n-- Reasoning with divisibility.\nexample (a b : Int) :\n    2 ∣ a + 1 → 2 ∣ b + a → ¬ 2 ∣ b + 2 * a := by\n  grind\n\nexample (x y : Int) :\n    27 ≤ 11*x + 13*y →\n    11*x + 13*y ≤ 45 →\n    -10 ≤ 7*x - 9*y →\n    7*x - 9*y ≤ 4 → False := by\n  grind\n\n-- Types that implement the `ToInt` type-class.\nexample (a b c : UInt64)\n    : a ≤ 2 → b ≤ 3 → c - a - b = 0 → c ≤ 5 := by\n  grind\n```\n\n### Algebraic solver (`ring`)\n\n`grind` ships with an algebraic solver nick-named **`ring`** for goals that can\nbe phrased as polynomial equations (or disequations) over commutative rings,\nsemirings, or fields.\n\n*Works out of the box*\nAll core numeric types and relevant Mathlib types already provide the required\ntype-class instances, so the solver is ready to use in most developments.\n\nWhat it can decide:\n\n* equalities of the form `p = q`\n* disequalities `p ≠ q`\n* basic reasoning under field inverses (`a / b := a * b⁻¹`)\n* goals that mix ring facts with other `grind` engines\n\n#### Key options:\n\n* `grind -ring` turn the solver off (useful when debugging)\n* `grind (ringSteps := n)` cap the number of steps performed by this procedure.\n\n#### Examples\n\n```\nopen Lean Grind\n\nexample [CommRing α] (x : α) : (x + 1) * (x - 1) = x^2 - 1 := by\n  grind\n\n-- Characteristic 256 means 16 * 16 = 0.\nexample [CommRing α] [IsCharP α 256] (x : α) :\n    (x + 16) * (x - 16) = x^2 := by\n  grind\n\n-- Works on built-in rings such as `UInt8`.\nexample (x : UInt8) : (x + 16) * (x - 16) = x^2 := by\n  grind\n\nexample [CommRing α] (a b c : α) :\n    a + b + c = 3 →\n    a^2 + b^2 + c^2 = 5 →\n    a^3 + b^3 + c^3 = 7 →\n    a^4 + b^4 = 9 - c^4 := by\n  grind\n\nexample [Field α] [NoNatZeroDivisors α] (a : α) :\n    1 / a + 1 / (2 * a) = 3 / (2 * a) := by\n  grind\n```\n\n### Other options\n\n- `grind (splits := &lt;num&gt;)` caps the *depth* of the search tree.  Once a branch performs `num` splits\n  `grind` stops splitting further in that branch.\n- `grind -splitIte` disables case splitting on if-then-else expressions.\n- `grind -splitMatch` disables case splitting on `match` expressions.\n- `grind +splitImp` instructs `grind` to split on any hypothesis `A → B` whose antecedent `A` is **propositional**.\n- `grind -linarith` disables the linear arithmetic solver for (ordered) modules and rings.\n\n### Additional Examples\n\n```\nexample {a b} {as bs : List α} : (as ++ bs ++ [b]).getLastD a = b := by\n  grind\n\nexample (x : BitVec (w+1)) : (BitVec.cons x.msb (x.setWidth w)) = x := by\n  grind\n\nexample (as : Array α) (lo hi i j : Nat) :\n    lo ≤ i → i &lt; j → j ≤ hi → j &lt; as.size → min lo (as.size - 1) ≤ i := by\n  grind\n```\n</code>",
  "2400":
  "<code>Perm3_In_old (α : Type) (x : α) (l₁ l₂ : List α) (hPerm : Perm3 l₁ l₂) (hIn : x ∈ l₁) : x ∈ l₂</code>",
  "240":
@@ -2474,7 +2481,7 @@
  "220":
  "<code>NatPlayground.Nat.add_one_neb_zero (n : Nat) : (succ zero + n == zero) = false</code>",
  "22":
- "<code>Decidable (p : Prop) : Type</code><span class=\"sep\"></span><code class=\"docstring\">Either a proof that `p` is true or a proof that `p` is false. This is equivalent to a `Bool` paired\nwith a proof that the `Bool` is `true` if and only if `p` is true.\n\n`Decidable` instances are primarily used via `if`-expressions and the tactic `decide`. In\nconditional expressions, the `Decidable` instance for the proposition is used to select a branch. At\nrun time, this case distinction code is identical to that which would be generated for a\n`Bool`-based conditional. In proofs, the tactic `decide` synthesizes an instance of `Decidable p`,\nattempts to reduce it to `isTrue h`, and then succeeds with the proof `h` if it can.\n\nBecause `Decidable` carries data, when writing `@[simp]` lemmas which include a `Decidable` instance\non the LHS, it is best to use `{_ : Decidable p}` rather than `[Decidable p]` so that non-canonical\ninstances can be found via unification rather than instance synthesis.\n</code>",
+ "<code>Decidable (p : Prop) : Type</code><span class=\"sep\"></span><code class=\"docstring\">A `Bool` (that is, `decide p`) paired with a proof of `p` if `decide p` is `true` or a proof of `¬p`\nif `decide p` is `false`. The easiest way to extract these proofs is to use `of_decide_eq_true` or\n`of_decide_eq_false`.\n\n`Decidable` instances are primarily used via `if`-expressions and the tactic `decide`. In\nconditional expressions, the `Decidable` instance for the proposition is used to select a branch. At\nrun time, this case distinction code is identical to that which would be generated for a\n`Bool`-based conditional. In proofs, the tactic `decide` synthesizes an instance of `Decidable p`,\nattempts to reduce `decide p` to `true`, and then succeeds with the proof `of_decide_eq_true rfl`\nif it can.\n\nBecause `Decidable` carries data, when writing `@[simp]` lemmas which include a `Decidable` instance\non the LHS, it is best to use `{_ : Decidable p}` rather than `[Decidable p]` so that non-canonical\ninstances can be found via unification rather than instance synthesis.\n</code>",
  "2199": "<code>Options</code>",
  "2198":
  "<code>Lean.MonadWithOptions.withOptions {m : Type → Type} [self : MonadWithOptions m] {α : Type} (f : Options → Options)\n  (x : m α) : m α</code>",
@@ -3213,13 +3220,13 @@
  "169":
  "<code>NatPlayground.Nat.add_succ (n m : NatPlayground.Nat) : n + NatPlayground.Nat.succ m = NatPlayground.Nat.succ (n + m)</code>",
  "1689": "<code>Mem x as✝</code>",
- "1688":
- "<code>List.Mem.tail.{u} {α : Type u} {a : α} (b : α) {as : List α} : Mem a as → Mem a (b :: as)</code><span class=\"sep\"></span><code class=\"docstring\">A member of the tail of a list is a member of the list: `a ∈ l → a ∈ b :: l`. </code>",
+ "1688": "<code>x ∈ l</code>",
  "1687":
- "<code>List.Mem.head.{u} {α : Type u} {a : α} (as : List α) : Mem a (a :: as)</code><span class=\"sep\"></span><code class=\"docstring\">The head of a list is a member: `a ∈ a :: as`. </code>",
- "1686": "<code>x ∈ l</code>",
- "1685":
  "<code>List.Mem.{u} {α : Type u} (a : α) : List α → Prop</code><span class=\"sep\"></span><code class=\"docstring\">List membership, typically accessed via the `∈` operator.\n\n`a ∈ l` means that `a` is an element of the list `l`. Elements are compared according to Lean's\nlogical equality.\n\nThe related function `List.elem` is a Boolean membership test that uses a `BEq α` instance.\n\nExamples:\n* `a ∈ [x, y, z] ↔ a = x ∨ a = y ∨ a = z`\n</code>",
+ "1686":
+ "<code>List.Mem.tail.{u} {α : Type u} {a : α} (b : α) {as : List α} : Mem a as → Mem a (b :: as)</code><span class=\"sep\"></span><code class=\"docstring\">A member of the tail of a list is a member of the list: `a ∈ l → a ∈ b :: l`. </code>",
+ "1685":
+ "<code>List.Mem.head.{u} {α : Type u} {a : α} (as : List α) : Mem a (a :: as)</code><span class=\"sep\"></span><code class=\"docstring\">The head of a list is a member: `a ∈ a :: as`. </code>",
  "1684": "<code>In x xs → x ∈ xs</code>",
  "1683": "<code>In x✝ xs</code>",
  "1682": "<code>x✝ = x</code>",
@@ -3340,7 +3347,7 @@
  "160":
  "<code>NatPlayground.Nat.add (n m : NatPlayground.Nat) : NatPlayground.Nat</code>",
  "16":
- "<code class=\"docstring\">`lia` solves linear integer arithmetic goals.\n\nIt is a implemented as a thin wrapper around the `grind` tactic, enabling only the `lia` solver.\nPlease use `grind` instead if you need additional capabilities.\n</code>",
+ "<code class=\"docstring\">`lia` solves linear integer arithmetic goals.\n\nIt is a implemented as a thin wrapper around the `grind` tactic, enabling only the `lia` solver.\nPlease use `grind` instead if you need additional capabilities.\n\nLike `grind`, it accepts a list of extra facts and lemmas, e.g. `lia [foo n, = bar]`.\n</code>",
  "1599": "<code>EqvGen r y x</code>",
  "1598":
  "<code>EqvGen.sym {α : Type} {r : α → α → Prop} {x y : α} (h : EqvGen r y x) : EqvGen r x y</code>",
@@ -3517,10 +3524,10 @@
  "1474":
  "<code>add_comm_fun : (fun n m =&gt; n + m) = fun n m =&gt; m + n</code>",
  "1473":
- "<code>Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Quot.mk r a = Quot.mk r b</code><span class=\"sep\"></span><code class=\"docstring\">The **quotient axiom**, which asserts the equality of elements related by the quotient's relation.\n\nThe relation `r` does not need to be an equivalence relation to use this axiom. When `r` is not an\nequivalence relation, the quotient is with respect to the equivalence relation generated by `r`.\n\n`Quot.sound` is part of the built-in primitive quotient type:\n * `Quot` is the built-in quotient type.\n * `Quot.mk` places elements of the underlying type `α` into the quotient.\n * `Quot.lift` allows the definition of functions from the quotient to some other type.\n * `Quot.ind` is used to write proofs about quotients by assuming that all elements are constructed\n   with `Quot.mk`; it is analogous to the [recursor](https://lean-lang.org/doc/reference/4.34.0/find/?domain=Verso.Genre.Manual.section&amp;name=recursors) for a\n   structure.\n\n[Quotient types](https://lean-lang.org/doc/reference/4.34.0/find/?domain=Verso.Genre.Manual.section&amp;name=quotients) are described in more detail in the Lean Language\nReference.\n</code>",
+ "<code>Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Quot.mk r a = Quot.mk r b</code><span class=\"sep\"></span><code class=\"docstring\">The **quotient axiom**, which asserts the equality of elements related by the quotient's relation.\n\nThe relation `r` does not need to be an equivalence relation to use this axiom. When `r` is not an\nequivalence relation, the quotient is with respect to the equivalence relation generated by `r`.\n\n`Quot.sound` is part of the built-in primitive quotient type:\n * `Quot` is the built-in quotient type.\n * `Quot.mk` places elements of the underlying type `α` into the quotient.\n * `Quot.lift` allows the definition of functions from the quotient to some other type.\n * `Quot.ind` is used to write proofs about quotients by assuming that all elements are constructed\n   with `Quot.mk`; it is analogous to the [recursor](https://lean-lang.org/doc/reference/4.35.0/find/?domain=Verso.Genre.Manual.section&amp;name=recursors) for a\n   structure.\n\n[Quotient types](https://lean-lang.org/doc/reference/4.35.0/find/?domain=Verso.Genre.Manual.section&amp;name=quotients) are described in more detail in the Lean Language\nReference.\n</code>",
  "1472": "<code>α✝ → β✝</code>",
  "1471":
- "<code>funext.{u, v} {α : Sort u} {β : α → Sort v} {f g : (x : α) → β x} (h : ∀ (x : α), f x = g x) : f = g</code><span class=\"sep\"></span><code class=\"docstring\">**Function extensionality.** If two functions return equal results for all possible arguments, then\nthey are equal.\n\nIt is called “extensionality” because it provides a way to prove two objects equal based on the\nproperties of the underlying mathematical functions, rather than based on the syntax used to denote\nthem. Function extensionality is a theorem that can be [proved using quotient\ntypes](https://lean-lang.org/doc/reference/4.34.0/find/?domain=Verso.Genre.Manual.section&amp;name=quotient-funext).\n</code>",
+ "<code>funext.{u, v} {α : Sort u} {β : α → Sort v} {f g : (x : α) → β x} (h : ∀ (x : α), f x = g x) : f = g</code><span class=\"sep\"></span><code class=\"docstring\">**Function extensionality.** If two functions return equal results for all possible arguments, then\nthey are equal.\n\nIt is called “extensionality” because it provides a way to prove two objects equal based on the\nproperties of the underlying mathematical functions, rather than based on the syntax used to denote\nthem. Function extensionality is a theorem that can be [proved using quotient\ntypes](https://lean-lang.org/doc/reference/4.35.0/find/?domain=Verso.Genre.Manual.section&amp;name=quotient-funext).\n</code>",
  "1470": "<code>beq_neq_false (n m : Nat) : (n == m) = false ↔ n ≠ m</code>",
  "147":
  "<code>OfNat.{u} (α : Type u) : _root_.Nat → Type u</code><span class=\"sep\"></span><code class=\"docstring\">The class `OfNat α n` powers the numeric literal parser. If you write\n`37 : α`, Lean will attempt to synthesize `OfNat α 37`, and will generate\nthe term `(OfNat.ofNat 37 : α)`.\n\nThere is a bit of infinite regress here since the desugaring apparently\nstill contains a literal `37` in it. The type of expressions contains a\nprimitive constructor for \"raw natural number literals\", which you can directly\naccess using the macro `nat_lit 37`. Raw number literals are always of type `Nat`.\nSo it would be more correct to say that Lean looks for an instance of\n`OfNat α (nat_lit 37)`, and it generates the term `(OfNat.ofNat (nat_lit 37) : α)`.\n</code>",
@@ -3536,7 +3543,7 @@
  "1462":
  "<code>mul_eq_0_ternary (n m p : Nat) : n * m * p = 0 ↔ n = 0 ∨ m = 0 ∨ p = 0</code>",
  "1461":
- "<code class=\"docstring\">Prints the axioms used by a declaration, directly or indirectly.\nPlease consult [the reference manual](https://lean-lang.org/doc/reference/4.34.0/find/?domain=Verso.Genre.Manual.section&amp;name=validating-proofs) to understand the significance of the output. </code>",
+ "<code class=\"docstring\">Prints the axioms used by a declaration, directly or indirectly.\nPlease consult [the reference manual](https://lean-lang.org/doc/reference/4.35.0/find/?domain=Verso.Genre.Manual.section&amp;name=validating-proofs) to understand the significance of the output. </code>",
  "1460": "<code>and_comm_flip' (a b c : Prop) : a ∧ b ∧ c ↔ c ∧ b ∧ a</code>",
  "146": "<code>_root_.Nat</code>",
  "1459": "<code>and_comm_flip (a b c : Prop) : a ∧ b ∧ c ↔ c ∧ b ∧ a</code>",
@@ -3552,7 +3559,7 @@
  "1451": "<code>All (fun x =&gt; test x = true) xs'</code>",
  "1450": "<code>(test x &amp;&amp; allb test xs') = true</code>",
  "145":
- "<code>_root_.Nat.succ (n : _root_.Nat) : _root_.Nat</code><span class=\"sep\"></span><code class=\"docstring\">The successor of a natural number `n`.\n\nUsing `Nat.succ n` should usually be avoided in favor of `n + 1`, which is the [simp normal\nform](https://lean-lang.org/doc/reference/4.34.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
+ "<code>_root_.Nat.succ (n : _root_.Nat) : _root_.Nat</code><span class=\"sep\"></span><code class=\"docstring\">The successor of a natural number `n`.\n\nUsing `Nat.succ n` should usually be avoided in favor of `n + 1`, which is the [simp normal\nform](https://lean-lang.org/doc/reference/4.35.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
  "1449":
  "<code>All (fun x =&gt; test x = true) xs' → allb test xs' = true</code>",
  "1448":
@@ -3573,7 +3580,7 @@
  "1440":
  "<code>List.allb {α : Type} (test : α → Bool) (l : List α) : Bool</code>",
  "144":
- "<code>_root_.Nat.zero : _root_.Nat</code><span class=\"sep\"></span><code class=\"docstring\">Zero, the smallest natural number.\n\nUsing `Nat.zero` explicitly should usually be avoided in favor of the literal `0`, which is the\n[simp normal form](https://lean-lang.org/doc/reference/4.34.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
+ "<code>_root_.Nat.zero : _root_.Nat</code><span class=\"sep\"></span><code class=\"docstring\">Zero, the smallest natural number.\n\nUsing `Nat.zero` explicitly should usually be avoided in favor of the literal `0`, which is the\n[simp normal form](https://lean-lang.org/doc/reference/4.35.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
  "1439": "<code>xs = ys</code>",
  "1438": "<code>x :: xs = y :: ys</code>",
  "1437": "<code>xs = ys → beqList beq xs ys = true</code>",
@@ -3923,7 +3930,7 @@
  "1186": "<code>n + m = 0</code>",
  "1185": "<code>Nat.add_is_zero (n m : Nat) : n + m = 0 → n = 0 ∧ m = 0</code>",
  "1184":
- "<code class=\"docstring\">If the main goal's target type is an inductive type, `constructor` solves it with\nthe first matching constructor, or else fails.\n</code>",
+ "<code class=\"docstring\">If the main goal's target type is an inductive type, `constructor` solves it with\nthe first matching constructor, or else fails.\n\nIf more than one constructor matches, `constructor` still uses the first one, but it issues a\nwarning. Use `constructor!`, which is short for `constructor +first`, to select the first matching\nconstructor without a warning. To choose a specific constructor of a two-constructor inductive type,\nuse `left` or `right`.\n</code>",
  "1183": "<code>b</code>",
  "1182": "<code>a</code>",
  "1181":
@@ -4165,14 +4172,14 @@
  "1008": "<code>m = o.minusTwo</code>",
  "1007":
  "<code>trans_eq_exercise (n m o p : Nat) (h₁ : m = o.minusTwo) (h₂ : n + p = m) : n + p = o.minusTwo</code>",
- "1006":
+ "1006": "<code>Sort u</code>",
+ "1005":
  "<code>Eq.trans.{u} {α : Sort u} {a b c : α} (h₁ : a = b) (h₂ : b = c) : a = c</code><span class=\"sep\"></span><code class=\"docstring\">Equality is transitive: if `a = b` and `b = c` then `a = c`.\n\nBecause this is in the `Eq` namespace, if you have variables or expressions\n`h₁ : a = b` and `h₂ : b = c`, you can use `h₁.trans h₂ : a = c` as shorthand\nfor `Eq.trans h₁ h₂`.\n\nFor more information: [Equality](https://lean-lang.org/theorem_proving_in_lean4/quantifiers_and_equality.html#equality)\n</code>",
- "1005": "<code>b = c</code>",
- "1004": "<code>a = b</code>",
- "1003": "<code>trans_eq {α : Type} (a b c : α) : a = b → b = c → a = c</code>",
- "1002": "<code>[w, x] = [y, z]</code>",
- "1001": "<code>[u, v] = [w, x]</code>",
- "1000": "<code>l = l'.rev</code>",
+ "1004": "<code>b = c</code>",
+ "1003": "<code>a = b</code>",
+ "1002": "<code>trans_eq {α : Type} (a b c : α) : a = b → b = c → a = c</code>",
+ "1001": "<code>[w, x] = [y, z]</code>",
+ "1000": "<code>[u, v] = [w, x]</code>",
  "100": "<code>isInversion (c1 c2 : Color) : Bool</code>",
  "10":
  "<code class=\"docstring\">Apply congruence (recursively) to goals of the form `⊢ f as = f bs` and `⊢ f as ≍ f bs`.\nThe optional parameter is the depth of the recursive applications.\nThis is useful when `congr` is too aggressive in breaking down the goal.\nFor example, given `⊢ f (g (x + y)) = f (g (y + x))`,\n`congr` produces the goals `⊢ x = y` and `⊢ y = x`,\nwhile `congr 2` produces the intended `⊢ x + y = y + x`.\n</code>",

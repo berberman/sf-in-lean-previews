@@ -1,5 +1,5 @@
 {
-  "main_sha": "534ea04ed1c45c9b6fbbcc3831a1d21b98b45447",
+  "main_sha": "877c49d45f7177ea99cf394dc0eb007b15833d8e",
   "prs": {
     "418": {
       "base_sha": "2ca0e0986d37a6073989fbb2942062ba4541b60d",
@@ -191,53 +191,6 @@
       "status": "ci-failed",
       "title": "[5/5] Show an edited block on the page as a diff against the book's",
       "url": "https://github.com/plclub/sf-in-lean/pull/507"
-    },
-    "541": {
-      "base_sha": "a911f31c05703c3028a2c6a922c8044ca71514f6",
-      "changed_variants": [
-        {
-          "audience": "solutions",
-          "volume": "hl"
-        },
-        {
-          "audience": "student",
-          "volume": "hl"
-        },
-        {
-          "audience": "terse",
-          "volume": "hl"
-        },
-        {
-          "audience": "solutions",
-          "volume": "lf"
-        },
-        {
-          "audience": "student",
-          "volume": "lf"
-        },
-        {
-          "audience": "terse",
-          "volume": "lf"
-        },
-        {
-          "audience": "solutions",
-          "volume": "ts"
-        },
-        {
-          "audience": "student",
-          "volume": "ts"
-        },
-        {
-          "audience": "terse",
-          "volume": "ts"
-        }
-      ],
-      "head_sha": "b1ee0403f53df0eecb7446d5cd91da1d014d1164",
-      "preview_path": "pr/541/head/",
-      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/51415977741",
-      "status": "published",
-      "title": "Bump Lean toolchain to 4.35.0",
-      "url": "https://github.com/plclub/sf-in-lean/pull/541"
     },
     "542": {
       "base_sha": "a911f31c05703c3028a2c6a922c8044ca71514f6",

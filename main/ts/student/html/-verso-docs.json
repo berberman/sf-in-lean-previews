@@ -90,7 +90,7 @@
  "<code>Stlc.substitution_preserves_typing_from_typing_ind (Γ : Context) (x : String) (τ' : Ty) (t v : Tm) (τ : Ty)\n  (hτ : &lt;{ ~(x →ₚ τ' ; Γ) ⊢ t ⦂ τ }&gt;) (hv : &lt;{ ∅ ⊢ v ⦂ τ' }&gt;) : &lt;{ Γ ⊢ [~x := v] t ⦂ τ }&gt;</code>",
  "940": "<code>&lt;{ ~(x →ₚ τ' ; Γ) ⊢ e ⦂ τ }&gt;</code>",
  "94":
- "<code class=\"docstring\">`lia` solves linear integer arithmetic goals.\n\nIt is a implemented as a thin wrapper around the `grind` tactic, enabling only the `lia` solver.\nPlease use `grind` instead if you need additional capabilities.\n</code>",
+ "<code class=\"docstring\">`lia` solves linear integer arithmetic goals.\n\nIt is a implemented as a thin wrapper around the `grind` tactic, enabling only the `lia` solver.\nPlease use `grind` instead if you need additional capabilities.\n\nLike `grind`, it accepts a list of extra facts and lemmas, e.g. `lia [foo n, = bar]`.\n</code>",
  "939": "<code>&lt;{ ~(x →ₚ τ' ; Γ) ⊢ c ⦂ Bool }&gt;</code>",
  "938": "<code>&lt;{ ~(x →ₚ τ' ; Γ) ⊢ if c then t else e ⦂ τ }&gt;</code>",
  "937":
@@ -422,7 +422,7 @@
  "720":
  "<code>StlcCommon.Elab.elabCtxCommon (lang : Language) (elabTy : TyElab) (Γ : TSyntax `stlcCtx) : TermElabM (Expr × Scope)</code>",
  "72":
- "<code>Nat.succ (n : Nat) : Nat</code><span class=\"sep\"></span><code class=\"docstring\">The successor of a natural number `n`.\n\nUsing `Nat.succ n` should usually be avoided in favor of `n + 1`, which is the [simp normal\nform](https://lean-lang.org/doc/reference/4.34.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
+ "<code>Nat.succ (n : Nat) : Nat</code><span class=\"sep\"></span><code class=\"docstring\">The successor of a natural number `n`.\n\nUsing `Nat.succ n` should usually be avoided in favor of `n + 1`, which is the [simp normal\nform](https://lean-lang.org/doc/reference/4.35.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
  "719": "<code>StlcCommon.Elab.CtxElab : Type</code>",
  "718": "<code>Stlc.Elab.elabCtx : CtxElab</code>",
  "717": "<code>StlcCommon.Elab.unsupportedTm : TmElab</code>",
@@ -489,7 +489,7 @@
  "671": "<code>a ⟶ b</code>",
  "670": "<code>∃ t', a ⟶ t'</code>",
  "67":
- "<code>Nat.zero : Nat</code><span class=\"sep\"></span><code class=\"docstring\">Zero, the smallest natural number.\n\nUsing `Nat.zero` explicitly should usually be avoided in favor of the literal `0`, which is the\n[simp normal form](https://lean-lang.org/doc/reference/4.34.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
+ "<code>Nat.zero : Nat</code><span class=\"sep\"></span><code class=\"docstring\">Zero, the smallest natural number.\n\nUsing `Nat.zero` explicitly should usually be avoided in favor of the literal `0`, which is the\n[simp normal form](https://lean-lang.org/doc/reference/4.35.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
  "669": "<code>a.IsValue</code>",
  "668": "<code>¬a.IsValue</code>",
  "667": "<code>a.IsNormalForm</code>",
@@ -862,7 +862,7 @@
  "440":
  "<code>Slang.multi_astep_imp_anstep (a a' : Aexp) (h : Multi AStep a a') : Multi ANStep a a'</code>",
  "44":
- "<code>Decidable.decide (p : Prop) [h : Decidable p] : Bool</code><span class=\"sep\"></span><code class=\"docstring\">Converts a decidable proposition into a `Bool`.\n\nIf `p : Prop` is decidable, then `decide p : Bool` is the Boolean value\nthat is `true` if `p` is true and `false` if `p` is false.\n</code>",
+ "<code>Decidable.decide (p : Prop) [self : Decidable p] : Bool</code><span class=\"sep\"></span><code class=\"docstring\">Converts a decidable proposition into a `Bool`.\n\nIf `p : Prop` is decidable, then `decide p : Bool` is the Boolean value\nthat is `true` if `p` is true and `false` if `p` is false.\n</code>",
  "439":
  "<code>Slang.ANStep.mult (n₁ n₂ : Nat) : (Aexp.num n₁).mult (Aexp.num n₂) ⟶n Aexp.num (n₁ * n₂)</code>",
  "438":
@@ -2575,7 +2575,7 @@
  "1250":
  "<code>StlcExtended.HasType.const (Γ : Context) (n : Nat) : HasType Γ (Tm.const n) (&lt;{ Nat }&gt;)</code>",
  "125":
- "<code class=\"docstring\">If the main goal's target type is an inductive type, `constructor` solves it with\nthe first matching constructor, or else fails.\n</code>",
+ "<code class=\"docstring\">If the main goal's target type is an inductive type, `constructor` solves it with\nthe first matching constructor, or else fails.\n\nIf more than one constructor matches, `constructor` still uses the first one, but it issues a\nwarning. Use `constructor!`, which is short for `constructor +first`, to select the first matching\nconstructor without a warning. To choose a specific constructor of a two-constructor inductive type,\nuse `left` or `right`.\n</code>",
  "1249":
  "<code>StlcExtended.HasType.app (Γ : Context) (τ₁ τ₂ : Ty) (t₁ t₂ : Tm) (h₁ : HasType Γ t₁ (&lt;{ τ₂ → τ₁ }&gt;))\n  (h₂ : HasType Γ t₂ τ₂) : HasType Γ (&lt;{ t₁ t₂ }&gt;) τ₁</code>",
  "1248":

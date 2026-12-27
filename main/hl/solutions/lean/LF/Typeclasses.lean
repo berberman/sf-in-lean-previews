@@ -1316,7 +1316,7 @@ end PartialMap
 #check @decide
 
 --  Output:
---    decide : (p : Prop) → [h : Decidable p] → Bool
+--    decide : (p : Prop) → [self : Decidable p] → Bool
 
 --  We can see that `decide` takes a proposition (like `a = b`) and a proof
 --  that that proposition is decidable (i.e., `Decidable (a = b)`), and
@@ -1325,35 +1325,42 @@ end PartialMap
 --  Here is its definition:
 
 sf_recall
-  class inductive Decidable (p : Prop) where
-    /-- Proves that `p` is decidable by supplying a proof of `¬ p` -/
-    | isFalse (h : Not p) : Decidable p
-    /-- Proves that `p` is decidable by supplying a proof of `p` -/
-    | isTrue (h : p) : Decidable p
+  class Decidable (p : Prop) where
+    intro ::
+    decide : Bool
+    reflects_decide : decide.Reflects p
 
---  In other words, `Decidable p` expresses that a single proposition `p`
---  can be settled one way or the other, computationally. (But
---  "computationally" is caveated: later we'll see that classical axioms
---  can manufacture a `Decidable p` instance that doesn't compute, and
---  explain what that means.) Like `HasTwo`'s `one_neq_two` field earlier
---  in this chapter, `Decidable.isTrue`/`Decidable.isFalse` are
---  proof-carrying: each one packages a proof — of `p` or of `¬p` —
---  alongside which case holds. `instBEqOfDecidableEq` references
---  `DecidableEq α`, which means `∀ a b : α, Decidable (a = b)`, i.e., it's
---  a shorthand for having one of these proof-carrying values for every
---  equality proposition `a = b` in `α`.
+--  In other words, `Decidable p` expresses that a proposition `p` can be
+--  settled one way or the other, computationally. (But "computationally"
+--  is caveated: later we'll see that classical axioms can manufacture a
+--  `Decidable p` instance that doesn't compute, and explain what that
+--  means.) The `Bool` field, `decide`, is `true` if `p` is believed to
+--  hold, and `false` if not. The `reflects_decide` field contains a proof
+--  of that claim, expressed using the `Bool.Reflects` function:
+
+sf_recall
+  def Bool.Reflects : Bool → Prop → Prop :=
+    fun x x_1 =>
+      match x, x_1 with
+      | false, p => ¬p
+      | true, p => p
+
+--  In other words, if `decide` is `false` then `reflects_decide` is a
+--  proof of `¬p`, while if `decide` is `true` then `reflects_decide` is
+--  proof of `p`.
 --
---  Because `decide (a = b)` genuinely computes whether `a = b` holds,
---  deriving `BEq` from `DecidableEq` this way also guarantees the result
---  is `LawfulBEq`: the `beq` it produces is certain to agree with `=`.
---  That guarantee is a fact about *this* instance, though, not something
---  `BEq` demands of every instance — as the Maps section noted, `beq`'s
---  only obligation is to return *some* `Bool`, with no proof attached,
---  unlike `Decidable`'s constructors, whose whole point is to carry one.
---  `List.elemPoly`'s `[BEq α]` constraint is therefore the weakest
---  assumption sufficient for a purely computational membership test: it
---  doesn't require the caller to have decidable equality, or even a
---  comparison that agrees with `=`, at all.
+--  `instBEqOfDecidableEq` references `DecidableEq α`, which means
+--  `∀ a b : α, Decidable (a = b)`. Because `decide (a = b)` genuinely
+--  computes whether `a = b` holds, deriving `BEq` from `DecidableEq` this
+--  way also guarantees the result is `LawfulBEq`: the `beq` it produces is
+--  certain to agree with `=`. That guarantee is a fact about *this*
+--  instance, though, not something `BEq` demands of every instance — as
+--  the Maps section noted, `beq`'s only obligation is to return *some*
+--  `Bool`, with no proof attached, unlike `Decidable`'s constructors,
+--  whose whole point is to carry one. `List.elemPoly`'s `[BEq α]`
+--  constraint is therefore the weakest assumption sufficient for a purely
+--  computational membership test: it doesn't require the caller to have
+--  decidable equality, or even a comparison that agrees with `=`, at all.
 
 --  This is also why the chapter's earlier hand-written `BEq Nat` instance
 --  — the low-priority one built directly from `Nat.beq` — is a worse
@@ -1376,10 +1383,13 @@ sf_recall
 --    "ok"
 
 --  Here, Lean synthesizes a `Decidable` instance for the proposition
---  `2 = 3` which `if` (under the covers: `ite`) case-splits on, returning
---  the `then` branch's result on matching the `isTrue` case and the `else`
---  branch's result on the `isFalse` case. Asking Lean to synthesize the
---  instance for this branched-on proposition shows which one gets used:
+--  `2 = 3`. The `if` elaborates to `ite`, which case-splits on the
+--  instance's `decide` field: the `then` branch runs when `decide = true`,
+--  and the `else` branch when `decide = false`. The proof in
+--  `reflects_decide` is supplied to whichever branch needs it.
+--
+--  Asking Lean to synthesize the instance for this branched-on proposition
+--  shows which one gets used:
 
 #synth Decidable (2 = 3)
 
@@ -1400,10 +1410,7 @@ sf_recall
 
 --  Output:
 --    @[reducible] protected def Nat.decEq : (n m : Nat) → Decidable (n = m) :=
---    fun n m =>
---      match h : n.beq m with
---      | true => isTrue ⋯
---      | false => isFalse ⋯
+--    fun n m => { decide := n.beq m, reflects_decide := ⋯ }
 
 --  So we have landed back at `Nat.beq`! It computes the result as a `Bool`
 --  and then `Nat.decEq` returns a proof of that computation's result in a
@@ -1545,15 +1552,19 @@ instance (n : Nat) : Decidable (Even n) :=
 #check @decidable_of_decidable_of_iff
 
 --  Output:
---    @decidable_of_decidable_of_iff : {p q : Prop} → [Decidable p] → (p ↔ q) → Decidable q
+--    @decidable_of_decidable_of_iff : {p q : Prop} → [dp : Decidable p] → (p ↔ q) → Decidable q
 
 --  Given a `Decidable p` instance and a proof `p ↔ q`, it produces a
 --  `Decidable q`. Here, `p` is `even n = true` — already decidable, since
 --  equality of `Bool`s always is — and `q` is `Even n`; `even_iff_Even`
---  supplies the connecting `p ↔ q`. Under the hood, it checks whether `p`
---  holds (using the `Decidable p` instance it was given) and uses the iff
---  to turn that proof of `p` or `¬p` into one of `q` or `¬q`, which it
---  then packages with `Decidable.isTrue`/`Decidable.isFalse`.
+--  supplies the connecting `p ↔ q`.
+--
+--  Under the hood, `decidable_of_decidable_of_iff` sets the `Decidable q`
+--  instance's `decide` field to match that of the `Decidable p` instance.
+--  The accompanying proof in the `Decidable q`'s `reflects_decide` field,
+--  of type `decide.Reflects q`, is constructed from the `Decidable p`
+--  instance's proof of `decide.Reflects p`, using the proof of `p ↔ q` to
+--  bridge the two.
 --
 --  Now we can complete such proofs by computation, using the `decide`
 --  tactic, and use `Even` in `if` expressions.
@@ -1568,6 +1579,25 @@ example : Even 100 := by decide
 example : ¬ Even 101 := by decide
 example : ∀ n < 10, Even (2 * n) := by decide
 example : ∀ n < 10, Even (2 * n) ∧ ¬ Even (2 * n + 1) := by decide
+
+--  As an alternative proof strategy, we could restate `even_iff_Even` as a
+--  `Reflects` fact.
+
+theorem even_reflects_Even (n : Nat) : (even n).Reflects (Even n) := by
+  rw [← even_iff_Even]
+  cases even n with
+  | true => rfl
+  | false => intro h; cases h
+
+--  Doing so lets us build the same `Decidable (Even n)` instance directly,
+--  without `decidable_of_decidable_of_iff` at all — `even n` passes
+--  straight through as the `decide` field, exactly as it would inside the
+--  combinator:
+
+example (n : Nat) : Decidable (Even n) := ⟨even n, even_reflects_Even n⟩
+
+--  This is also the route that `Nat.decEq` takes, shown earlier via
+--  `#print Nat.decEq`.
 
 --  ### `Decidable` and Classical Logic
 
@@ -1603,12 +1633,12 @@ sf_experiment
 --  conjunction with computational features of Lean such as the `decide`
 --  tactic or the `#eval` command.
 --
---  To see this concretely, consider Maps section's `TotalMap.update_same`
---  exercise, proves that updating a map with the value already stored
---  there changes nothing, for a fully generic `α` constrained only by
---  `[BEq α] [LawfulBEq α]`. If you use `by_cases` `h : a = a'` in your
---  proof and then do `#print axioms update_same` you will see
---  `Classical.choice` in the list. If you additionally require
+--  To see this concretely, consider the Maps section's
+--  `TotalMap.update_same` exercise, proves that updating a map with the
+--  value already stored there changes nothing, for a fully generic `α`
+--  constrained only by `[BEq α] [LawfulBEq α]`. If you use `by_cases`
+--  `h : a = a'` in your proof and then do `#print axioms update_same` you
+--  will see `Classical.choice` in the list. If you additionally require
 --  `[DecidableEq α]` along with `[BEq α]` and `[LawfulBEq α]`, though,
 --  then you bring a genuine decision procedure for equality in scope, and
 --  `by_cases` splits on it directly rather than falling back to the
@@ -1616,4 +1646,4 @@ sf_experiment
 
 end Reflection
 
--- Source revision: 534ea04, committed 2026-12-25 19:28 UTC
+-- Source revision: 877c49d, committed 2026-12-27 20:11 UTC

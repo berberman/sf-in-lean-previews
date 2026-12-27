@@ -2317,4 +2317,4 @@ theorem preservation (t t' : Tm) (τ : Ty)
 
 end StlcExtended
 
--- Source revision: 534ea04, committed 2026-12-25 19:28 UTC
+-- Source revision: 877c49d, committed 2026-12-27 20:11 UTC

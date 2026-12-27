@@ -99,7 +99,7 @@
  "930":
  "<code>∀ {st₂ : State} {s₂ : Result}, st'✝ =[ imp {while (b✝) {c✝}} ]=&gt; st₂ // s₂ → st''✝ = st₂ ∧ sContinue = s₂</code>",
  "93":
- "<code class=\"docstring\">`lia` solves linear integer arithmetic goals.\n\nIt is a implemented as a thin wrapper around the `grind` tactic, enabling only the `lia` solver.\nPlease use `grind` instead if you need additional capabilities.\n</code>",
+ "<code class=\"docstring\">`lia` solves linear integer arithmetic goals.\n\nIt is a implemented as a thin wrapper around the `grind` tactic, enabling only the `lia` solver.\nPlease use `grind` instead if you need additional capabilities.\n\nLike `grind`, it accepts a list of extra facts and lemmas, e.g. `lia [foo n, = bar]`.\n</code>",
  "929":
  "<code>∀ {st₂ : State} {s₂ : Result}, st✝ =[ c✝ ]=&gt; st₂ // s₂ → st'✝ = st₂ ∧ sContinue = s₂</code>",
  "928": "<code>st'✝ =[ imp {while (b✝) {c✝}} ]=&gt; st''✝ // sContinue</code>",
@@ -442,7 +442,7 @@
  "711": "<code>st[Z] - st[X] = z - n</code>",
  "710": "<code>st =[ subtract_slowly_body ]=&gt; st'</code>",
  "71":
- "<code>Nat.succ (n : Nat) : Nat</code><span class=\"sep\"></span><code class=\"docstring\">The successor of a natural number `n`.\n\nUsing `Nat.succ n` should usually be avoided in favor of `n + 1`, which is the [simp normal\nform](https://lean-lang.org/doc/reference/4.34.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
+ "<code>Nat.succ (n : Nat) : Nat</code><span class=\"sep\"></span><code class=\"docstring\">The successor of a natural number `n`.\n\nUsing `Nat.succ n` should usually be avoided in favor of `n + 1`, which is the [simp normal\nform](https://lean-lang.org/doc/reference/4.35.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
  "709": "<code>st[X] ≠ 0</code>",
  "708": "<code>SsInvariant n z st</code>",
  "707":
@@ -511,7 +511,7 @@
  "<code>FactInvariant n st✝ → factLoop = c₁✝ → FactInvariant n st'✝</code>",
  "660": "<code>factLoop = imp {x✝ := a✝}</code>",
  "66":
- "<code>Nat.zero : Nat</code><span class=\"sep\"></span><code class=\"docstring\">Zero, the smallest natural number.\n\nUsing `Nat.zero` explicitly should usually be avoided in favor of the literal `0`, which is the\n[simp normal form](https://lean-lang.org/doc/reference/4.34.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
+ "<code>Nat.zero : Nat</code><span class=\"sep\"></span><code class=\"docstring\">Zero, the smallest natural number.\n\nUsing `Nat.zero` explicitly should usually be avoided in favor of the literal `0`, which is the\n[simp normal form](https://lean-lang.org/doc/reference/4.35.0/find/?domain=Verso.Genre.Manual.section&amp;name=simp-normal-forms).\n</code>",
  "659": "<code>factLoop = imp {skip}</code>",
  "658":
  "<code>FactInvariant n st' → factLoop = imp {while (Z ≠ 0) {factBody}} → FactInvariant n st''</code>",
@@ -844,7 +844,7 @@
  "430":
  "<code class=\"docstring\">Precedence used for terms not supposed to be used as arguments (`let`, `have`, ...). </code>",
  "43":
- "<code>Decidable.decide (p : Prop) [h : Decidable p] : Bool</code><span class=\"sep\"></span><code class=\"docstring\">Converts a decidable proposition into a `Bool`.\n\nIf `p : Prop` is decidable, then `decide p : Bool` is the Boolean value\nthat is `true` if `p` is true and `false` if `p` is false.\n</code>",
+ "<code>Decidable.decide (p : Prop) [self : Decidable p] : Bool</code><span class=\"sep\"></span><code class=\"docstring\">Converts a decidable proposition into a `Bool`.\n\nIf `p : Prop` is decidable, then `decide p : Bool` is the Boolean value\nthat is `true` if `p` is true and `false` if `p` is false.\n</code>",
  "429":
  "<code>HasEval.Eval {Com : Type} {In Out : outParam Type} [self : HasEval Com In Out] : Com → In → Out → Prop</code>",
  "428":
@@ -1162,256 +1162,260 @@
  "243":
  "<code>Imp.Elab.withSourceInfoOf {kind : Name} (ref : Syntax) (stx : TSyntax kind) (canonical : Bool := true) : TSyntax kind</code>",
  "242": "<code><span class=\"literal string\">\"}\"</span> : String</code>",
- "2415":
+ "2417":
  "<code>∀ {st st' : State}, (st =[ havoc x ]=&gt; st') → p st → q st'</code>",
- "2414": "<code>HimpHoare.Com.havoc : Ident → HimpHoare.Com</code>",
- "2413": "<code>HimpHoare.ValidHoareTriple p (imp {havoc x}) q</code>",
- "2412":
+ "2416": "<code>HimpHoare.Com.havoc : Ident → HimpHoare.Com</code>",
+ "2415": "<code>HimpHoare.ValidHoareTriple p (imp {havoc x}) q</code>",
+ "2414":
  "<code>HimpHoare2.hoare_havoc_weakest (p q : Assertion) (x : Ident) (h : HimpHoare.ValidHoareTriple p (imp {havoc x}) q) :\n  p ↠ havoc_pre x q</code>",
- "2411":
+ "2413":
  "<code>HimpHoare.validHoareTriple_def {P : Assertion} {c : HimpHoare.Com} {Q : Assertion} :\n  {{P}} ~c {{Q}} ↔ ∀ {st st' : State}, (st =[ c ]=&gt; st') → P st → Q st'</code>",
- "2410":
+ "2412":
  "<code>HimpHoare.ValidHoareTriple (P : Assertion) (c : HimpHoare.Com) (Q : Assertion) : Prop</code>",
- "241": "<code><span class=\"literal string\">\"{\"</span> : String</code>",
- "2409": "<code>HimpHoare.Com</code>",
- "2408":
+ "2411": "<code>HimpHoare.Com</code>",
+ "2410":
  "<code>HimpHoare2.validHoareTriple_def' {P : Assertion} {c : HimpHoare.Com} {Q : Assertion} :\n  HimpHoare.ValidHoareTriple P c Q ↔ ∀ {st st' : State}, (st =[ c ]=&gt; st') → P st → Q st'</code>",
- "2407": "<code>p st</code>",
- "2406":
+ "241": "<code><span class=\"literal string\">\"{\"</span> : String</code>",
+ "2409": "<code>p st</code>",
+ "2408":
  "<code>∀ {st st' : State}, (st =[ x := a ]=&gt; st') → p st → q st'</code>",
- "2405": "<code>{{p}} x := a {{q}}</code>",
- "2404":
+ "2407": "<code>{{p}} x := a {{q}}</code>",
+ "2406":
  "<code>hoare_asgn_weakest (q : Assertion) (x : Ident) (a : Aexp) : IsWp ({{q [x ↦ a]}}) (imp {x := a}) q</code>",
- "2403": "<code>st[Y] ≤ 4</code>",
- "2402": "<code>(X →ₜ st[Y] + 1 ; st)[X] ≤ 5</code>",
- "2401": "<code>st =[ X := Y + 1 ]=&gt; X →ₜ st[Y] + 1 ; st</code>",
- "2400": "<code>p' st</code>",
+ "2405": "<code>st[Y] ≤ 4</code>",
+ "2404": "<code>(X →ₜ st[Y] + 1 ; st)[X] ≤ 5</code>",
+ "2403": "<code>st =[ X := Y + 1 ]=&gt; X →ₜ st[Y] + 1 ; st</code>",
+ "2402": "<code>p' st</code>",
+ "2401":
+ "<code>∀ {st st' : State}, (st =[ X := Y + 1 ]=&gt; st') → p' st → st'[X] ≤ 5</code>",
+ "2400": "<code>{{p'}} X := Y + 1 {{X ≤ 5}}</code>",
  "240": "<code><span class=\"literal string\">\"aexp \"</span> : String</code>",
  "24":
  "<code class=\"docstring\">Theorems tagged with the `simp` attribute are used by the simplifier\n(i.e., the `simp` tactic, and its variants) to simplify expressions occurring in your goals.\nWe call theorems tagged with the `simp` attribute \"simp theorems\" or \"simp lemmas\".\nLean maintains a database/index containing all active simp theorems.\nHere is an example of a simp theorem.\n```lean\n@[simp] theorem ne_eq (a b : α) : (a ≠ b) = Not (a = b) := rfl\n```\nThis simp theorem instructs the simplifier to replace instances of the term\n`a ≠ b` (e.g. `x + 0 ≠ y`) with `Not (a = b)` (e.g., `Not (x + 0 = y)`).\nThe simplifier applies simp theorems in one direction only:\nif `A = B` is a simp theorem, then `simp` replaces `A`s with `B`s,\nbut it doesn't replace `B`s with `A`s. Hence a simp theorem should have the\nproperty that its right-hand side is \"simpler\" than its left-hand side.\nIn particular, `=` and `↔` should not be viewed as symmetric operators in this situation.\nThe following would be a terrible simp theorem (if it were even allowed):\n```lean\n@[simp] lemma mul_right_inv_bad (a : G) : 1 = a * a⁻¹ := ...\n```\nReplacing 1 with a * a⁻¹ is not a sensible default direction to travel.\nEven worse would be a theorem that causes expressions to grow without bound,\ncausing simp to loop forever.\n\nBy default the simplifier applies `simp` theorems to an expression `e`\nafter its sub-expressions have been simplified.\nWe say it performs a bottom-up simplification.\nYou can instruct the simplifier to apply a theorem before its sub-expressions\nhave been simplified by using the modifier `↓`. Here is an example\n```lean\n@[simp↓] theorem not_and_eq (p q : Prop) : (¬ (p ∧ q)) = (¬p ∨ ¬q) :=\n```\n\nYou can instruct the simplifier to rewrite the lemma from right-to-left:\n```lean\nattribute @[simp ←] and_assoc\n```\n\nWhen multiple simp theorems are applicable, the simplifier uses the one with highest priority.\nThe equational theorems of functions are applied at very low priority (100 and below).\nIf there are several with the same priority, it is uses the \"most recent one\". Example:\n```lean\n@[simp high] theorem cond_true (a b : α) : cond true a b = a := rfl\n@[simp low+1] theorem or_true (p : Prop) : (p ∨ True) = True :=\n  propext &lt;| Iff.intro (fun _ =&gt; trivial) (fun _ =&gt; Or.inr trivial)\n@[simp 100] theorem ite_self {d : Decidable c} (a : α) : ite c a a = a := by\n  cases d &lt;;&gt; rfl\n```\n</code>",
  "2399":
- "<code>∀ {st st' : State}, (st =[ X := Y + 1 ]=&gt; st') → p' st → st'[X] ≤ 5</code>",
- "2398": "<code>{{p'}} X := Y + 1 {{X ≤ 5}}</code>",
- "2397":
  "<code>is_wp_example : IsWp ({{Y ≤ 4}}) (imp {X := Y + 1}) ({{X ≤ 5}})</code>",
- "2396":
+ "2398":
  "<code>isWp_def {p : Assertion} {c : Com} {q : Assertion} :\n  IsWp p c q ↔ ValidHoareTriple p c q ∧ ∀ (p' : Assertion), {{p'}} ~c {{q}} → p' ↠ p</code>",
- "2395": "<code>IsWp (p : Assertion) (c : Com) (q : Assertion) : Prop</code>",
- "2394": "<code>¬st[\"X\"] = 1 + n</code>",
- "2393": "<code>st[\"X\"] = 1 + n</code>",
- "2392":
+ "2397": "<code>IsWp (p : Assertion) (c : Com) (q : Assertion) : Prop</code>",
+ "2396": "<code>¬st[\"X\"] = 1 + n</code>",
+ "2395": "<code>st[\"X\"] = 1 + n</code>",
+ "2394":
  "<code>SparseAnnotations.dfib_correct (n : Nat) : (dfib n).OuterTripleValid</code>",
- "2391": "<code>SparseAnnotations.dfib (n : Nat) : Decorated</code>",
- "2390": "<code>st[\"X\"] = 0</code>",
+ "2393": "<code>SparseAnnotations.dfib (n : Nat) : Decorated</code>",
+ "2392": "<code>st[\"X\"] = 0</code>",
+ "2391": "<code>SparseAnnotations.T : Ident</code>",
+ "2390":
+ "<code>SparseAnnotations.factorial_outer_triple_valid (m : Nat) : (factorialDec m).OuterTripleValid</code>",
  "239":
  "<code>Lean.Parser.Category.term : Lean.Parser.Category</code><span class=\"sep\"></span><code class=\"docstring\">`term` is the builtin syntax category for terms. A term denotes an expression\nin lean's type theory, for example `2 + 2` is a term. The difference between\n`Term` and `Expr` is that the former is a kind of syntax, while the latter is\nthe result of elaboration. For example `by simp` is also a `Term`, but it elaborates\nto different `Expr`s depending on the context. </code>",
- "2389": "<code>SparseAnnotations.T : Ident</code>",
- "2388":
- "<code>SparseAnnotations.factorial_outer_triple_valid (m : Nat) : (factorialDec m).OuterTripleValid</code>",
- "2387": "<code>SparseAnnotations.factorialDec (m : Nat) : Decorated</code>",
- "2386": "<code>¬st[\"X\"] = n</code>",
- "2385":
+ "2389": "<code>SparseAnnotations.factorialDec (m : Nat) : Decorated</code>",
+ "2388": "<code>¬st[\"X\"] = n</code>",
+ "2387":
  "<code>SparseAnnotations.dpow2_down_correct (n : Nat) : (dpow2Down n).OuterTripleValid</code>",
- "2384": "<code>SparseAnnotations.dpow2Down (n : Nat) : Decorated</code>",
- "2383":
+ "2386": "<code>SparseAnnotations.dpow2Down (n : Nat) : Decorated</code>",
+ "2385":
  "<code>SparseAnnotations.subtract_slowly_correct (m p : Nat) : (subtractSlowlyDec m p).OuterTripleValid</code>",
- "2382":
+ "2384":
  "<code>SparseAnnotations.subtractSlowlyDec (m p : Nat) : Decorated</code>",
- "2381":
+ "2383":
  "<code>SparseAnnotations.two_loops_correct (a b c : Nat) : (twoLoopsDec a b c).OuterTripleValid</code>",
- "2380": "<code>SparseAnnotations.twoLoopsDec (a b c : Nat) : Decorated</code>",
+ "2382": "<code>SparseAnnotations.twoLoopsDec (a b c : Nat) : Decorated</code>",
+ "2381":
+ "<code>SparseAnnotations.square_simpler_outer_triple_valid (m : Nat) : (squareSimplerDec m).OuterTripleValid</code>",
+ "2380":
+ "<code>SparseAnnotations.squareSimplerDec (m : Nat) : Decorated</code>",
  "238": "<code><span class=\"literal string\">\"~\"</span> : String</code>",
  "2379":
- "<code>SparseAnnotations.square_simpler_outer_triple_valid (m : Nat) : (squareSimplerDec m).OuterTripleValid</code>",
- "2378":
- "<code>SparseAnnotations.squareSimplerDec (m : Nat) : Decorated</code>",
- "2377":
  "<code>Nat.le_mul_of_pos_right {m : Nat} (n : Nat) (h : 0 &lt; m) : n ≤ n * m</code>",
- "2376": "<code>st[X] ≤ st[X] * st[Y]</code>",
- "2375":
+ "2378": "<code>st[X] ≤ st[X] * st[Y]</code>",
+ "2377":
  "<code>Nat.mul_le_mul_left {n m : Nat} (k : Nat) (h : n ≤ m) : k * n ≤ k * m</code>",
- "2374": "<code>st[X] * st[Y] ≤ st[X] * st[X]</code>",
- "2373": "<code>Nat.mul_sub (n m k : Nat) : n * (m - k) = n * m - n * k</code>",
- "2372": "<code>st[Y] ≤ st[X]</code>",
- "2371": "<code>st[\"Y\"] = 0</code>",
- "2370": "<code>st[Z] = st[X] * (st[X] - st[Y])</code>",
- "237": "<code><span class=\"literal string\">\")\"</span> : String</code>",
- "2369":
+ "2376": "<code>st[X] * st[Y] ≤ st[X] * st[X]</code>",
+ "2375": "<code>Nat.mul_sub (n m k : Nat) : n * (m - k) = n * m - n * k</code>",
+ "2374": "<code>st[Y] ≤ st[X]</code>",
+ "2373": "<code>st[\"Y\"] = 0</code>",
+ "2372": "<code>st[Z] = st[X] * (st[X] - st[Y])</code>",
+ "2371":
  "<code>SparseAnnotations.square_dec'_correct (n : Nat) : (squareDec' n).OuterTripleValid</code>",
- "2368": "<code>SparseAnnotations.squareDec' (n : Nat) : Decorated</code>",
- "2367": "<code>st[Z] + (st[X] * y + st[X]) = m * m</code>",
- "2366": "<code>Nat.mul_succ (n m : Nat) : n * m.succ = n * m + n</code>",
- "2365": "<code>¬y + 1 = 0</code>",
- "2364": "<code>st[Z] + st[X] * (y + 1) = m * m</code>",
- "2363": "<code>¬0 = 0</code>",
- "2362": "<code>st[Z] + st[X] * 0 = m * m</code>",
- "2361": "<code>¬y = 0</code>",
- "2360": "<code>st[Z] + st[X] * y = m * m</code>",
+ "2370": "<code>SparseAnnotations.squareDec' (n : Nat) : Decorated</code>",
+ "237": "<code><span class=\"literal string\">\")\"</span> : String</code>",
+ "2369": "<code>st[Z] + (st[X] * y + st[X]) = m * m</code>",
+ "2368": "<code>Nat.mul_succ (n m : Nat) : n * m.succ = n * m + n</code>",
+ "2367": "<code>¬y + 1 = 0</code>",
+ "2366": "<code>st[Z] + st[X] * (y + 1) = m * m</code>",
+ "2365": "<code>¬0 = 0</code>",
+ "2364": "<code>st[Z] + st[X] * 0 = m * m</code>",
+ "2363": "<code>¬y = 0</code>",
+ "2362": "<code>st[Z] + st[X] * y = m * m</code>",
+ "2361": "<code>¬st[\"Y\"] = 0</code>",
+ "2360": "<code>st[Z] + st[X] * st[Y] = m * m</code>",
  "236": "<code><span class=\"literal string\">\"(\"</span> : String</code>",
- "2359": "<code>¬st[\"Y\"] = 0</code>",
- "2358": "<code>st[Z] + st[X] * st[Y] = m * m</code>",
- "2357":
+ "2359":
  "<code>SparseAnnotations.square_outer_triple_valid (m : Nat) : (squareDec m).OuterTripleValid</code>",
- "2356": "<code>SparseAnnotations.squareDec (m : Nat) : Decorated</code>",
- "2355":
+ "2358": "<code>SparseAnnotations.squareDec (m : Nat) : Decorated</code>",
+ "2357":
  "<code>SparseAnnotations.sqrt_correct (m : Nat) : (sqrtDec m).OuterTripleValid</code>",
- "2354": "<code>SparseAnnotations.sqrtDec (m : Nat) : Decorated</code>",
- "2353":
+ "2356": "<code>SparseAnnotations.sqrtDec (m : Nat) : Decorated</code>",
+ "2355":
  "<code>SparseAnnotations.parity_outer_triple_valid (m : Nat) : (parityDec m).OuterTripleValid</code>",
- "2352": "<code>SparseAnnotations.parityDec (m : Nat) : Decorated</code>",
- "2351":
+ "2354": "<code>SparseAnnotations.parityDec (m : Nat) : Decorated</code>",
+ "2353":
  "<code>SparseAnnotations.div_mod_outer_triple_valid (a b : Nat) : (divModDec a b).OuterTripleValid</code>",
- "2350": "<code>SparseAnnotations.divModDec (a b : Nat) : Decorated</code>",
+ "2352": "<code>SparseAnnotations.divModDec (a b : Nat) : Decorated</code>",
+ "2351":
+ "<code>SparseAnnotations.if_minus_plus_correct : ifMinusPlusDec.OuterTripleValid</code>",
+ "2350": "<code>SparseAnnotations.ifMinusPlusDec : Decorated</code>",
  "235": "<code><span class=\"literal string\">\" * \"</span> : String</code>",
  "2349":
- "<code>SparseAnnotations.if_minus_plus_correct : ifMinusPlusDec.OuterTripleValid</code>",
- "2348": "<code>SparseAnnotations.ifMinusPlusDec : Decorated</code>",
- "2347":
  "<code>SparseAnnotations.if_minus_correct : ifMinusDec.OuterTripleValid</code>",
- "2346": "<code>SparseAnnotations.ifMinusDec : Decorated</code>",
- "2345":
+ "2348": "<code>SparseAnnotations.ifMinusDec : Decorated</code>",
+ "2347":
  "<code>SparseAnnotations.swap_correct (m n : Nat) : (swapDec m n).OuterTripleValid</code>",
- "2344": "<code>SparseAnnotations.swapDec (m n : Nat) : Decorated</code>",
- "2343":
+ "2346": "<code>SparseAnnotations.swapDec (m n : Nat) : Decorated</code>",
+ "2345":
  "<code>SparseAnnotations.Decorated.mk (pre : Assertion) (body : DCom) (post : Assertion) : Decorated</code>",
- "2342":
+ "2344":
  "<code>SparseAnnotations.dec_while_correct : decWhile.OuterTripleValid</code>",
- "2341": "<code>DCom.VerificationConditions dec.post dec.body</code>",
- "2340": "<code>dec.pre ↠ DCom.awp dec.post dec.body</code>",
- "234": "<code><span class=\"literal string\">\" - \"</span> : String</code>",
- "2339":
+ "2343": "<code>DCom.VerificationConditions dec.post dec.body</code>",
+ "2342": "<code>dec.pre ↠ DCom.awp dec.post dec.body</code>",
+ "2341":
  "<code>SparseAnnotations.verification_correct (dec : Decorated) (hvc : dec.VerificationConditions) : dec.OuterTripleValid</code>",
- "2338": "<code>a st</code>",
- "2337": "<code>post st</code>",
- "2336": "<code>a st ∧ post st</code>",
- "2335": "<code>st =[ «skip» ]=&gt; st'</code>",
- "2334": "<code>inv st ∧ ¬Bexp.eval st b = true</code>",
- "2333": "<code>inv st ∧ Bexp.eval st b = true</code>",
- "2332": "<code>ValidHoareTriple (DCom.awp inv body) body.erase inv</code>",
- "2331": "<code>DCom.VerificationConditions inv body</code>",
- "2330":
+ "2340": "<code>a st</code>",
+ "234": "<code><span class=\"literal string\">\" - \"</span> : String</code>",
+ "2339": "<code>post st</code>",
+ "2338": "<code>a st ∧ post st</code>",
+ "2337": "<code>st =[ «skip» ]=&gt; st'</code>",
+ "2336": "<code>inv st ∧ ¬Bexp.eval st b = true</code>",
+ "2335": "<code>inv st ∧ Bexp.eval st b = true</code>",
+ "2334": "<code>ValidHoareTriple (DCom.awp inv body) body.erase inv</code>",
+ "2333": "<code>DCom.VerificationConditions inv body</code>",
+ "2332":
  "<code>∀ (st : State), inv st ∧ Bexp.eval st b = true → DCom.awp inv body st</code>",
+ "2331":
+ "<code>∀ (st : State), inv st ∧ Bexp.eval st b ≠ true → post st</code>",
+ "2330":
+ "<code>(∀ (st : State), inv st ∧ Bexp.eval st b ≠ true → post st) ∧\n  (∀ (st : State), inv st ∧ Bexp.eval st b = true → DCom.awp inv body st) ∧ DCom.VerificationConditions inv body</code>",
  "233": "<code><span class=\"literal string\">\" + \"</span> : String</code>",
  "2329":
- "<code>∀ (st : State), inv st ∧ Bexp.eval st b ≠ true → post st</code>",
- "2328":
- "<code>(∀ (st : State), inv st ∧ Bexp.eval st b ≠ true → post st) ∧\n  (∀ (st : State), inv st ∧ Bexp.eval st b = true → DCom.awp inv body st) ∧ DCom.VerificationConditions inv body</code>",
- "2327":
  "<code>∀ (post : Assertion), DCom.VerificationConditions post body → ValidHoareTriple (DCom.awp post body) body.erase post</code>",
- "2326": "<code>ValidHoareTriple (DCom.awp post d₂) d₂.erase post</code>",
- "2325": "<code>ValidHoareTriple (DCom.awp post d₁) d₁.erase post</code>",
- "2324": "<code>DCom.VerificationConditions post d₁</code>",
- "2323":
+ "2328": "<code>ValidHoareTriple (DCom.awp post d₂) d₂.erase post</code>",
+ "2327": "<code>ValidHoareTriple (DCom.awp post d₁) d₁.erase post</code>",
+ "2326": "<code>DCom.VerificationConditions post d₁</code>",
+ "2325":
  "<code>DCom.VerificationConditions post d₁ ∧ DCom.VerificationConditions post d₂</code>",
- "2322":
+ "2324":
  "<code>SparseAnnotations.Decorated.VerificationConditions (dec : Decorated) : Prop</code>",
- "2321": "<code>DCom.VerificationConditions post d₂</code>",
- "2320": "<code>DCom.VerificationConditions (DCom.awp post d₂) d₁</code>",
+ "2323": "<code>DCom.VerificationConditions post d₂</code>",
+ "2322": "<code>DCom.VerificationConditions (DCom.awp post d₂) d₁</code>",
+ "2321":
+ "<code>DCom.VerificationConditions (DCom.awp post d₂) d₁ ∧ DCom.VerificationConditions post d₂</code>",
+ "2320":
+ "<code>∀ (post : Assertion), DCom.VerificationConditions post d₂ → ValidHoareTriple (DCom.awp post d₂) d₂.erase post</code>",
  "232":
  "<code>Lean.Parser.ident : Lean.Parser.Parser</code><span class=\"sep\"></span><code class=\"docstring\">The parser `ident` parses a single identifier, possibly with namespaces, such as `foo` or\n`bar.baz`. The identifier must not be a declared token, so for example it will not match `\"def\"`\nbecause `def` is a keyword token. Tokens are implicitly declared by using them in string literals\nin parser declarations, so `syntax foo := \"bla\"` will make `bla` no longer legal as an identifier.\n\nIdentifiers can contain special characters or keywords if they are escaped using the `«»` characters:\n`«def»` is an identifier named `def`, and `«x»` is treated the same as `x`. This is useful for\nusing disallowed characters in identifiers such as `«foo.bar».baz` or `«hello world»`.\n\nThis parser has arity 1: it produces a `Syntax.ident` node containing the parsed identifier.\nYou can use `TSyntax.getId` to extract the name from the resulting syntax object. </code>",
  "2319":
- "<code>DCom.VerificationConditions (DCom.awp post d₂) d₁ ∧ DCom.VerificationConditions post d₂</code>",
- "2318":
- "<code>∀ (post : Assertion), DCom.VerificationConditions post d₂ → ValidHoareTriple (DCom.awp post d₂) d₂.erase post</code>",
- "2317":
  "<code>∀ (post : Assertion), DCom.VerificationConditions post d₁ → ValidHoareTriple (DCom.awp post d₁) d₁.erase post</code>",
- "2316":
+ "2318":
  "<code>DCom.VerificationConditions post\n  (sdcom {\n    skip\n  })</code>",
- "2315": "<code>DCom.VerificationConditions post d</code>",
- "2314":
+ "2317": "<code>DCom.VerificationConditions post d</code>",
+ "2316":
  "<code>SparseAnnotations.vc_correct (d : DCom) (post : Assertion) (hvc : DCom.VerificationConditions post d) :\n  ValidHoareTriple (DCom.awp post d) d.erase post</code>",
- "2313":
+ "2315":
  "<code>SparseAnnotations.validHoareTriple_def' {P : Assertion} {c : Com} {Q : Assertion} :\n  ValidHoareTriple P c Q ↔ ∀ {st st' : State}, (st =[ c ]=&gt; st') → P st → Q st'</code>",
- "2312":
+ "2314":
  "<code>SparseAnnotations.DCom.VerificationConditions (post : Assertion) (d : DCom) : Prop</code>",
- "2311":
+ "2313":
  "<code>SparseAnnotations.DCom.awp (post : Assertion) (d : DCom) : Assertion</code>",
- "2310":
+ "2312":
  "<code>SparseAnnotations.Decorated.outerTripleValid_def {dec : Decorated} :\n  dec.OuterTripleValid ↔ ValidHoareTriple dec.pre dec.body.erase dec.post</code>",
+ "2311":
+ "<code>SparseAnnotations.Decorated.OuterTripleValid (dec : Decorated) : Prop</code>",
+ "2310": "<code>SparseAnnotations.DCom.erase (d : DCom) : Com</code>",
  "231":
  "<code>Lean.Parser.numLit : Lean.Parser.Parser</code><span class=\"sep\"></span><code class=\"docstring\">The parser `num` parses a numeric literal in several bases:\n\n* Decimal: `129`\n* Hexadecimal: `0xdeadbeef`\n* Octal: `0o755`\n* Binary: `0b1101`\n\nThis parser has arity 1: it produces a `numLitKind` node containing an atom with the text of the\nliteral.\nYou can use `TSyntax.getNat` to extract the number from the resulting syntax object. </code>",
- "2309":
- "<code>SparseAnnotations.Decorated.OuterTripleValid (dec : Decorated) : Prop</code>",
- "2308": "<code>SparseAnnotations.DCom.erase (d : DCom) : Com</code>",
- "2307": "<code>SparseAnnotations.decWhile : Decorated</code>",
- "2306":
+ "2309": "<code>SparseAnnotations.decWhile : Decorated</code>",
+ "2308":
  "<code>SparseAnnotations.DCom.Delab.unexpandAssert : Unexpander</code>",
- "2305":
+ "2307":
  "<code>SparseAnnotations.DCom.Delab.unexpandWhileDo : Unexpander</code>",
- "2304": "<code>SparseAnnotations.DCom.Delab.unexpandCond : Unexpander</code>",
- "2303": "<code>SparseAnnotations.DCom.Delab.unexpandSeq : Unexpander</code>",
- "2302": "<code>SparseAnnotations.DCom.Delab.unexpandAsgn : Unexpander</code>",
- "2301":
+ "2306": "<code>SparseAnnotations.DCom.Delab.unexpandCond : Unexpander</code>",
+ "2305": "<code>SparseAnnotations.DCom.Delab.unexpandSeq : Unexpander</code>",
+ "2304": "<code>SparseAnnotations.DCom.Delab.unexpandAsgn : Unexpander</code>",
+ "2303":
  "<code>SparseAnnotations.DCom.asgn (x : _root_.Ident) (a : Aexp) : DCom</code>",
- "2300": "<code>SparseAnnotations.DCom.Delab.delabSkip : Delab</code>",
+ "2302": "<code>SparseAnnotations.DCom.Delab.delabSkip : Delab</code>",
+ "2301":
+ "<code>SparseAnnotations.DCom.Delab.getDCom? (stx : Term) : Option (TSyntax `sparse_dcom)</code>",
+ "2300": "<code>TSyntax `sparse_dcom</code>",
  "230":
  "<code class=\"docstring\">Maximum precedence used in term parsers, in particular for terms in\nfunction position (`ident`, `paren`, ...)\n</code>",
  "23":
  "<code class=\"docstring\">Pattern matching. `match e, ... with | p, ... =&gt; f | ...` matches each given\nterm `e` against each pattern `p` of a match alternative. When all patterns\nof an alternative match, the `match` term evaluates to the value of the\ncorresponding right-hand side `f` with the pattern variables bound to the\nrespective matched values.\nIf used as `match h : e, ... with | p, ... =&gt; f | ...`, `h : e = p` is available\nwithin `f`.\n\nWhen not constructing a proof, `match` does not automatically substitute variables\nmatched on in dependent variables' types. Use `match (generalizing := true) ...` to\nenforce this.\n\nSyntax quotations can also be used in a pattern match.\nThis matches a `Syntax` value against quotations, pattern variables, or `_`.\n\nQuoted identifiers only match identical identifiers - custom matching such as by the preresolved\nnames only should be done explicitly.\n\n`Syntax.atom`s are ignored during matching by default except when part of a built-in literal.\nFor users introducing new atoms, we recommend wrapping them in dedicated syntax kinds if they\nshould participate in matching.\nFor example, in\n```lean\nsyntax \"c\" (\"foo\" &lt;|&gt; \"bar\") ...\n```\n`foo` and `bar` are indistinguishable during matching, but in\n```lean\nsyntax foo := \"foo\"\nsyntax \"c\" (foo &lt;|&gt; \"bar\") ...\n```\nthey are not.\n</code>",
  "2299":
- "<code>SparseAnnotations.DCom.Delab.getDCom? (stx : Term) : Option (TSyntax `sparse_dcom)</code>",
- "2298": "<code>TSyntax `sparse_dcom</code>",
- "2297":
  "<code>SparseAnnotations.DCom.Delab.sparse_dcom.parenthesizer.wrapParens (stx : Syntax) : Syntax</code>",
- "2296":
+ "2298":
  "<code>SparseAnnotations.DCom.Delab.sparse_dcom.parenthesizer : CategoryParenthesizer</code>",
- "2295": "<code>Lean.Parser.Category.sparse_dcom : Parser.Category</code>",
- "2294": "<code>Lean.TSyntax `sparse_dcom</code>",
- "2293":
+ "2297": "<code>Lean.Parser.Category.sparse_dcom : Parser.Category</code>",
+ "2296": "<code>Lean.TSyntax `sparse_dcom</code>",
+ "2295":
  "<code><span class=\"literal string\">\"sdcom\"</span> : String</code>",
- "2292":
+ "2294":
  "<code><span class=\"literal string\">\"assert\"</span> : String</code>",
- "2291": "<code>Lean.Parser.Category.sparse_dcom : Lean.Parser.Category</code>",
- "2290":
+ "2293": "<code>Lean.Parser.Category.sparse_dcom : Lean.Parser.Category</code>",
+ "2292":
  "<code>SparseAnnotations.Decorated.post (self : Decorated) : Assertion</code>",
+ "2291":
+ "<code>SparseAnnotations.Decorated.body (self : Decorated) : DCom</code>",
+ "2290":
+ "<code>SparseAnnotations.Decorated.pre (self : Decorated) : Assertion</code>",
  "229":
  "<code>Lean.Parser.Category.imp_aexp : Lean.Parser.Category</code><span class=\"sep\"></span><code class=\"docstring\">Arithmetic expressions of Imp </code>",
- "2289":
- "<code>SparseAnnotations.Decorated.body (self : Decorated) : DCom</code>",
+ "2289": "<code>SparseAnnotations.Decorated : Type</code>",
  "2288":
- "<code>SparseAnnotations.Decorated.pre (self : Decorated) : Assertion</code>",
- "2287": "<code>SparseAnnotations.Decorated : Type</code>",
- "2286":
  "<code>SparseAnnotations.DCom.assert (assertion : Assertion) : DCom</code>",
- "2285":
+ "2287":
  "<code>SparseAnnotations.DCom.whileDo (b : Bexp) (invariant : Assertion) (body : DCom) : DCom</code>",
- "2284":
+ "2286":
  "<code>SparseAnnotations.DCom.cond (b : Bexp) (thenBranch elseBranch : DCom) : DCom</code>",
- "2283":
+ "2285":
  "<code>SparseAnnotations.DCom.asgn (x : Ident) (a : Aexp) : DCom</code>",
- "2282": "<code>SparseAnnotations.DCom.seq (first second : DCom) : DCom</code>",
- "2281": "<code>SparseAnnotations.DCom.skip : DCom</code>",
- "2280": "<code>SparseAnnotations.DCom : Type</code>",
+ "2284": "<code>SparseAnnotations.DCom.seq (first second : DCom) : DCom</code>",
+ "2283": "<code>SparseAnnotations.DCom.skip : DCom</code>",
+ "2282": "<code>SparseAnnotations.DCom : Type</code>",
+ "2281": "<code>st[X] = 1 + n</code>",
+ "2280": "<code>¬st[X] = 1 + n</code>",
  "228": "<code><span class=\"literal string\">\"Z\"</span> : String</code>",
- "2279": "<code>st[X] = 1 + n</code>",
- "2278": "<code>¬st[X] = 1 + n</code>",
- "2277": "<code>0 &lt; st[X]</code>",
- "2276": "<code>st[Y] = fib (st[X] - 1)</code>",
- "2275": "<code>st[Z] = fib st[X]</code>",
- "2274": "<code>dfib_correct (n : Nat) : (dfib n).OuterTripleValid</code>",
- "2273": "<code>dfib (n : Nat) : Decorated</code>",
- "2272": "<code><span class=\"literal string\">\"T\"</span> : String</code>",
- "2271": "<code>T : Ident</code>",
- "2270": "<code>Nat.add_comm (n m : Nat) : n + m = m + n</code>",
+ "2279": "<code>0 &lt; st[X]</code>",
+ "2278": "<code>st[Y] = fib (st[X] - 1)</code>",
+ "2277": "<code>st[Z] = fib st[X]</code>",
+ "2276": "<code>dfib_correct (n : Nat) : (dfib n).OuterTripleValid</code>",
+ "2275": "<code>dfib (n : Nat) : Decorated</code>",
+ "2274": "<code><span class=\"literal string\">\"T\"</span> : String</code>",
+ "2273": "<code>T : Ident</code>",
+ "2272": "<code>Nat.add_comm (n m : Nat) : n + m = m + n</code>",
+ "2271": "<code>k + 1 &gt; 0</code>",
+ "2270": "<code>0 &gt; 0</code>",
  "227": "<code>Z : Ident</code>",
- "2269": "<code>k + 1 &gt; 0</code>",
- "2268": "<code>0 &gt; 0</code>",
- "2267":
+ "2269":
  "<code>Nat.pred : Nat → Nat</code><span class=\"sep\"></span><code class=\"docstring\">The predecessor of a natural number is one less than it. The predecessor of `0` is defined to be\n`0`.\n\nThis definition is overridden in the compiler with an efficient implementation. This definition is\nthe logical model.\n</code>",
- "2266": "<code>n &gt; 0</code>",
- "2265":
+ "2268": "<code>n &gt; 0</code>",
+ "2267":
  "<code>fib_eqn (n : Nat) (h : n &gt; 0) : fib n + fib n.pred = fib (1 + n)</code>",
- "2264": "<code>fib : Nat → Nat</code>",
- "2263":
+ "2266": "<code>fib : Nat → Nat</code>",
+ "2265":
  "<code class=\"docstring\">`repeat tac` repeatedly applies `tac` so long as it succeeds.\nThe tactic `tac` may be a tactic sequence, and if `tac` fails at any point in its execution,\n`repeat` will revert any partial changes that `tac` made to the tactic state.\n\nThe tactic `tac` should eventually fail, otherwise `repeat tac` will run indefinitely.\n\nSee also:\n* `try tac` is like `repeat tac` but will apply `tac` at most once.\n* `repeat' tac` recursively applies `tac` to each goal.\n* `first | tac1 | tac2` implements the backtracking used by `repeat`\n</code>",
- "2262": "<code>¬st[X] = n</code>",
- "2261": "<code>st[Z] = pow2 st[X]</code>",
- "2260": "<code>st[Y] = pow2 (st[X] + 1) - 1</code>",
- "226": "<code><span class=\"literal string\">\"Y\"</span> : String</code>",
- "2259": "<code>∀ (n : Nat), n + 2 = n + 1 + 1</code>",
- "2258":
+ "2264": "<code>¬st[X] = n</code>",
+ "2263": "<code>st[Z] = pow2 st[X]</code>",
+ "2262": "<code>st[Y] = pow2 (st[X] + 1) - 1</code>",
+ "2261": "<code>∀ (n : Nat), n + 2 = n + 1 + 1</code>",
+ "2260":
  "<code>dpow2_down_correct (n : Nat) : (dpow2Dec n).OuterTripleValid</code>",
- "2257": "<code>1 ≤ pow2 n</code>",
+ "226": "<code><span class=\"literal string\">\"Y\"</span> : String</code>",
+ "2259": "<code>1 ≤ pow2 n</code>",
+ "2258":
+ "<code>Nat.le.step {n m : Nat} : n.le m → n.le m.succ</code><span class=\"sep\"></span><code class=\"docstring\">If `n ≤ m`, then `n ≤ m + 1`. </code>",
+ "2257":
+ "<code>Nat.le.refl {n : Nat} : n.le n</code><span class=\"sep\"></span><code class=\"docstring\">Non-strict inequality is reflexive: `n ≤ n` </code>",
  "2256": "<code>one_le_pow2 (n : Nat) : 1 ≤ pow2 n</code>",
  "2255": "<code>pow2_add_one (n : Nat) : pow2 (n + 1) = pow2 n + pow2 n</code>",
  "2254": "<code>dpow2Dec (n : Nat) : Decorated</code>",
@@ -3000,7 +3004,7 @@
  "1241": "<code>eval st b₁✝.optimize0plus = eval st b₁✝</code>",
  "1240": "<code>Bexp.optimize0plus_sound : TransSound optimize0plus</code>",
  "124":
- "<code class=\"docstring\">If the main goal's target type is an inductive type, `constructor` solves it with\nthe first matching constructor, or else fails.\n</code>",
+ "<code class=\"docstring\">If the main goal's target type is an inductive type, `constructor` solves it with\nthe first matching constructor, or else fails.\n\nIf more than one constructor matches, `constructor` still uses the first one, but it issues a\nwarning. Use `constructor!`, which is short for `constructor +first`, to select the first matching\nconstructor without a warning. To choose a specific constructor of a two-constructor inductive type,\nuse `left` or `right`.\n</code>",
  "1239": "<code>eval st a₁✝.optimize0plus = eval st a₁✝</code>",
  "1238": "<code>a₁✝ = aexp {0} → False</code>",
  "1237": "<code>eval st a₂✝.optimize0plus = eval st a₂✝</code>",

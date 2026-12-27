@@ -226,7 +226,7 @@ import SFLCompat
 --  ### System Requirements
 
 --  Lean runs on Linux, MacOS, and Windows. The files in this book have
---  been tested with Lean version `4.34.0`.
+--  been tested with Lean version `4.35.0`.
 
 --  ### Installation
 
@@ -419,4 +419,4 @@ import SFLCompat
 --  Note to developers (Benjamin Pierce @bcpierce00):
 --      Other funding should be acknowledged here...
 
--- Source revision: 534ea04, committed 2026-12-25 19:28 UTC
+-- Source revision: 877c49d, committed 2026-12-27 20:11 UTC
