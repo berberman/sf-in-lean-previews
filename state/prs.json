@@ -145,39 +145,39 @@
     "504": {
       "base_sha": "877c49d45f7177ea99cf394dc0eb007b15833d8e",
       "changed_variants": [],
-      "head_sha": "6d61c22c53217d5ca3210461bdcfb5c23a2d9e3b",
+      "head_sha": "097cfb38f61350fb076b18ff3b0c26494038e572",
       "preview_path": "pr/504/head/",
-      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52317749651",
+      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52336489708",
       "status": "ci-failed",
       "title": "[2/5] Bring the exercise editor closer to VS Code",
       "url": "https://github.com/plclub/sf-in-lean/pull/504"
     },
     "505": {
-      "base_sha": "877c49d45f7177ea99cf394dc0eb007b15833d8e",
+      "base_sha": "d1799ba7f1fadbdf21651e12187c8c525f8a3826",
       "changed_variants": [],
-      "head_sha": "ceb16cef40439b9462fa424c5d7e2b7b3c68c86e",
+      "head_sha": "ff700eaf6e3e97aa4e6cc2d0053ad0945538c539",
       "preview_path": "pr/505/head/",
-      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52317767784",
-      "status": "ci-failed",
+      "run_url": null,
+      "status": "waiting-ci",
       "title": "[3/5] Let students edit any code block in the book, and run HL",
       "url": "https://github.com/plclub/sf-in-lean/pull/505"
     },
     "506": {
-      "base_sha": "877c49d45f7177ea99cf394dc0eb007b15833d8e",
+      "base_sha": "d1799ba7f1fadbdf21651e12187c8c525f8a3826",
       "changed_variants": [],
-      "head_sha": "a801883b352b71c73672bb16b817444ea139932b",
+      "head_sha": "c44c348f4ab1ebd5adf55bdae839793af555bf7b",
       "preview_path": "pr/506/head/",
-      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52317784120",
+      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52336517627",
       "status": "ci-failed",
       "title": "[4/5] Carry a block's edit into the code after it, with resets",
       "url": "https://github.com/plclub/sf-in-lean/pull/506"
     },
     "507": {
-      "base_sha": "877c49d45f7177ea99cf394dc0eb007b15833d8e",
+      "base_sha": "d1799ba7f1fadbdf21651e12187c8c525f8a3826",
       "changed_variants": [],
-      "head_sha": "37f0f4b97cfcc1ba1204dddd5373b0667b516b4f",
+      "head_sha": "45b0da9c1439ad5aab8d242396d834ddb73597eb",
       "preview_path": "pr/507/head/",
-      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52317796017",
+      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52336532945",
       "status": "ci-failed",
       "title": "[5/5] Show an edited block on the page as a diff against the book's",
       "url": "https://github.com/plclub/sf-in-lean/pull/507"
@@ -193,11 +193,11 @@
       "url": "https://github.com/plclub/sf-in-lean/pull/542"
     },
     "548": {
-      "base_sha": "37f0f4b97cfcc1ba1204dddd5373b0667b516b4f",
+      "base_sha": "45b0da9c1439ad5aab8d242396d834ddb73597eb",
       "changed_variants": [],
-      "head_sha": "bd5f42ed3dbed0fdfe0e508faaa393aaaf5807a7",
+      "head_sha": "fb84b7bb8ee440adbb199f97383266f49fefea5a",
       "preview_path": "pr/548/head/",
-      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52328284724",
+      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52336546733",
       "status": "ci-failed",
       "title": "Release: wire the in-browser exercise editor into package_release.py",
       "url": "https://github.com/plclub/sf-in-lean/pull/548"
