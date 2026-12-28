@@ -1285,4 +1285,4 @@ theorem anyTrue_eq_anyTrue (α : Type) (test : α → Bool) (l : List α) :
     anyTrue test l = anyTrue' test l := by
   sorry
 
--- Source revision: 65a8628, committed 2026-12-27 21:29 UTC
+-- Source revision: b8eae1b, committed 2026-12-28 19:00 UTC

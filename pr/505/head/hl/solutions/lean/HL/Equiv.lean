@@ -2321,4 +2321,4 @@ theorem zprop_preserving (c c' : Com) (hc : zprop c)
   obtain ⟨st', h⟩ := hc
   apply ha at h; exists st'
 
--- Source revision: 65a8628, committed 2026-12-27 21:29 UTC
+-- Source revision: b8eae1b, committed 2026-12-28 19:00 UTC

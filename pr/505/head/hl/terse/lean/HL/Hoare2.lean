@@ -1009,4 +1009,4 @@ theorem isWp_def {p : Assertion} {c : Com} {q : Assertion} :
 
 --   ----------------------------------------
 
--- Source revision: 65a8628, committed 2026-12-27 21:29 UTC
+-- Source revision: b8eae1b, committed 2026-12-28 19:00 UTC

@@ -63,4 +63,4 @@ import SFLCompat
 --    Lean](https://leanprover-community.github.io/mathematics_in_lean/)
 --    develops formalized mathematics using Lean and Mathlib.
 
--- Source revision: 65a8628, committed 2026-12-27 21:29 UTC
+-- Source revision: b8eae1b, committed 2026-12-28 19:00 UTC
