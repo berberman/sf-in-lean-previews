@@ -157,8 +157,8 @@
       "changed_variants": [],
       "head_sha": "ff700eaf6e3e97aa4e6cc2d0053ad0945538c539",
       "preview_path": "pr/505/head/",
-      "run_url": null,
-      "status": "waiting-ci",
+      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52336506575",
+      "status": "ci-failed",
       "title": "[3/5] Let students edit any code block in the book, and run HL",
       "url": "https://github.com/plclub/sf-in-lean/pull/505"
     },
