@@ -142,16 +142,6 @@
       "title": "inversion: accept `@` alternatives, like `cases`",
       "url": "https://github.com/plclub/sf-in-lean/pull/449"
     },
-    "504": {
-      "base_sha": "877c49d45f7177ea99cf394dc0eb007b15833d8e",
-      "changed_variants": [],
-      "head_sha": "097cfb38f61350fb076b18ff3b0c26494038e572",
-      "preview_path": "pr/504/head/",
-      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52336489708",
-      "status": "ci-failed",
-      "title": "[2/5] Bring the exercise editor closer to VS Code",
-      "url": "https://github.com/plclub/sf-in-lean/pull/504"
-    },
     "505": {
       "base_sha": "d1799ba7f1fadbdf21651e12187c8c525f8a3826",
       "changed_variants": [],
