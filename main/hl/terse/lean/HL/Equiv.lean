@@ -571,4 +571,4 @@ theorem subst_inequiv : ¬ SubstEquivProperty := by
   rw [TotalMap.update_eq, TotalMap.update_eq] at contra
   contradiction
 
--- Source revision: 0c267ed, committed 2026-12-28 19:36 UTC
+-- Source revision: cfd7ac6, committed 2026-12-28 20:08 UTC
