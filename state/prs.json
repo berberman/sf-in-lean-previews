@@ -1,5 +1,5 @@
 {
-  "main_sha": "877c49d45f7177ea99cf394dc0eb007b15833d8e",
+  "main_sha": "0c267ed09e7fc117914c909d1c2c5f3426f90064",
   "prs": {
     "418": {
       "base_sha": "2ca0e0986d37a6073989fbb2942062ba4541b60d",
@@ -141,53 +141,6 @@
       "status": "published",
       "title": "inversion: accept `@` alternatives, like `cases`",
       "url": "https://github.com/plclub/sf-in-lean/pull/449"
-    },
-    "507": {
-      "base_sha": "d640daa07896123cd08b297c413f77e9e7c17729",
-      "changed_variants": [
-        {
-          "audience": "solutions",
-          "volume": "hl"
-        },
-        {
-          "audience": "student",
-          "volume": "hl"
-        },
-        {
-          "audience": "terse",
-          "volume": "hl"
-        },
-        {
-          "audience": "solutions",
-          "volume": "lf"
-        },
-        {
-          "audience": "student",
-          "volume": "lf"
-        },
-        {
-          "audience": "terse",
-          "volume": "lf"
-        },
-        {
-          "audience": "solutions",
-          "volume": "ts"
-        },
-        {
-          "audience": "student",
-          "volume": "ts"
-        },
-        {
-          "audience": "terse",
-          "volume": "ts"
-        }
-      ],
-      "head_sha": "061a6e708eba92d221506bf11641c395f4182dcd",
-      "preview_path": "pr/507/head/",
-      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52363958751",
-      "status": "published",
-      "title": "[5/5] Show an edited block on the page as a diff against the book's",
-      "url": "https://github.com/plclub/sf-in-lean/pull/507"
     },
     "542": {
       "base_sha": "a911f31c05703c3028a2c6a922c8044ca71514f6",
