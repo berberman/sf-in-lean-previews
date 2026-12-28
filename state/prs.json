@@ -143,32 +143,69 @@
       "url": "https://github.com/plclub/sf-in-lean/pull/449"
     },
     "505": {
-      "base_sha": "d1799ba7f1fadbdf21651e12187c8c525f8a3826",
+      "base_sha": "d640daa07896123cd08b297c413f77e9e7c17729",
       "changed_variants": [],
-      "head_sha": "ff700eaf6e3e97aa4e6cc2d0053ad0945538c539",
+      "head_sha": "5e9c66df1cdaa902734ca60ede86b404c765b67b",
       "preview_path": "pr/505/head/",
-      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52336506575",
-      "status": "ci-failed",
+      "run_url": null,
+      "status": "waiting-ci",
       "title": "[3/5] Let students edit any code block in the book, and run HL",
       "url": "https://github.com/plclub/sf-in-lean/pull/505"
     },
     "506": {
-      "base_sha": "d1799ba7f1fadbdf21651e12187c8c525f8a3826",
-      "changed_variants": [],
-      "head_sha": "c44c348f4ab1ebd5adf55bdae839793af555bf7b",
+      "base_sha": "d640daa07896123cd08b297c413f77e9e7c17729",
+      "changed_variants": [
+        {
+          "audience": "solutions",
+          "volume": "hl"
+        },
+        {
+          "audience": "student",
+          "volume": "hl"
+        },
+        {
+          "audience": "terse",
+          "volume": "hl"
+        },
+        {
+          "audience": "solutions",
+          "volume": "lf"
+        },
+        {
+          "audience": "student",
+          "volume": "lf"
+        },
+        {
+          "audience": "terse",
+          "volume": "lf"
+        },
+        {
+          "audience": "solutions",
+          "volume": "ts"
+        },
+        {
+          "audience": "student",
+          "volume": "ts"
+        },
+        {
+          "audience": "terse",
+          "volume": "ts"
+        }
+      ],
+      "head_sha": "34108b04d934cf7f854a135ee725ccc1d3bad84f",
       "preview_path": "pr/506/head/",
-      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52336517627",
-      "status": "ci-failed",
+      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52363938671",
+      "status": "published",
       "title": "[4/5] Carry a block's edit into the code after it, with resets",
       "url": "https://github.com/plclub/sf-in-lean/pull/506"
     },
     "507": {
-      "base_sha": "d1799ba7f1fadbdf21651e12187c8c525f8a3826",
+      "base_sha": "d640daa07896123cd08b297c413f77e9e7c17729",
       "changed_variants": [],
-      "head_sha": "45b0da9c1439ad5aab8d242396d834ddb73597eb",
+      "head_sha": "061a6e708eba92d221506bf11641c395f4182dcd",
       "preview_path": "pr/507/head/",
-      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52336532945",
-      "status": "ci-failed",
+      "run_url": null,
+      "status": "waiting-ci",
       "title": "[5/5] Show an edited block on the page as a diff against the book's",
       "url": "https://github.com/plclub/sf-in-lean/pull/507"
     },
@@ -183,12 +220,49 @@
       "url": "https://github.com/plclub/sf-in-lean/pull/542"
     },
     "548": {
-      "base_sha": "45b0da9c1439ad5aab8d242396d834ddb73597eb",
-      "changed_variants": [],
-      "head_sha": "fb84b7bb8ee440adbb199f97383266f49fefea5a",
+      "base_sha": "061a6e708eba92d221506bf11641c395f4182dcd",
+      "changed_variants": [
+        {
+          "audience": "solutions",
+          "volume": "hl"
+        },
+        {
+          "audience": "student",
+          "volume": "hl"
+        },
+        {
+          "audience": "terse",
+          "volume": "hl"
+        },
+        {
+          "audience": "solutions",
+          "volume": "lf"
+        },
+        {
+          "audience": "student",
+          "volume": "lf"
+        },
+        {
+          "audience": "terse",
+          "volume": "lf"
+        },
+        {
+          "audience": "solutions",
+          "volume": "ts"
+        },
+        {
+          "audience": "student",
+          "volume": "ts"
+        },
+        {
+          "audience": "terse",
+          "volume": "ts"
+        }
+      ],
+      "head_sha": "95a102a74aa38be269c99fae080cecb1757d6def",
       "preview_path": "pr/548/head/",
-      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52336546733",
-      "status": "ci-failed",
+      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52363978573",
+      "status": "published",
       "title": "Release: wire the in-browser exercise editor into package_release.py",
       "url": "https://github.com/plclub/sf-in-lean/pull/548"
     }

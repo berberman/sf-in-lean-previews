@@ -268,4 +268,4 @@ theorem Nat.even_zero : even 0 = true := by rfl
 theorem Nat.double_zero : double 0 = 0 := by rfl
 theorem Nat.double_succ (n : Nat) : (n + 1).double = n.double + 2 := by rfl
 
--- Source revision: 711c5c9, committed 2026-12-27 21:29 UTC
+-- Source revision: 12316a8, committed 2026-12-28 19:00 UTC
