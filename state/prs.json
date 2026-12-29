@@ -1,5 +1,5 @@
 {
-  "main_sha": "cfd7ac6267dc9c9d8cae70e2977c410ba52b86f3",
+  "main_sha": "dd447ded7016cd092b2b6d7aa3d1931ff6155630",
   "prs": {
     "418": {
       "base_sha": "2ca0e0986d37a6073989fbb2942062ba4541b60d",
@@ -151,100 +151,6 @@
       "status": "ci-failed",
       "title": "Demo: incremental Verso elaboration",
       "url": "https://github.com/plclub/sf-in-lean/pull/542"
-    },
-    "548": {
-      "base_sha": "cfd7ac6267dc9c9d8cae70e2977c410ba52b86f3",
-      "changed_variants": [
-        {
-          "audience": "solutions",
-          "volume": "hl"
-        },
-        {
-          "audience": "student",
-          "volume": "hl"
-        },
-        {
-          "audience": "terse",
-          "volume": "hl"
-        },
-        {
-          "audience": "solutions",
-          "volume": "lf"
-        },
-        {
-          "audience": "student",
-          "volume": "lf"
-        },
-        {
-          "audience": "terse",
-          "volume": "lf"
-        },
-        {
-          "audience": "solutions",
-          "volume": "ts"
-        },
-        {
-          "audience": "student",
-          "volume": "ts"
-        },
-        {
-          "audience": "terse",
-          "volume": "ts"
-        }
-      ],
-      "head_sha": "37a511f3a9f930e5927b2811be1a416207243671",
-      "preview_path": "pr/548/head/",
-      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52522672091",
-      "status": "published",
-      "title": "Release: wire the in-browser exercise editor into package_release.py",
-      "url": "https://github.com/plclub/sf-in-lean/pull/548"
-    },
-    "549": {
-      "base_sha": "cfd7ac6267dc9c9d8cae70e2977c410ba52b86f3",
-      "changed_variants": [
-        {
-          "audience": "solutions",
-          "volume": "hl"
-        },
-        {
-          "audience": "student",
-          "volume": "hl"
-        },
-        {
-          "audience": "terse",
-          "volume": "hl"
-        },
-        {
-          "audience": "solutions",
-          "volume": "lf"
-        },
-        {
-          "audience": "student",
-          "volume": "lf"
-        },
-        {
-          "audience": "terse",
-          "volume": "lf"
-        },
-        {
-          "audience": "solutions",
-          "volume": "ts"
-        },
-        {
-          "audience": "student",
-          "volume": "ts"
-        },
-        {
-          "audience": "terse",
-          "volume": "ts"
-        }
-      ],
-      "head_sha": "282e7844ad36c00824e3345443a3502b2a993234",
-      "preview_path": "pr/549/head/",
-      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52522619778",
-      "status": "published",
-      "title": "Make the in-browser exercise editor opt-in (SFL_WEB_LEAN=1)",
-      "url": "https://github.com/plclub/sf-in-lean/pull/549"
     }
   },
   "schema": 3

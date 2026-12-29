@@ -722,4 +722,4 @@ example (n m p q : Nat)
 --    generalizing the listed local variables, giving a more
 --    general induction hypothesis
 
--- Source revision: cfd7ac6, committed 2026-12-28 20:08 UTC
+-- Source revision: dd447de, committed 2026-12-29 13:10 UTC

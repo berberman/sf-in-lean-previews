@@ -445,4 +445,4 @@ example (b : Bool) : (b || true) = true := by
 example (b c : Bool) : (b && c) = (c && b) := by
   cases b <;> cases c <;> rfl
 
--- Source revision: cfd7ac6, committed 2026-12-28 20:08 UTC
+-- Source revision: dd447de, committed 2026-12-29 13:10 UTC
