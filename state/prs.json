@@ -151,6 +151,53 @@
       "status": "ci-failed",
       "title": "Demo: incremental Verso elaboration",
       "url": "https://github.com/plclub/sf-in-lean/pull/542"
+    },
+    "552": {
+      "base_sha": "314912839c68727102ed5e4919e9bff8599c38ad",
+      "changed_variants": [
+        {
+          "audience": "solutions",
+          "volume": "hl"
+        },
+        {
+          "audience": "student",
+          "volume": "hl"
+        },
+        {
+          "audience": "terse",
+          "volume": "hl"
+        },
+        {
+          "audience": "solutions",
+          "volume": "lf"
+        },
+        {
+          "audience": "student",
+          "volume": "lf"
+        },
+        {
+          "audience": "terse",
+          "volume": "lf"
+        },
+        {
+          "audience": "solutions",
+          "volume": "ts"
+        },
+        {
+          "audience": "student",
+          "volume": "ts"
+        },
+        {
+          "audience": "terse",
+          "volume": "ts"
+        }
+      ],
+      "head_sha": "ab1a42b4921f844440fcc0c0b6c8d2f76d2515e6",
+      "preview_path": "pr/552/head/",
+      "run_url": "https://github.com/plclub/sf-in-lean/actions/runs/52595740670",
+      "status": "published",
+      "title": "Basics: hide the MyBool/Nat convenience variable from generated code",
+      "url": "https://github.com/plclub/sf-in-lean/pull/552"
     }
   },
   "schema": 3
