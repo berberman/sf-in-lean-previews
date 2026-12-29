@@ -716,4 +716,4 @@ inductive List.In' {α : Type} (x : α) : List α → Prop
 --  The characterizing lemmas for `∈` are called
 --  `List.mem_nil_iff` and `List.mem_cons`.
 
--- Source revision: f17bf53, committed 2026-12-28 19:01 UTC
+-- Source revision: 113fce1, committed 2026-12-29 12:40 UTC
