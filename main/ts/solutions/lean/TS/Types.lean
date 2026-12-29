@@ -1339,4 +1339,4 @@ end TM
 --  between reaching an error state and failing to terminate.  This is one
 --  reason that language theorists generally prefer the small-step style.
 
--- Source revision: dd447de, committed 2026-12-29 13:10 UTC
+-- Source revision: 3149128, committed 2026-12-29 13:37 UTC

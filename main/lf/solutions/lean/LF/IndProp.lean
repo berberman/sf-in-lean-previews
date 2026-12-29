@@ -2396,4 +2396,4 @@ theorem pigeonhole_principle' {α : Type} {l₁ l₂ : List α}
     Repeats l₁ :=
   pigeonhole_aux l₁ [] l₂ hin hlen
 
--- Source revision: dd447de, committed 2026-12-29 13:10 UTC
+-- Source revision: 3149128, committed 2026-12-29 13:37 UTC
